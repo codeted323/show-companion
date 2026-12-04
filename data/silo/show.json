@@ -4,7 +4,7 @@
  "imdb": "tt14688458",
  "tmdb": 125988,
  "note": "Built from episode recaps and checked against the official Apple TV captions. Season 3 episodes 1-7 are timed to the subtitles. Seasons 1-2 are still season-level summaries.",
- "loadedThrough": "S3E7",
+ "loadedThrough": "S3E8",
  "timelines": [
   {
    "id": "silo",
@@ -61,7 +61,8 @@
   "S3E4": "Whatever You Do, Don't Go Home",
   "S3E5": "Memory",
   "S3E6": "The Drive",
-  "S3E7": "Radio"
+  "S3E7": "Radio",
+  "S3E8": "Gray Goo"
  },
  "relationshipTypes": {
   "family": {
@@ -227,6 +228,48 @@
      "at": "S3E7@25:30",
      "text": "Learns Knox's plan could kill 100 to 1,000 people in the levels nearby, and refuses.",
      "timing": "subs"
+    },
+    {
+     "id": "f-juliette-23",
+     "at": "S3E8@06:00",
+     "text": "In code over the radio, asks Solo to look into what happened to his mother. Hears Lukas is hurt but okay.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-24",
+     "at": "S3E8@22:00",
+     "text": "Wants to cap the pipe first, then talk to Silo 1. If their reason is sound, she'll restore it.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-25",
+     "at": "S3E8@36:00",
+     "text": "New plan: pinch the pipe airtight, cut it lower down, cap it and weld it. Someone will pose as a water-pump supervisor so the drilling noise looks like routine work.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-26",
+     "at": "S3E8@38:00",
+     "text": "Realises Silo 17 is turned compared with 18, so they sent Shirley to the wrong panel. Rushes to stop her.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-27",
+     "at": "S3E8@42:00",
+     "text": "Notices Shirley is pregnant. Shirley kept it quiet for fear of being left out of the job.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-28",
+     "at": "S3E8@46:30",
+     "text": "Learns Judicial asked for a welder called Ralf Melby, the fake name Judicial once used in a setup. Sandy was warning them it's a trap. Tells Shirley to run while she stays.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-29",
+     "at": "S3E8@54:00",
+     "text": "Caught by Judicial.",
+     "timing": "subs"
     }
    ],
    "cast": "Rebecca Ferguson",
@@ -246,6 +289,10 @@
     {
      "at": "S3E5@48:30",
      "text": "Mayor of Silo 18 with her memories back. She knows the Safeguard is a poison pipe and is quietly working to stop it while pretending to cooperate. Determined, and willing to bluff."
+    },
+    {
+     "at": "S3E8@54:00",
+     "text": "Mayor of Silo 18, racing to cap the Safeguard pipe. Caught by Judicial after sending Shirley away to safety."
     }
    ]
   },
@@ -319,6 +366,18 @@
      "id": "f-bernard-11",
      "at": "S3E7@28:30",
      "text": "Asks for the Mission Diary and whoever has it.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-bernard-12",
+     "at": "S3E8@21:00",
+     "text": "Sketches how Silo 1 likely sends poison: seven main lines to seven groups of silos, then seven branches each. Wonders if Silo 1 has a good reason.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-bernard-13",
+     "at": "S3E8@23:00",
+     "text": "Confesses he poisoned Mary Meadows, a woman he loved, after being told it would save the silo. It was a lie. Vows to stop the tyranny.",
      "timing": "subs"
     }
    ],
@@ -436,6 +495,12 @@
      "id": "f-sims-15",
      "at": "S3E5@47:00",
      "text": "Gives Juliette the Pez dispenser. He'd given it to Anthony as a good-luck charm, but it was George's gift to her.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-sims-16",
+     "at": "S3E8@16:00",
+     "text": "Tells Camille he believes Juliette really wants to help the kids.",
      "timing": "subs"
     }
    ],
@@ -556,6 +621,24 @@
      "at": "S3E7@45:00",
      "text": "Asks Sims to come with her to Judicial Seclusion to question the nurse.",
      "timing": "subs"
+    },
+    {
+     "id": "f-camille-17",
+     "at": "S3E8@12:00",
+     "text": "Knows her husband betrayed her.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-camille-18",
+     "at": "S3E8@15:00",
+     "text": "Presses Sims on why Juliette sent Lukas and Kennedy. He defends Juliette and says he doesn't know Camille anymore.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-camille-19",
+     "at": "S3E8@24:30",
+     "text": "Tells the Algorithm she can't stop Juliette's group from beating the Safeguard unless it explains how they might.",
+     "timing": "subs"
     }
    ],
    "cast": "Alexandria Riley",
@@ -636,6 +719,12 @@
      "id": "f-algorithm-9",
      "at": "S3E7@12:30",
      "text": "Tells Camille that Lukas and Kennedy were 'neutralized'. It says the bodies outside are a whole silo that only briefly held off its Safeguard, and that the Safeguard can't be stopped.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-algorithm-10",
+     "at": "S3E8@12:00",
+     "text": "Tells Camille the bodies of Kennedy and Lukas are gone from outside Silo 17, and asks her to find the real reason they were sent.",
      "timing": "subs"
     }
    ],
@@ -727,6 +816,24 @@
      "at": "S3E5@35:30",
      "text": "Tells Juliette that at the bottom of the silo he found a door, where a voice said only three people had ever been there: Salvador Quinn, Mary Meadows and George Wilkins.",
      "timing": "subs"
+    },
+    {
+     "id": "f-lukas-13",
+     "at": "S3E8@00:30",
+     "text": "Shot outside: the bullet goes through the radio in his suit and into him. Kennedy drags him to Silo 17, and Solo lets them in.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-lukas-14",
+     "at": "S3E8@05:00",
+     "text": "Radios Juliette in code ('Deputy Calso, Level 17'). She tells the team to call off the explosives.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-lukas-15",
+     "at": "S3E8@34:30",
+     "text": "Works out what Solo's mother did: she sawed the pipe, burned off poison with her torch, ran out of fuel, and welded herself in to keep the poison out. Tells Solo his mother saved the silo.",
+     "timing": "subs"
     }
    ],
    "cast": "Avi Nash",
@@ -746,6 +853,10 @@
     {
      "at": "S3E3@41:00",
      "text": "Bernard's former shadow, alive and hiding in the mines. Gentle, curious and loyal to Juliette."
+    },
+    {
+     "at": "S3E8@34:30",
+     "text": "Lukas: Bernard's former shadow, now wounded but alive in Silo 17 with Kennedy and Solo. Gentle, curious and loyal to Juliette."
     }
    ]
   },
@@ -801,6 +912,24 @@
      "id": "f-kennedy-8",
      "at": "S3E7@01:30",
      "text": "Only wants out. Juliette agrees that once he gets Lukas to Silo 17, he can do whatever he likes.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-kennedy-9",
+     "at": "S3E8@02:30",
+     "text": "Gets Lukas inside Silo 17. Says they were shot at by something in the sky.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-kennedy-10",
+     "at": "S3E8@18:00",
+     "text": "Says Solo's mother won't be moved unless Solo agrees.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-kennedy-11",
+     "at": "S3E8@31:30",
+     "text": "Admits to Solo that he was wrong about the outside. Describes his silo's orchard burial, where Doris lies under a peach tree, and offers to do the same for Solo's mother so the kids can remember her.",
      "timing": "subs"
     }
    ],
@@ -893,6 +1022,18 @@
      "at": "S3E7@24:30",
      "text": "Plans to blow open Judicial's wall and the poison pipe with leftover gunpowder, with a team in cleaning suits under maintenance coveralls.",
      "timing": "subs"
+    },
+    {
+     "id": "f-knox-13",
+     "at": "S3E8@54:00",
+     "text": "Hears Juliette has been caught. Wants to return to blowing up Judicial, but is talked into capping the pipe instead.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-knox-14",
+     "at": "S3E8@30:30",
+     "text": "Calls his father a great engineer. With Billings, works out that whatever Harwood built must be behind a hidden door outside Construction Supply's wall.",
+     "timing": "subs"
     }
    ],
    "cast": "Shane McRae",
@@ -951,6 +1092,12 @@
      "id": "f-shirley-6",
      "at": "S3E6@31:00",
      "text": "Pregnant with Knox's child. Insists they go to Silo 17 together, since they're the best engineers.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-shirley-7",
+     "at": "S3E8@42:00",
+     "text": "Pregnant with Knox's baby. Hid it from Juliette so she wouldn't be pulled off the pipe job.",
      "timing": "subs"
     }
    ],
@@ -1084,6 +1231,18 @@
      "at": "S3E6@41:00",
      "text": "Finds a secret camera room, which proves more cameras survived than Sims claimed.",
      "timing": "subs"
+    },
+    {
+     "id": "f-billings-10",
+     "at": "S3E8@18:30",
+     "text": "With Hank, questions Knox's father about what he built for Harwood.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-billings-11",
+     "at": "S3E8@51:30",
+     "text": "Tells Orla's sister that Mike killed her, leaving out the hidden lift and the bulbs. Tells Kat he felt alone while she was away.",
+     "timing": "subs"
     }
    ],
    "cast": "Chinaza Uche",
@@ -1181,6 +1340,12 @@
      "at": "S3E3@14:30",
      "text": "Her sister says Orla had a new boyfriend, Mike Davidson, who used to date Glenda Harwood, and seemed burdened lately.",
      "timing": "subs"
+    },
+    {
+     "id": "f-orla-8",
+     "at": "S3E8@31:00",
+     "text": "Billings's team now believes she found Harwood's hidden door and was killed to stop her reporting the thefts.",
+     "timing": "subs"
     }
    ],
    "summary": [
@@ -1253,6 +1418,12 @@
      "at": "S3E6@48:00",
      "text": "Gives harsh orders to new convicts sent to work in the mines.",
      "timing": "subs"
+    },
+    {
+     "id": "f-ed-5",
+     "at": "S3E8@47:30",
+     "text": "Admits he started hiding light bulbs during the rebellion, afraid Supply would be raided. Says neither he nor Glenda killed Orla, and that Glenda told Billings who did.",
+     "timing": "subs"
     }
    ],
    "summary": [
@@ -1263,6 +1434,10 @@
     {
      "at": "S3E7@23:30",
      "text": "Ed Harwood: blunt Head of Mines and Glenda's father, long suspected of crooked dealings but never caught."
+    },
+    {
+     "at": "S3E8@47:30",
+     "text": "Ed Harwood: blunt Head of Mines and Glenda's father. Secretly hoarded bulbs and had something built behind Construction Supply. Denies killing Orla."
     }
    ]
   },
@@ -1481,6 +1656,18 @@
      "text": "Juliette remembers he had an old blueprint and called the Judicial line the Safeguard.",
      "timing": "subs",
      "id": "f-solo-2"
+    },
+    {
+     "id": "f-solo-3",
+     "at": "S3E8@03:00",
+     "text": "Patches Lukas up using a medical book, then fixes their radio.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-solo-4",
+     "at": "S3E8@17:30",
+     "text": "Behind the panel is a body in a cleaning suit: his mother. She welded herself in, and her body is blocking the poison pipe.",
+     "timing": "subs"
     }
    ],
    "cast": "Steve Zahn",
@@ -1574,6 +1761,30 @@
      "at": "S3E7@53:00",
      "text": "Recognizes the machine on Per's land: a very big drill.",
      "timing": "subs"
+    },
+    {
+     "id": "f-daniel-14",
+     "at": "S3E8@10:30",
+     "text": "Tells Per he needs 50 diggers, left in place, not 10.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-daniel-15",
+     "at": "S3E8@28:00",
+     "text": "Realises Charlotte's squadron was sent only to provoke Iran's nano response, as cannon fodder.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-daniel-16",
+     "at": "S3E8@48:30",
+     "text": "Gives Charlotte a sprig of rosemary, and she remembers their mother's Sunday roast chicken.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-daniel-17",
+     "at": "S3E8@50:30",
+     "text": "Jumps into Helen's ride as she leaves, choosing her over the project.",
+     "timing": "subs"
     }
    ],
    "cast": "Ashley Zukerman",
@@ -1585,6 +1796,10 @@
     {
      "at": "S3E1@18:30",
      "text": "Daniel Keene: Georgia congressman and former Army engineer, known for tunnels and a new kind of drill. Earnest, a bit awkward, and devoted to his sister Charlotte."
+    },
+    {
+     "at": "S3E8@50:30",
+     "text": "Daniel Keene: congressman and ex-Army engineer who now knows why the silos are being built. Chooses Helen over Per's project."
     }
    ]
   },
@@ -1653,6 +1868,18 @@
      "at": "S3E6@36:30",
      "text": "She kept Daniel's Pez.",
      "timing": "subs"
+    },
+    {
+     "id": "f-helen-11",
+     "at": "S3E8@39:00",
+     "text": "Grills Per on the cost: 5,000 staff at $200,000 a year. He admits the money could end homelessness.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-helen-12",
+     "at": "S3E8@45:00",
+     "text": "Turns Per down and leaves with the million dollars.",
+     "timing": "subs"
     }
    ],
    "cast": "Jessica Henwick",
@@ -1712,6 +1939,24 @@
      "at": "S3E7@26:30",
      "text": "Victor has brought back her memories up to the mission. The rest is locked away, so she knows the facts but they feel like someone else's.",
      "timing": "subs"
+    },
+    {
+     "id": "f-charlotte-7",
+     "at": "S3E8@28:30",
+     "text": "Has a panic attack at learning her squadron was expendable. Victor talks her through breathing.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-charlotte-8",
+     "at": "S3E8@45:00",
+     "text": "Offered a drone pilot job on the project, working with Victor, who has signed on.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-charlotte-9",
+     "at": "S3E8@50:00",
+     "text": "Gets back her first memory of their mother.",
+     "timing": "subs"
     }
    ],
    "summary": [
@@ -1760,6 +2005,12 @@
      "at": "S3E7@38:30",
      "text": "Tells Daniel his daughter Lulu died in the car crash. He invented his memory treatment 30 years ago to forget it himself.",
      "timing": "subs"
+    },
+    {
+     "id": "f-victor-6",
+     "at": "S3E8@45:00",
+     "text": "Has agreed to join Per's project.",
+     "timing": "subs"
     }
    ],
    "cast": "Matt Craven",
@@ -1787,6 +2038,12 @@
      "text": "Waiting at the end of the van's route. Asks Daniel and Helen if they want to help save the world.",
      "timing": "subs",
      "id": "f-thurman-2"
+    },
+    {
+     "id": "f-thurman-3",
+     "at": "S3E8@50:30",
+     "text": "First name: Rosalind.",
+     "timing": "subs"
     }
    ],
    "summary": [
@@ -1824,6 +2081,42 @@
      "id": "f-per-4",
      "at": "S3E7@43:00",
      "text": "Flies them by helicopter over his 300,000-acre property, once 42 Georgia farms.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-per-5",
+     "at": "S3E8@10:00",
+     "text": "Plans ten digging machines to build 50 silos. Says they will hold seeds, art and science, and people to repopulate the Earth after an end of the world that can't be stopped, only survived.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-per-6",
+     "at": "S3E8@25:00",
+     "text": "Says the gravest threat is nanotechnology, the source of his own fortune, because a nanoweapon is far cheaper than a nuke.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-per-7",
+     "at": "S3E8@26:30",
+     "text": "Plans to let the project leak as 'Stensen's folly', so the world thinks it's a rich man's madness.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-per-8",
+     "at": "S3E8@27:00",
+     "text": "Says Iran built a nano program, and the 'dirty bomb' in the Dulles Tech Corridor was really a nanoweapon. That started the war.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-per-9",
+     "at": "S3E8@41:00",
+     "text": "Invites Helen to join, with a real Times job in Atlanta and the job of telling the world one day.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-per-10",
+     "at": "S3E8@45:30",
+     "text": "Offers Daniel the 50 diggers if he joins.",
      "timing": "subs"
     }
    ],
@@ -2072,6 +2365,12 @@
      "at": "S3E2@31:30",
      "text": "Wrote the chowder note. Worked for Juliette when she was sheriff.",
      "timing": "subs"
+    },
+    {
+     "id": "f-sandy-2",
+     "at": "S3E8@46:30",
+     "text": "Sends a warning through the name 'Ralf Melby', a setup she and Juliette once knew.",
+     "timing": "subs"
     }
    ],
    "summary": [
@@ -2097,6 +2396,12 @@
      "id": "f-kat-2",
      "at": "S3E3@06:30",
      "text": "Juliette guesses she's an Outsider from her hurt wrist. Says Lukas is dead, and that his mother last saw him when Sims burst in with a gun during the rebellion.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-kat-3",
+     "at": "S3E8@52:00",
+     "text": "Tells Billings the worst part was going through it all without him.",
      "timing": "subs"
     }
    ],
@@ -2124,6 +2429,12 @@
      "at": "S3E4@21:30",
      "text": "Says he last saw Orla outside Critical Supply after the Council, and doesn't seem worried.",
      "timing": "subs"
+    },
+    {
+     "id": "f-mike-3",
+     "at": "S3E8@51:30",
+     "text": "Named as Orla's killer: she caught him stealing.",
+     "timing": "subs"
     }
    ],
    "summary": [
@@ -2134,6 +2445,10 @@
     {
      "at": "S3E4@39:30",
      "text": "Mike Davidson: Supply worker, Orla's supposed boyfriend and Glenda's ex. Cocky, and oddly unworried about Orla."
+    },
+    {
+     "at": "S3E8@51:30",
+     "text": "Mike Davidson: Supply worker and Glenda's ex. Named as Orla's killer after she caught him stealing."
     }
    ]
   },
@@ -2204,12 +2519,45 @@
      "at": "S3E7@05:00",
      "text": "Kennedy's late wife. Friends remember she'd have gone out singing, happy to be free.",
      "timing": "subs"
+    },
+    {
+     "id": "f-doris-2",
+     "at": "S3E8@33:00",
+     "text": "Buried under a peach tree in Silo 18's orchard.",
+     "timing": "subs"
     }
    ],
    "summary": [
     {
      "at": "S3E7@05:00",
      "text": "Doris: Kennedy's late wife, remembered as smart, fearless and longing to see the outside."
+    }
+   ]
+  },
+  {
+   "id": "gus",
+   "name": "Gus",
+   "timeline": "silo",
+   "role": "Knox's father; engineer living under a dead miner's name",
+   "facts": [
+    {
+     "id": "f-gus-1",
+     "at": "S3E8@12:30",
+     "text": "Found by Knox, who asks whether Harwood had anything to do with the Supply thefts. Refuses to talk.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-gus-2",
+     "at": "S3E8@20:00",
+     "text": "Tells Billings and Hank that over drinks he gave Harwood an idea. Harwood later had him draw it up in exchange for a new life. Doesn't know if it was built.",
+     "timing": "subs"
+    }
+   ],
+   "short": "Gus",
+   "summary": [
+    {
+     "at": "S3E8@12:30",
+     "text": "Gus: Knox's long-lost father, a gifted engineer who traded a design for Harwood for a new identity and a life out of the mines. Gruff and self-protective."
     }
    ]
   }
@@ -2766,6 +3114,70 @@
    "type": "family",
    "label": "Late wife",
    "at": "S3E7@05:00"
+  },
+  {
+   "id": "r-70",
+   "a": "gus",
+   "b": "knox",
+   "type": "family",
+   "label": "Father",
+   "at": "S3E8@12:30"
+  },
+  {
+   "id": "r-71",
+   "a": "gus",
+   "b": "ed",
+   "type": "works",
+   "label": "Designed something for him",
+   "at": "S3E8@20:00"
+  },
+  {
+   "id": "r-72",
+   "a": "mike",
+   "b": "orla",
+   "type": "enemy",
+   "label": "Killed her",
+   "at": "S3E8@51:30"
+  },
+  {
+   "id": "r-73",
+   "a": "camille",
+   "b": "sims",
+   "type": "enemy",
+   "label": "Feels betrayed",
+   "at": "S3E8@16:30"
+  },
+  {
+   "id": "r-74",
+   "a": "daniel",
+   "b": "helen",
+   "type": "love",
+   "label": "Chooses her",
+   "at": "S3E8@50:30"
+  },
+  {
+   "id": "r-75",
+   "a": "kennedy",
+   "b": "solo",
+   "type": "ally",
+   "label": "Comforts him",
+   "at": "S3E8@31:30"
+  },
+  {
+   "id": "r-76",
+   "a": "juliette",
+   "b": "shirley",
+   "type": "ally",
+   "label": "Takes the fall for her",
+   "at": "S3E8@47:00"
+  },
+  {
+   "id": "r-77",
+   "a": "camille",
+   "b": "algorithm",
+   "type": "works",
+   "label": "Working with it",
+   "at": "S3E8@12:00"
   }
  ],
  "concepts": [
@@ -2802,6 +3214,12 @@
      "id": "f-the-safeguard-5",
      "at": "S3E5@48:30",
      "text": "Juliette remembers: it's a pipe carrying poison from outside. Silo 17's was capped.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-the-safeguard-6",
+     "at": "S3E8@34:30",
+     "text": "In Silo 17, Solo's mother cut the pipe by hand and capped it, dying in the process.",
      "timing": "subs"
     }
    ],
@@ -2979,6 +3397,12 @@
      "text": "Grow-light bulbs are being stolen. There are only about two years of bulbs left, and without them the farms fail.",
      "timing": "subs",
      "id": "f-critical-supply-and-the-bulbs-1"
+    },
+    {
+     "id": "f-critical-supply-and-the-bulbs-2",
+     "at": "S3E8@47:30",
+     "text": "Harwood says he hid bulbs during the rebellion to keep them safe from raiders of Supply.",
+     "timing": "subs"
     }
    ],
    "kind": "place",
@@ -3012,6 +3436,12 @@
      "at": "S3E5@29:00",
      "text": "Knox and Shirley are told about the 50 silos and the Safeguard.",
      "timing": "subs"
+    },
+    {
+     "id": "f-the-50-other-silos-5",
+     "at": "S3E8@21:00",
+     "text": "Bernard's guess: the silos sit in seven groups around Silo 1.",
+     "timing": "subs"
     }
    ],
    "kind": "place",
@@ -3033,6 +3463,12 @@
      "text": "Kennedy reaches it and says the kids are all right.",
      "timing": "subs",
      "id": "f-silo-17-and-the-kids-2"
+    },
+    {
+     "id": "f-silo-17-and-the-kids-3",
+     "at": "S3E8@14:00",
+     "text": "Behind a wall panel they find paint scorched as if welded shut from the inside.",
+     "timing": "subs"
     }
    ],
    "kind": "place",
@@ -3066,6 +3502,12 @@
      "at": "S3E3@20:00",
      "text": "A 20-second recording of the pilots' comms leaked online and was taken down within minutes. Steve kept a cassette copy.",
      "timing": "subs"
+    },
+    {
+     "id": "f-the-cloud-crash-5",
+     "at": "S3E8@27:30",
+     "text": "The cloud was Iranian nanotech that took over the jets. A low-yield nuke, rolled through a 75-mile tunnel, destroyed the facility.",
+     "timing": "subs"
     }
    ],
    "kind": "idea",
@@ -3081,6 +3523,12 @@
      "text": "On Per Stensen's land in Georgia: a gigantic drill.",
      "timing": "subs",
      "id": "f-silo-construction-1"
+    },
+    {
+     "id": "f-silo-construction-2",
+     "at": "S3E8@10:00",
+     "text": "Per's plan: ten diggers, 50 silos.",
+     "timing": "subs"
     }
    ],
    "kind": "idea",
@@ -3096,7 +3544,11 @@
    "about": [
     "orla",
     "billings"
-   ]
+   ],
+   "answer": {
+    "at": "S3E8@51:30",
+    "text": "Mike Davidson, after she caught him stealing."
+   }
   },
   {
    "id": "q2",
@@ -3105,7 +3557,11 @@
    "speculation": "Kennedy made it to Silo 17, but Lukas went quiet after the gunfire. Fans are split on whether he survived.",
    "about": [
     "lukas"
-   ]
+   ],
+   "answer": {
+    "at": "S3E8@02:30",
+    "text": "He was shot but made it to Silo 17 alive."
+   }
   },
   {
    "id": "q3",
@@ -3123,7 +3579,11 @@
    "speculation": "He's alive under someone else's identity after designing something for Ed Harwood. Some fans wonder if that ties into the bulb thefts or Orla's death.",
    "about": [
     "knox"
-   ]
+   ],
+   "answer": {
+    "at": "S3E8@20:00",
+    "text": "He designed something for Harwood, likely the hidden build behind Construction Supply."
+   }
   },
   {
    "id": "q5",
@@ -3152,7 +3612,11 @@
    "about": [
     "per",
     "daniel"
-   ]
+   ],
+   "answer": {
+    "at": "S3E8@10:00",
+    "text": "It's a prototype digger for building the silos."
+   }
   }
  ],
  "conceptLinks": [
@@ -3512,9 +3976,44 @@
    "concept": "the-safeguard",
    "label": "Learned of it",
    "at": "S3E5@13:00"
+  },
+  {
+   "id": "cl-53",
+   "person": "gus",
+   "concept": "critical-supply-and-the-bulbs",
+   "label": "Designed Harwood's build",
+   "at": "S3E8@20:00"
+  },
+  {
+   "id": "cl-54",
+   "person": "solo",
+   "concept": "the-safeguard",
+   "label": "Mother capped it",
+   "at": "S3E8@17:30"
+  },
+  {
+   "id": "cl-55",
+   "person": "per",
+   "concept": "the-cloud-crash",
+   "label": "Explains it",
+   "at": "S3E8@27:00"
+  },
+  {
+   "id": "cl-56",
+   "person": "bernard",
+   "concept": "the-50-other-silos",
+   "label": "Maps the groups",
+   "at": "S3E8@21:00"
+  },
+  {
+   "id": "cl-57",
+   "person": "daniel",
+   "concept": "silo-construction",
+   "label": "Wants 50 diggers",
+   "at": "S3E8@10:30"
   }
  ],
- "version": 5,
+ "version": 6,
  "changes": [
   {
    "date": "2026-12-04",
@@ -3531,6 +4030,10 @@
   {
    "date": "2026-12-04",
    "text": "Episode 7 times now match Ted's Apple TV player, which runs 2:31 ahead of the subtitle files (checked against Amy in Judicial Seclusion at 53:28). Amy's Seclusion fact moved to the exact start of the scene."
+  },
+  {
+   "date": "2026-12-04",
+   "text": "Episode 8 added, timed to the official subtitles. New: Gus. Questions can now show as answered once you reach the answer. New Sync button lines up each episode with your player."
   }
  ],
  "conceptKinds": {
@@ -3547,7 +4050,35 @@
    "color": "#9b8cf0"
   }
  },
- "timeOffsets": {
-  "S3E7": 151
+ "timeOffsets": {},
+ "firstLines": {
+  "S1E1": 54,
+  "S1E2": 13,
+  "S1E3": 111,
+  "S1E4": 7,
+  "S1E5": 53,
+  "S1E6": 42,
+  "S1E7": 50,
+  "S1E8": 11,
+  "S1E9": 48,
+  "S1E10": 14,
+  "S2E1": 36,
+  "S2E2": 26,
+  "S2E3": 19,
+  "S2E4": 7,
+  "S2E5": 8,
+  "S2E6": 2,
+  "S2E7": 25,
+  "S2E8": 15,
+  "S2E9": 70,
+  "S2E10": 27,
+  "S3E1": 12,
+  "S3E2": 12,
+  "S3E3": 10,
+  "S3E4": 29,
+  "S3E5": 36,
+  "S3E6": 7,
+  "S3E7": 46,
+  "S3E8": 46
  }
 }

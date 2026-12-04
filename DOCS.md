@@ -64,7 +64,8 @@ Then open http://localhost:8000. GitHub Pages works as-is.
   "changes": [{ "date": "2026-12-04", "text": "What changed" }],   // newest last; shown under the tabs
   "note": "Data caveats, shown under the tabs",
   "loadedThrough": "S3E7",                      // later episodes say "not loaded yet"
-  "timeOffsets": { "S3E7": 151 },               // optional: seconds your player runs ahead of the subtitle times
+  "firstLines": { "S3E7": 46 },                 // when the first subtitle line starts, per episode (seconds)
+  "timeOffsets": {},                            // optional default shift per episode; the Sync control overrides it
   "timelines": [
     { "id": "silo", "label": "Silo 18", "hub": "juliette" },
     { "id": "past", "label": "Before Times", "hub": "daniel" }
@@ -109,6 +110,7 @@ Then open http://localhost:8000. GitHub Pages works as-is.
 
   "questions": [{                        // open questions + hidden fan speculation
     "id": "q1", "question": "Who killed Orla Kent?", "at": "S3E4@10:00",
+    // optional "answer": {"at": "S3E8@51:30", "text": "..."}: once reached, it moves to "Answered" and its speculation hides
     "speculation": "...", "about": ["orla", "billings"]   // also shown on these people's cards
   }]
 }
@@ -179,6 +181,14 @@ state = { showId, s, e, t, spoil, view, tl, mtl, sel, trail, q }
 | `q` | People tab search text (matches name, role, actor) |
 
 Visibility helpers: `seen(at)` (you've reached it), `shown(at)` (reached, or spoilers unlocked), `known(person)` (has at least one shown fact).
+
+### Sync with your player
+
+Your player's clock can differ from the subtitle times, for example when a trailer or recap plays first
+(and doesn't when episodes autoplay back to back). Tap **Sync** in the header, then type the time on your
+screen when the first line of dialogue starts. The site works out the shift from `firstLines` and saves it per
+episode as `sync:<show>:<SxEy>` in this browser; facts then appear, and are labelled, on your player's clock.
+**Clear** goes back to subtitle times.
 
 ### The time control
 

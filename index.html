@@ -51,7 +51,12 @@
         <input id="mn" type="range" min="0" max="4200" step="10" value="0" aria-label="Time slider">
       </div>
     </div>
-    <div class="status"><span class="chip" id="where"></span><span class="chip" id="epTitle"></span><button class="lock" id="lock" type="button">Spoilers locked</button></div>
+    <div class="syncbox" id="syncBox" hidden>
+      <label for="syncIn">When does the first line of dialogue start on your screen?</label>
+      <div class="row"><input id="syncIn" inputmode="numeric" placeholder="e.g. 3:17" autocomplete="off"><button class="btn small" id="syncSet" type="button">Set</button><button class="btn small ghost" id="syncClear" type="button">Clear</button></div>
+      <p class="note" id="syncMsg"></p>
+    </div>
+    <div class="status"><button class="chip syncchip" id="syncBtn" type="button" hidden>Sync</button><span class="chip" id="where"></span><span class="chip" id="epTitle"></span><button class="lock" id="lock" type="button">Spoilers locked</button></div>
   </div>
 </header>
 

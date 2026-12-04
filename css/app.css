@@ -297,3 +297,13 @@ main{padding:12px 0 60px}
 .vempty{position:absolute;z-index:2;left:50%;top:40%;transform:translate(-50%,-50%);max-width:340px;margin:0;padding:14px 16px;border-radius:10px;background:#fff;color:#33403b;text-align:center;box-shadow:0 6px 18px rgb(0 0 0/.2)}
 .vempty[hidden]{display:none}
 .cb-cards .dragging{z-index:5;box-shadow:0 18px 34px rgb(0 0 0/.7);cursor:grabbing}
+
+/* ---------- Sync with your player ---------- */
+.syncchip{color:#fff;cursor:pointer;font:inherit;font-size:14px}
+.syncbox{margin-top:10px;background:#1b2b27;border:1px solid #4d6660;border-radius:10px;padding:10px 12px}
+.syncbox[hidden]{display:none}
+.syncbox label{display:block;font-size:14px;color:#c6d3cd;margin-bottom:6px}
+.syncbox input{width:7em;min-height:44px;border-radius:8px;border:2px solid var(--red);background:#0f1a17;color:#fff;text-align:center;font-weight:700}
+.syncbox .btn{margin-top:0}
+.syncbox .btn.ghost{color:#fff;border-color:#4d6660}
+.syncbox .note{color:#c6d3cd;margin:6px 0 0}

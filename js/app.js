@@ -49,7 +49,8 @@ let show = null, byId = {}, conceptById = {}, shows = [], site = {}, map = null;
 // ---------- Visibility: the spoiler rule ----------
 // timeOffsets: seconds your player runs ahead of the subtitle times, per episode (e.g. a recap
 // the subtitle file doesn't include). Facts are compared and shown on your player's clock.
-const offsetOf = at => show?.timeOffsets?.[parts(at).label] || 0;
+// Your sync (set with the Sync control, saved in this browser) wins over any offset in show.json.
+const offsetOf = at => { const l = parts(at).label, mine = store.get(`sync:${show?.id}:${l}`); return mine != null ? mine : (show?.timeOffsets?.[l] || 0); };
 const onScreen = at => {
   const off = offsetOf(at), p = parts(at);
   if (!off || !p.time || p.time === "end") return at;
@@ -58,6 +59,7 @@ const onScreen = at => {
 };
 const seen = at => toKey(onScreen(at)) <= posKey(state);
 const shown = at => seen(at) || state.spoil;
+const answered = q => !!q.answer && shown(q.answer.at);
 const known = p => p.facts.some(f => shown(f.at));
 const conceptKnown = c => c.facts.some(f => shown(f.at));
 
@@ -142,6 +144,16 @@ function bindControls() {
     if (e.key === "ArrowDown") { e.preventDefault(); setTime(state.t - (e.shiftKey ? 10 : 60)); }
   };
   $("#tm").onfocus = e => e.target.select();
+  // Sync: line the episode up with your player using the first line of dialogue.
+  $("#syncBtn").onclick = () => { $("#syncBox").hidden = !$("#syncBox").hidden; if (!$("#syncBox").hidden) $("#syncIn").focus(); };
+  $("#syncSet").onclick = () => {
+    const label = `S${state.s}E${state.e}`, first = show.firstLines?.[label], v = parseTime($("#syncIn").value);
+    if (first == null) { $("#syncMsg").textContent = "No subtitle timing for this episode yet."; return; }
+    if (v == null) { $("#syncMsg").textContent = "Type a time like 3:17."; return; }
+    store.set(`sync:${show.id}:${label}`, v - first); render();
+  };
+  $("#syncClear").onclick = () => { store.set(`sync:${show.id}:S${state.s}E${state.e}`, null); try { localStorage.removeItem(`sync:${show.id}:S${state.s}E${state.e}`); } catch {} render(); };
+  $("#syncIn").onkeydown = e => { if (e.key === "Enter") $("#syncSet").click(); };
   document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { state.view = b.dataset.v; render(); });
   $("#tl").onclick = e => { const b = e.target.closest("button"); if (b) { state.tl = b.dataset.t; render(); } };
   $("#mtl").onclick = e => { const b = e.target.closest("button"); if (b) { state.mtl = b.dataset.t; state.sel = null; state.trail = []; render(); } };
@@ -271,6 +283,12 @@ function render() {
   $("#mn").value = state.t;
   if (document.activeElement !== $("#tm")) $("#tm").value = fmt(state.t);
   const label = `S${state.s}E${state.e}`;
+  {
+    const first = show.firstLines?.[label], off = offsetOf(label + "@00:00");
+    $("#syncBtn").hidden = first == null;
+    $("#syncMsg").textContent = first == null ? "" : off ? `Synced: your player is ${off > 0 ? "ahead" : "behind"} by ${fmt(Math.abs(off))}.` : "Not synced (using subtitle times).";
+    $("#syncBtn").textContent = off ? `Synced ${off > 0 ? "+" : "−"}${fmt(Math.abs(off))}` : "Sync";
+  }
   $("#where").textContent = `Season ${state.s} · Episode ${state.e} · ${fmt(state.t)}`;
   const loaded = toKey(label) <= toKey(show.loadedThrough);
   $("#epTitle").textContent = show.episodeTitles?.[label] ? `"${show.episodeTitles[label]}"${loaded ? "" : " · not loaded yet"}` : "Not loaded yet";
@@ -304,7 +322,7 @@ function renderPeople() {
     && (!state.q || [p.name, p.role, p.cast].join(" ").toLowerCase().includes(state.q)));
   $("#plist").innerHTML = list.map(p => {
     const facts = p.facts.filter(f => shown(f.at)).sort((a, b) => toKey(a.at) - toKey(b.at));
-    const qs = show.questions.filter(q => (q.about || []).includes(p.id) && shown(q.at));
+    const qs = show.questions.filter(q => (q.about || []).includes(p.id) && shown(q.at) && !answered(q));
     const tl = show.timelines[p.tlIndex]?.label || "";
     return `<details class="card pc" id="p-${esc(p.id)}" data-person="${esc(p.id)}">
       <summary>${av(p, true)}<div><h3>${esc(p.name)}</h3><div class="role">${esc(p.role)} · ${esc(tl)}${p.cast ? `<br>Played by ${esc(p.cast)}` : ""}</div></div>
@@ -488,8 +506,10 @@ function renderIdeas() {
     return `<div class="card" id="c-${esc(c.id)}"><div class="note">${esc(kinds()[kindOf(c)]?.label || "")}</div><h3>${esc(c.name)}</h3><p style="margin:4px 0 0">${esc(c.desc)}</p><ul class="facts">${fs.map(factLi).join("")}</ul>
       ${who.length ? `<ul class="links">${who.map(l => chip(l.label, byId[l.person].name, kindColor(c), `data-focus="${esc(l.person)}"`, "concept")).join("")}</ul>` : ""}
       <button type="button" class="btn small ghost" data-focus="${esc(c.id)}" style="margin-top:10px">Show on map</button></div>`;
-  }).join("") + `<h2 class="h2">Open questions</h2>` + show.questions.filter(q => shown(q.at)).map(q =>
-    `<div class="card" id="q-${esc(q.id)}"><h3>${esc(q.question)}</h3><details class="spec"><summary>Show fan speculation</summary><p>${esc(q.speculation)}</p></details></div>`).join("");
+  }).join("") + `<h2 class="h2">Open questions</h2>` + show.questions.filter(q => shown(q.at) && !answered(q)).map(q =>
+    `<div class="card" id="q-${esc(q.id)}"><h3>${esc(q.question)}</h3><details class="spec"><summary>Show fan speculation</summary><p>${esc(q.speculation)}</p></details></div>`).join("")
+    + (show.questions.some(answered) ? `<h2 class="h2">Answered</h2>` + show.questions.filter(answered).map(q =>
+    `<div class="card" id="q-${esc(q.id)}"><h3>${esc(q.question)}</h3><p style="margin:4px 0 0">${esc(q.answer.text)} <span class="tag">${esc(tagLabel(onScreen(q.answer.at), "subs"))}</span></p></div>`).join("") : "");
 }
 
 function renderNotes() {
