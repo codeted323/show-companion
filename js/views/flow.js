@@ -6,15 +6,16 @@
 // share. Tap a bar to light up every path through it, left and right.
 // People-to-people links aren't drawn here (see Columns or Arcs).
 // =====================================================================
-import { esc, trunc, onEmptyTap, KIND_ORDER, kindLabel, nodeColor } from "./common.js";
+import { esc, trunc, onEmptyTap, KIND_ORDER, kindLabel, nodeColor, viewport, emptyNote } from "./common.js";
 
 export function create(host, api) {
   const d3 = window.d3;
   host.innerHTML = `<div class="sank" data-scroll><svg></svg></div>`;
-  const box = host.querySelector(".sank"), svg = d3.select(box.querySelector("svg"));
+  const box = host.querySelector(".sank"), vp = viewport(box.querySelector("svg")), svg = vp.g;
   onEmptyTap(box, api);
 
   return {
+    reset: () => vp.reset(),
     update({ nodes, edges, selected, kinds, panelOpen }) {
       const W = box.clientWidth || 600, small = W < 600, panel = panelOpen && W > 700 ? 380 : 0;
       const cols = KIND_ORDER.filter(k => nodes.some(n => n.kind === k));
@@ -59,7 +60,8 @@ export function create(host, api) {
       for (const l of L) { const p = pos[l.s]; l.w0 = l.w * Math.max(0.1, k); l.y0 = p.outY; p.outY += l.w0 + (minH * l.w) / (weight[l.s] || 1); }
       L.sort((a, b) => (pos[a.s]?.y || 0) - (pos[b.s]?.y || 0));
       for (const l of L) { const p = pos[l.t]; l.y1 = p.inY; p.inY += l.w0 + (minH * l.w) / (weight[l.t] || 1); }
-      svg.attr("width", W - panel).attr("height", H);
+      vp.size(W - panel, H);
+      emptyNote(host, !shown.length, nodes.length && !nodes.some(n => n.kind !== "person") ? "Flow links people to places, groups and ideas. Turn at least one of those on in the Show menu." : undefined);
 
       // Highlight: every link on a path that runs through the selection, both directions.
       const hot = new Set(), hotN = new Set();

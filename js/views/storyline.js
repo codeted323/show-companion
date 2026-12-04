@@ -5,20 +5,21 @@
 // share a moment in that episode and split when they don't. Tap a line
 // to trace it and open its Case file; tap a cluster for that moment.
 // =====================================================================
-import { esc, trunc, onEmptyTap, nodeColor, tip } from "./common.js";
+import { esc, trunc, onEmptyTap, nodeColor, tip, viewport, emptyNote } from "./common.js";
 
 const LINE_COLORS = ["#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f", "#edc948", "#b07aa1", "#ff9da7", "#9c755f", "#86bcb6", "#d37295", "#a0cbe8", "#8cd17d", "#ffbe7d"];
 
 export function create(host, api) {
   const d3 = window.d3;
   host.innerHTML = `<div class="story-wrap"><div class="story" data-scroll><svg></svg></div></div>`;
-  const wrap = host.querySelector(".story-wrap"), box = host.querySelector(".story"), svg = d3.select(box.querySelector("svg"));
+  const wrap = host.querySelector(".story-wrap"), box = host.querySelector(".story"), vp = viewport(box.querySelector("svg")), svg = vp.g;
   const tt = tip(wrap);
   box.addEventListener("click", ev => { if (!ev.target.closest("[data-hit]") && !tt.el.hidden) { tt.hide(); ev.preventDefault(); } }, true);
   tt.el.addEventListener("click", ev => { const b = ev.target.closest("[data-pick]"); if (b) { ev.stopPropagation(); tt.hide(); api.select(b.dataset.pick); } });
   onEmptyTap(box, api);
 
   return {
+    reset: () => vp.reset(),
     update({ nodes, selected, story, panelOpen }) {
       const W = box.clientWidth || 600, small = W < 600;
       // People only (places/ideas join in only when People is switched off), and only
@@ -68,7 +69,7 @@ export function create(host, api) {
       });
       const H = Math.max(box.clientHeight, ...layout.map(l => Math.max(top, ...Object.values(l.ys)) + 40));
       const Wd = left + cols.length * colW + (small ? 70 : 140);
-      svg.attr("width", Math.max(W, Wd)).attr("height", H);
+      vp.size(Math.max(W, Wd), H); emptyNote(host, !keep.length);
 
       // Column headers.
       svg.selectAll("g.sh").data(layout, l => l.col.label).join(enter => { const g = enter.append("g").attr("class", "sh"); g.append("text").attr("class", "t1"); g.append("text").attr("class", "t2"); g.append("line"); return g; })

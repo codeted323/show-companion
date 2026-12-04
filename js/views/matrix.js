@@ -5,7 +5,7 @@
 // so they show up as blocks. Tap a square for what links them; tap a
 // name for its Case file. Scrolls both ways when the cast is big.
 // =====================================================================
-import { esc, trunc, adjacency, onEmptyTap, KIND_ORDER, nodeColor, tip } from "./common.js";
+import { esc, trunc, adjacency, onEmptyTap, KIND_ORDER, nodeColor, tip, viewport, emptyNote } from "./common.js";
 import { store } from "../util.js";
 
 export function create(host, api) {
@@ -13,7 +13,7 @@ export function create(host, api) {
   host.innerHTML = `<div class="mx-wrap"><div class="vbar" data-hit><label>Order <select class="mxsort">
       <option value="cluster">Clusters</option><option value="type">By type</option><option value="name">By name</option></select></label></div>
       <div class="mx" data-scroll><svg></svg></div></div>`;
-  const box = host.querySelector(".mx"), svg = d3.select(box.querySelector("svg")), sortSel = host.querySelector(".mxsort");
+  const box = host.querySelector(".mx"), vp = viewport(box.querySelector("svg")), svg = vp.g, sortSel = host.querySelector(".mxsort");
   const tt = tip(host.querySelector(".mx-wrap"));
   sortSel.value = store.get("mxSort", "cluster");
   let last = null;
@@ -46,7 +46,7 @@ export function create(host, api) {
     const L = small ? 92 : 130, T = small ? 92 : 130;
     const s = Math.max(small ? 11 : 10, Math.min(20, (W - panel - L - 10) / list.length));
     const idx = Object.fromEntries(list.map((n, i) => [n.id, i])), n = list.length;
-    svg.attr("width", L + n * s + 10).attr("height", T + n * s + 10);
+    vp.size(L + n * s + 10, T + n * s + 10); emptyNote(host, !n);
     const cells = [];
     for (const e of edges) if (idx[e.a] != null && idx[e.b] != null) { cells.push({ e, r: idx[e.a], c: idx[e.b] }); cells.push({ e, r: idx[e.b], c: idx[e.a] }); }
     const sel = selected, nb = sel ? adj.get(sel) || new Set() : null;
@@ -74,5 +74,5 @@ export function create(host, api) {
       .attr("transform", (d, i) => `translate(${L + i * s + s / 2 + 4},${T - 5}) rotate(-60)`).attr("font-size", Math.min(12, s * 0.8 + 2)).text(name)
       .classed("sel", d => d.id === sel).classed("dim", d => !!sel && d.id !== sel && !nb.has(d.id)).on("click", click);
   }
-  return { update: draw };
+  return { update: draw, reset: () => vp.reset() };
 }

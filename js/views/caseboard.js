@@ -4,8 +4,11 @@
 // yarn: red between people, blue to places, yellow to groups, green to
 // ideas. Tap a card: the board zooms in on it and its connections, and
 // the Case file opens. Tap empty space: close the file, then zoom out.
+// Drag a card to move it; its yarn follows, and the spot is remembered
+// (per show, in this browser). "Tidy" puts every card back.
 // =====================================================================
 import { esc, trunc, adjacency, onEmptyTap } from "./common.js";
+import { store } from "../util.js";
 
 const YARN = { person: "#e0483a", place: "#3d82e6", group: "#e3b23c", idea: "#4caf62" };
 const TAPE = { place: "Location", group: "Group", idea: "Theory" };
@@ -15,11 +18,13 @@ export function create(host, api) {
   const d3 = window.d3;
   host.innerHTML = `<div class="cb" data-board>
       <div class="cb-world"><svg class="cb-yarn"></svg><div class="cb-cards"></div></div>
-      <div class="cb-zoom" data-hit><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit">Fit</button></div>
+      <div class="cb-zoom" data-hit><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit">Fit</button><button type="button" data-z="tidy" title="Put moved cards back">Tidy</button></div>
     </div>`;
   const wrap = host.querySelector(".cb"), world = host.querySelector(".cb-world");
   const svg = d3.select(host.querySelector(".cb-yarn")), cards = host.querySelector(".cb-cards");
-  let pos = {}, sig = "", size = { w: 800, h: 600 }, last = null, lastSel = undefined, lastPanel = false;
+  let pos = {}, off = { x: 0, y: 0 }, sig = "", size = { w: 800, h: 600 }, last = null, lastSel = undefined, lastPanel = false;
+  const key = "boardPos:" + api.showId();
+  let saved = store.get(key, {}); // card id -> { x, y } in layout space, for cards you've moved
 
   const zoom = d3.zoom().scaleExtent([0.12, 2.5]).on("zoom", e => {
     world.style.transform = `translate(${e.transform.x}px,${e.transform.y}px) scale(${e.transform.k})`;
@@ -31,6 +36,7 @@ export function create(host, api) {
     const s = d3.select(wrap).transition().duration(300);
     if (b.dataset.z === "in") s.call(zoom.scaleBy, 1.4);
     else if (b.dataset.z === "out") s.call(zoom.scaleBy, 1 / 1.4);
+    else if (b.dataset.z === "tidy") { saved = {}; store.set(key, saved); sig = ""; if (last) this_.update(last); }
     else frame(null, true);
   });
 
@@ -39,7 +45,8 @@ export function create(host, api) {
     const sim = nodes.map((n, i) => {
       const a = i * 2.399, r = 60 + 22 * Math.sqrt(i);
       const cx = n.group === 0 ? -380 : n.group === 2 ? 520 : 60;
-      return { id: n.id, n, x: cx + r * Math.cos(a), y: r * Math.sin(a) };
+      const sv = saved[n.id];
+      return sv ? { id: n.id, n, x: sv.x, y: sv.y, fx: sv.x, fy: sv.y } : { id: n.id, n, x: cx + r * Math.cos(a), y: r * Math.sin(a) };
     });
     const byId = Object.fromEntries(sim.map(s => [s.id, s]));
     const links = edges.filter(e => byId[e.a] && byId[e.b]).map(e => ({ source: e.a, target: e.b }));
@@ -54,6 +61,7 @@ export function create(host, api) {
     const xs = sim.map(d => d.x), ys = sim.map(d => d.y), pad = 160;
     const minX = Math.min(...xs) - pad, minY = Math.min(...ys) - pad;
     size = { w: Math.max(...xs) - minX + pad, h: Math.max(...ys) - minY + pad };
+    off = { x: minX, y: minY };
     pos = Object.fromEntries(sim.map(d => [d.id, { x: d.x - minX, y: d.y - minY }]));
   }
 
@@ -70,6 +78,22 @@ export function create(host, api) {
         <span class="tape" style="background:${YARN[n.kind]}">${esc(TAPE[n.kind] || n.kind)}</span><span class="cap">${esc(n.name)}</span></button>`;
     }).join("");
     cards.querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", ev => { ev.stopPropagation(); api.select(b.dataset.id); }));
+    // Drag a card: it moves, its yarn follows, and the new spot is saved.
+    d3.selectAll(cards.querySelectorAll("[data-id]")).call(d3.drag()
+      .clickDistance(5)
+      .on("start", function () { this.classList.add("dragging"); })
+      .on("drag", function (ev) {
+        const id = this.dataset.id, k = d3.zoomTransform(wrap).k, p = pos[id];
+        p.x += ev.dx / k; p.y += ev.dy / k;
+        const w = this.offsetWidth, h = this.offsetHeight;
+        this.style.left = p.x - w / 2 + "px"; this.style.top = p.y - h / 2 + "px";
+        drawYarn();
+      })
+      .on("end", function () {
+        this.classList.remove("dragging");
+        const id = this.dataset.id;
+        saved[id] = { x: pos[id].x + off.x, y: pos[id].y + off.y }; store.set(key, saved);
+      }));
   }
 
   // Zoom the camera to a card and its connections (or to the whole board).
@@ -86,7 +110,7 @@ export function create(host, api) {
     (animate ? d3.select(wrap).transition().duration(650) : d3.select(wrap)).call(zoom.transform, t);
   }
 
-  function yarn(e, sel, nb) {
+  function yarn(e, sel) {
     const a = pos[e.a], b = pos[e.b];
     const sag = Math.min(80, Math.hypot(b.x - a.x, b.y - a.y) * 0.12);
     const kind = last.kindOf[e.a] === "person" && last.kindOf[e.b] === "person" ? "person" : (last.kindOf[e.a] !== "person" ? last.kindOf[e.a] : last.kindOf[e.b]);
@@ -94,19 +118,26 @@ export function create(host, api) {
     return { d: `M${a.x},${a.y - 60}Q${(a.x + b.x) / 2},${(a.y + b.y) / 2 - 60 + sag} ${b.x},${b.y - 60}`, color: YARN[kind] || YARN.person, on, dim: sel && !on };
   }
 
-  return {
+  function drawYarn() {
+    if (!last) return;
+    const sel = last.selected;
+    const ys = last.edges.filter(e => pos[e.a] && pos[e.b]).map(e => ({ e, ...yarn(e, sel) }));
+    svg.selectAll("path.yarn").data(ys, d => d.e.id).join("path").attr("class", d => `yarn${d.on ? " on" : ""}${d.dim ? " dim" : ""}`)
+      .attr("d", d => d.d).attr("stroke", d => d.color);
+    svg.selectAll("text.ylab").data(ys.filter(d => d.on), d => d.e.id).join("text").attr("class", "ylab")
+      .attr("x", d => (pos[d.e.a].x + pos[d.e.b].x) / 2).attr("y", d => (pos[d.e.a].y + pos[d.e.b].y) / 2 - 52)
+      .attr("text-anchor", "middle").text(d => trunc(d.e.label, 28));
+  }
+
+  const this_ = {
+    reset: () => frame(null, true),
     update(data) {
       last = { ...data, kindOf: Object.fromEntries(data.nodes.map(n => [n.id, n.kind])) };
       const s = data.nodes.map(n => n.id).join(",") + "|" + data.edges.length;
       const fresh = s !== sig;
       if (fresh) { sig = s; layout(data.nodes, data.edges); build(data.nodes); }
       const sel = data.selected, adj = adjacency(data.nodes, data.edges), nb = sel ? adj.get(sel) || new Set() : null;
-      const ys = data.edges.map(e => ({ e, ...yarn(e, sel, nb) }));
-      svg.selectAll("path.yarn").data(ys, d => d.e.id).join("path").attr("class", d => `yarn${d.on ? " on" : ""}${d.dim ? " dim" : ""}`)
-        .attr("d", d => d.d).attr("stroke", d => d.color);
-      svg.selectAll("text.ylab").data(ys.filter(d => d.on), d => d.e.id).join("text").attr("class", "ylab")
-        .attr("x", d => (pos[d.e.a].x + pos[d.e.b].x) / 2).attr("y", d => (pos[d.e.a].y + pos[d.e.b].y) / 2 - 52)
-        .attr("text-anchor", "middle").text(d => trunc(d.e.label, 28));
+      drawYarn();
       cards.querySelectorAll("[data-id]").forEach(c => {
         const id = c.dataset.id;
         c.classList.toggle("sel", id === sel);
@@ -116,4 +147,5 @@ export function create(host, api) {
       lastSel = sel; lastPanel = data.panelOpen;
     },
   };
+  return this_;
 }

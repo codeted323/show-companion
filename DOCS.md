@@ -193,8 +193,8 @@ Groups, Ideas & events) filter every view, and everything stays spoiler-safe: vi
 
 | View | File | What it is |
 |---|---|---|
-| Case board | `views/caseboard.js` | Investigation wall: photo cards for people, pinned index cards for places, groups and ideas, coloured yarn (red people, blue places, yellow groups, green ideas). Tap a card to zoom in on it and its connections. +/−/Fit buttons on the left. |
-| Cross-reference columns | `views/columns.js` | One column per type, every entry a tag, ribbons between columns; people-to-people links loop out to the left. Tap to light up connections. |
+| Case board | `views/caseboard.js` | Investigation wall: photo cards for people, pinned index cards for places, groups and ideas, coloured yarn (red people, blue places, yellow groups, green ideas). Tap a card to zoom in on it and its connections. **Drag a card to move it**; its yarn follows and the spot is saved in `boardPos:<show>`. +/−/Fit/Tidy buttons on the left (Tidy puts moved cards back). |
+| Cross-reference columns | `views/columns.js` | One column per type under coloured header bars, every entry a tag, ribbons between columns; people-to-people links loop out to the left. Tap an entry: unrelated entries disappear and related ones slide together at the top. |
 | Flow (Sankey) | `views/flow.js` | Same columns; bar height = how connected, ribbon thickness = how strong. Places, groups and ideas link through the people they share. Tapping traces every path through the selection. |
 | Arc diagram | `views/arcs.js` | Everything on one line with arcs for connections. Sort by type, first seen, or most connected. Vertical on phones. |
 | Matrix | `views/matrix.js` | Rows and columns of everything; a filled square = connected. "Clusters" order walks outward from the most connected entry so groups form blocks. Tap a square for what links them. |
@@ -208,12 +208,16 @@ Groups, Ideas & events) filter every view, and everything stays spoiler-safe: vi
   associates grouped by type, and a timeline of every fact you've seen.
 - Tap empty space or press Esc: first closes the Case file, then goes back one step along the Trail
   (the previous selection, then nothing selected).
+- **Moving around:** drag (one finger) to pan in every view; pinch, or Ctrl+scroll, to zoom; plain scroll or a
+  trackpad swipe pans. The pan/zoom is `viewport()` in `views/common.js` (the Case board has its own).
+- **Reset** (above the map) clears the selection and trail, closes the Case file and resets pan/zoom.
 - Your view, Show menu, and the Arcs/Matrix sort choices are remembered.
 
 **Adding your own view:** make `js/views/myview.js` exporting `create(host, api)` that returns `{ update(data) }`.
 `data` is `{ nodes, edges, selected, panelOpen, kinds, types, story }`. Call `api.select(id)` when something is
 tapped, and `api.back()` for empty space (or use `onEmptyTap(el, api)` from `common.js`). Mark tappable elements
-with `data-hit`. Then import it in `app.js`, add it to `VIEWS`, and add an `<option>` to `#mview` in `index.html`.
+with `data-hit`. For panning, draw into `viewport(svg).g`, call `.size(w, h)` with your content size, and return
+`reset()` so the Reset button works. Then import it in `app.js`, add it to `VIEWS`, and add an `<option>` to `#mview` in `index.html`.
 
 **Ring / Lateral details** (`map.js`):
 
@@ -327,6 +331,7 @@ Personal data lives in your browser's `localStorage` via `store` in `util.js`:
 | `pos:<showId>` | last position (`s`, `e`, `t`) and tab |
 | `note:<showId>:S3E7` | your notes for that episode |
 | `mapPrefs` | map view and Show-menu choices |
+| `boardPos:<showId>` | Case board cards you've dragged (cleared by Tidy) |
 | `arcSort`, `mxSort` | Arc diagram and Matrix ordering |
 
 It stays on one browser and device. Show data is read-only JSON in `data/`.

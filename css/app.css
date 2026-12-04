@@ -178,7 +178,9 @@ main{padding:12px 0 60px}
 .vpick select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--card);font-weight:600}
 .fig{height:clamp(460px,74vh,780px)}
 .vhost{position:absolute;inset:0}
-[data-scroll]{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch}
+[data-scroll]{position:absolute;inset:0;overflow:hidden}
+[data-scroll]>svg{display:block;touch-action:none;cursor:grab}
+[data-scroll]>svg:active{cursor:grabbing}
 .vbar{position:absolute;z-index:3;top:8px;right:10px;font-size:13px;color:#c9d6d1}
 .vbar select{min-height:36px;margin-left:6px;border-radius:8px;border:1px solid #3a4a45;background:#16201d;color:#fff;padding:0 8px}
 .arcs-wrap,.mx-wrap,.story-wrap{position:absolute;inset:0}
@@ -238,16 +240,15 @@ main{padding:12px 0 60px}
 
 /* ---------- Cross-reference columns ---------- */
 .xref{background:#111a22}
-.xref .colh,.sank .colh{fill:#9fb7c7;font:800 15px "Big Shoulders Display",sans-serif;letter-spacing:.04em}
-.xref .rib{fill:none;stroke-width:1.6;opacity:.38;transition:opacity .2s}
-.xref .rib.on{opacity:1;stroke-width:3;stroke:#fff!important}
-.xref .rib.dim{opacity:.05}
-.xref .tag rect:not(.bar){fill:#1e2b36;stroke:#2f4252}
-.xref .tag text{fill:#dbe6ee;font-family:"Public Sans",sans-serif;font-weight:600}
-.xref .tag.nb rect:not(.bar){stroke:#fff;stroke-width:1.5}
-.xref .tag.sel rect:not(.bar){fill:#fff}
-.xref .tag.sel text{fill:#111}
-.xref .tag.dim{opacity:.25}
+.sank .colh{fill:#9fb7c7;font:800 15px "Big Shoulders Display",sans-serif;letter-spacing:.04em}
+.xref .colh text{fill:#111;font:800 15px "Big Shoulders Display",sans-serif;letter-spacing:.06em}
+.xref{background:#0d1117}
+.xref .rib{fill:none;stroke-width:1.8}
+.xref .rib.on{stroke-width:3}
+.xref .tag .pill{fill:#1b2230}
+.xref .tag text{fill:#e6ecf5;font-family:"Public Sans",sans-serif;font-weight:700}
+.xref .tag.sel .pill{fill:#fff}
+.xref .tag.sel text{fill:#0d1117}
 
 /* ---------- Flow (Sankey) ---------- */
 .sank{background:#f6f4ef}
@@ -292,3 +293,7 @@ main{padding:12px 0 60px}
 .story .sl.sel .ln{stroke-width:5}
 .story .sl.dim{opacity:.12}
 .vtip .sc-t{font-size:13px;color:#5a6b66;margin-bottom:6px}
+
+.vempty{position:absolute;z-index:2;left:50%;top:40%;transform:translate(-50%,-50%);max-width:340px;margin:0;padding:14px 16px;border-radius:10px;background:#fff;color:#33403b;text-align:center;box-shadow:0 6px 18px rgb(0 0 0/.2)}
+.vempty[hidden]{display:none}
+.cb-cards .dragging{z-index:5;box-shadow:0 18px 34px rgb(0 0 0/.7);cursor:grabbing}

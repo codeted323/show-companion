@@ -5,7 +5,7 @@
 // met them, or by how connected they are. Horizontal on wide screens,
 // vertical on phones. Tap a name for its Case file.
 // =====================================================================
-import { esc, trunc, adjacency, onEmptyTap, KIND_ORDER, nodeColor } from "./common.js";
+import { esc, trunc, adjacency, onEmptyTap, KIND_ORDER, nodeColor, viewport, emptyNote } from "./common.js";
 import { store } from "../util.js";
 
 export function create(host, api) {
@@ -13,7 +13,7 @@ export function create(host, api) {
   host.innerHTML = `<div class="arcs-wrap"><div class="vbar" data-hit><label>Sort <select class="arcsort">
       <option value="type">By type</option><option value="first">By first seen</option><option value="deg">Most connected</option></select></label></div>
       <div class="arcs" data-scroll><svg></svg></div></div>`;
-  const box = host.querySelector(".arcs"), svg = d3.select(box.querySelector("svg")), sortSel = host.querySelector(".arcsort");
+  const box = host.querySelector(".arcs"), vp = viewport(box.querySelector("svg")), svg = vp.g, sortSel = host.querySelector(".arcsort");
   sortSel.value = store.get("arcSort", "type");
   let last = null;
   sortSel.onchange = () => { store.set("arcSort", sortSel.value); if (last) draw(last); };
@@ -46,7 +46,7 @@ export function create(host, api) {
       arc = e => { const a = p(idx[e.a]), b = p(idx[e.b]); const rx = Math.abs(b.x - a.x) / 2, ry = Math.min(rx, base - 16);
         return `M${a.x},${base}A${rx},${ry} 0 0,${a.x < b.x ? 1 : 0} ${b.x},${base}`; };
     }
-    svg.attr("width", w).attr("height", h);
+    vp.size(w, h); emptyNote(host, !nodes.length);
     const on = e => sel && (e.a === sel || e.b === sel);
     svg.selectAll("path.arc").data(edges, e => e.id).join("path")
       .attr("class", e => `arc${on(e) ? " on" : ""}${sel && !on(e) ? " dim" : ""}`).attr("d", arc).attr("stroke", e => e.color)
@@ -64,5 +64,5 @@ export function create(host, api) {
       .attr("transform", vertical ? "translate(-10,4)" : "translate(-4,12) rotate(-55)")
       .text(n => trunc(n.kind === "person" ? n.name : (n.short || n.name), vertical ? 20 : 22));
   }
-  return { update: draw };
+  return { update: draw, reset: () => vp.reset() };
 }

@@ -136,7 +136,8 @@ function bindControls() {
   document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { state.view = b.dataset.v; render(); });
   $("#tl").onclick = e => { const b = e.target.closest("button"); if (b) { state.tl = b.dataset.t; render(); } };
   $("#mtl").onclick = e => { const b = e.target.closest("button"); if (b) { state.mtl = b.dataset.t; state.sel = null; state.trail = []; render(); } };
-  $("#mapReset").onclick = () => { state.sel = null; state.trail = []; state.pop = null; renderMap(); };
+  // Reset: clear the selection and trail, close the Case file, and reset pan/zoom.
+  $("#mapReset").onclick = () => { state.sel = null; state.trail = []; state.pop = null; renderMap(); viewInst?.reset?.(); };
   $("#mview").onchange = e => { state.mview = e.target.value; state.pop = null; saveMapPrefs(); renderMap(); };
   $("#ddTypes").onchange = () => {
     state.mtypes = [...document.querySelectorAll("#ddTypes input:checked")].map(i => i.value);
@@ -175,6 +176,7 @@ const viewApi = {
   select: id => { state.sel = id; state.pop = id; state.trail = [...state.trail.filter(x => x !== id), id].slice(-6); renderMap(); },
   back: () => mapBack(),
   avatar: p => hooks.avatarContent(p, esc(initials(p.name))),
+  showId: () => show.id,
 };
 let viewInst = null, viewKey = null;
 
