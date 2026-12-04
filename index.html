@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ===== HOME: shown when the address has no #show ===== -->
+<section id="home" hidden>
+  <header class="top"><div class="wrap">
+    <h1>Show Companion</h1>
+    <p>Pick up where you left off. Only what you've seen shows up.</p>
+  </div></header>
+  <main class="wrap">
+    <div class="shows" id="showCards"></div>
+    <div class="card addshow">
+      <h3>Add a show</h3>
+      <p class="note">Shows are built by Claude from recaps and subtitles. Type the show, then send the request to Claude.</p>
+      <div class="row"><input id="newShow" placeholder="e.g. Severance" aria-label="Show name"><button class="btn" id="copyReq" type="button">Copy request</button><a class="btn ghost" id="issueReq" href="#" target="_blank" rel="noopener">Open as GitHub issue</a></div>
+      <p class="note" id="reqMsg"></p>
+    </div>
+  </main>
+</section>
+
+<!-- ===== SHOW: everything below is one show ===== -->
+<div id="app" hidden>
+<header class="top">
+  <div class="wrap">
+    <div class="titlerow">
+      <a class="homelink" href="#" title="All shows">All shows</a>
+      <h1 id="showTitle"></h1>
+      <button class="btn small ghost hookbtn" id="hookBtn" type="button" hidden></button>
+    </div>
+    <div class="pos">
+      <div><label for="se">Season</label><select id="se"></select></div>
+      <div><label for="ep">Episode</label><select id="ep"></select></div>
+      <div class="timebox">
+        <label for="tm">Paused at (min or min:sec)</label>
+        <div class="timectl">
+          <button type="button" class="step" data-step="-60" aria-label="Back one minute">−1m</button>
+          <button type="button" class="step" data-step="-10" aria-label="Back ten seconds">−10s</button>
+          <input id="tm" inputmode="numeric" autocomplete="off" value="0:00">
+          <button type="button" class="step" data-step="10" aria-label="Forward ten seconds">+10s</button>
+          <button type="button" class="step" data-step="60" aria-label="Forward one minute">+1m</button>
+        </div>
+        <input id="mn" type="range" min="0" max="4200" step="10" value="0" aria-label="Time slider">
+      </div>
+    </div>
+    <div class="status"><span class="chip" id="where"></span><span class="chip" id="epTitle"></span><button class="lock" id="lock" type="button">Spoilers locked</button></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Views"><div class="wrap" role="tablist">
+  <button role="tab" data-v="now" aria-selected="true">Right now</button>
+  <button role="tab" data-v="people">People</button>
+  <button role="tab" data-v="map">Map</button>
+  <button role="tab" data-v="story">Story so far</button>
+  <button role="tab" data-v="ideas">Places &amp; ideas</button>
+  <button role="tab" data-v="notes">My notes</button>
+</div></nav>
+
+<main class="wrap">
+  <p class="note" id="showNote"></p>
+
+  <section class="view on" id="v-now">
+    <div class="grid2">
+      <div>
+        <h2 class="h2">This episode so far</h2>
+        <div class="card"><ul class="facts" id="nowEv"></ul></div>
+        <h2 class="h2">Last episode, in short</h2>
+        <div class="card"><ul class="facts" id="prevEv"></ul></div>
+      </div>
+      <div>
+        <h2 class="h2">Who's in this episode</h2>
+        <div class="card"><div class="who" id="nowWho"></div><p class="note">Tap a name for their file.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-people">
+    <div class="filters">
+      <input id="find" type="search" placeholder="Search a name, job or actor">
+      <div class="seg" id="tl"></div>
+    </div>
+    <div id="plist"></div>
+  </section>
+
+  <section class="view" id="v-map">
+    <div class="filters mapbar">
+      <div class="seg" id="mtl"></div>
+      <details class="dd" id="ddWrap"><summary id="ddLabel">Show: everything</summary><div class="ddpanel" id="ddTypes"></div></details>
+      <div class="seg" id="mshape" aria-label="Layout"><button data-s="circle">Circle</button><button data-s="lateral">Lateral</button></div>
+      <button class="btn small ghost" id="mapReset" type="button">Overview</button>
+    </div>
+    <nav class="trail" id="trail" aria-label="Focus history"></nav>
+    <div class="fig board"><svg id="map" role="img" aria-label="Connections map"></svg>
+      <p class="maphint">Tap anything to focus on it. Drag to move, pinch or scroll to zoom.</p></div>
+    <div class="legend" id="legend"></div>
+    <div class="card" id="mapSel"><p class="empty">Nothing selected. Tap a person or an idea.</p></div>
+  </section>
+
+  <section class="view" id="v-story"><div id="story"></div></section>
+  <section class="view" id="v-ideas"><div id="ideas"></div></section>
+
+  <section class="view" id="v-notes">
+    <h2 class="h2">Notes for <span id="ntWhere"></span></h2>
+    <textarea id="nt" placeholder="Anything you want to remember about this episode…"></textarea>
+    <p class="note" id="ntSaved">Notes stay in this browser, one page per episode.</p>
+  </section>
+</main>
+</div>
+
+<div class="modal" id="modal" hidden><div class="card" role="dialog" aria-labelledby="mh">
+  <h3 id="mh">Show spoilers?</h3>
+  <p>This shows everything loaded for this show, including what comes after where you paused. Type <b>spoil</b> to confirm.</p>
+  <input id="code" autocomplete="off" aria-label="Passcode">
+  <div class="row"><button class="btn" id="mOk" type="button">Unlock</button><button class="btn ghost" id="mNo" type="button">Cancel</button></div>
+  <p class="note" id="mErr"></p>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

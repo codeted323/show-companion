@@ -1,0 +1,9 @@
+{
+ "_readme": "Your corrections. Anything here wins over show.json and survives Claude's updates. See DOCS.md, 'Fixing data yourself'.",
+ "people": [],
+ "concepts": [],
+ "relationships": [],
+ "conceptLinks": [],
+ "questions": [],
+ "hide": []
+}

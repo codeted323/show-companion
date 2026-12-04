@@ -1,0 +1,347 @@
+// =====================================================================
+// app.js: routing, state, and every view. Plain JavaScript, no framework.
+//
+// Address bar:  site/          -> home page (list of shows)
+//               site/#silo     -> that show
+// Flow:  openShow() -> state -> render() -> renderNow/People/Map/...
+// Every render function READS state and REWRITES its part of the page.
+// To change what's on screen: change state, call render(). See DOCS.md.
+// =====================================================================
+import { toKey, posKey, parts, tagLabel, fmt, parseTime } from "./time.js";
+import { esc, initials, store } from "./util.js";
+import { loadShow, loadShowList, loadSite } from "./data.js";
+import { createMap } from "./map.js";
+import * as hooks from "./hooks.js";
+
+const $ = sel => document.querySelector(sel);
+const MAX_T = 70 * 60; // slider range: 70 minutes
+const CONCEPT_COLOR = "#9b8cf0";
+const KIND_DEFAULTS = { place: { label: "Places", color: "#5aa9e6" }, group: { label: "Groups", color: "#e6c35a" }, idea: { label: "Ideas & events", color: "#9b8cf0" } };
+const kinds = () => ({ ...KIND_DEFAULTS, ...(show?.conceptKinds || {}) });
+const kindOf = c => c.kind || "idea";
+const kindColor = c => kinds()[kindOf(c)]?.color || CONCEPT_COLOR;
+
+// ---------- STATE ----------
+const state = {
+  showId: null,
+  s: 1, e: 1, t: 0,  // position: season, episode, SECONDS into the episode
+  spoil: false,      // spoilers unlocked (never saved)
+  view: "now",       // open tab
+  tl: "all",         // People tab filter
+  mtl: "all",        // Map tab timeline ("all" or a timeline id)
+  sel: null,         // focused node on the map (person id or concept id)
+  trail: [],         // focus history on the map
+  mshape: "circle",  // map layout: "circle" or "lateral"
+  mtypes: ["person", "place", "group", "idea"], // map type filter
+  q: "",             // People tab search
+};
+let show = null, byId = {}, conceptById = {}, shows = [], site = {}, map = null;
+
+// ---------- Visibility: the spoiler rule ----------
+const seen = at => toKey(at) <= posKey(state);
+const shown = at => seen(at) || state.spoil;
+const known = p => p.facts.some(f => shown(f.at));
+const conceptKnown = c => c.facts.some(f => shown(f.at));
+
+// ---------- Routing ----------
+async function boot() {
+  [shows, site] = await Promise.all([loadShowList(), loadSite()]);
+  bindControls();
+  window.addEventListener("hashchange", route);
+  await route();
+}
+
+async function route() {
+  const id = location.hash.slice(1);
+  const entry = shows.find(s => s.id === id);
+  if (!entry) { renderHome(); return; }
+  $("#home").hidden = true; $("#app").hidden = false;
+  if (state.showId !== id) await openShow(entry);
+  else render();
+}
+
+function renderHome() {
+  $("#app").hidden = true; $("#home").hidden = false; document.title = "Show Companion";
+  $("#showCards").innerHTML = shows.map(s => {
+    const p = store.get(`pos:${s.id}`);
+    const where = p ? `You're at S${p.s}E${p.e} · ${fmt(p.t ?? (p.m || 0) * 60)}` : "Not started";
+    return `<a class="card showcard" href="#${esc(s.id)}"><h3>${esc(s.title)}</h3><div class="meta">${esc(where)}</div>${s.blurb ? `<div class="meta">${esc(s.blurb)}</div>` : ""}<div class="go">Open</div></a>`;
+  }).join("") || `<p class="empty">No shows yet. Add one below.</p>`;
+  const msg = () => (site.addShowMessage || "Set up {show} in Show Companion").replace("{show}", $("#newShow").value.trim() || "…");
+  const upd = () => {
+    const name = $("#newShow").value.trim();
+    $("#issueReq").href = site.repo ? `https://github.com/${site.repo}/issues/new?title=${encodeURIComponent(msg())}&labels=setup` : "#";
+    $("#issueReq").hidden = !site.repo || !name;
+  };
+  $("#newShow").oninput = upd; upd();
+  $("#copyReq").onclick = async () => {
+    if (!$("#newShow").value.trim()) { $("#reqMsg").textContent = "Type a show name first."; return; }
+    try { await navigator.clipboard.writeText(msg()); $("#reqMsg").textContent = `Copied: "${msg()}". Paste it into your Claude chat.`; }
+    catch { $("#reqMsg").textContent = `Copy this into your Claude chat: ${msg()}`; }
+  };
+}
+
+async function openShow(entry) {
+  show = await loadShow(entry);
+  show.timelines.forEach((t, i) => t.index = i);
+  for (const p of show.people) p.tlIndex = Math.max(0, show.timelines.findIndex(t => t.id === p.timeline));
+  show.conceptLinks ||= [];
+  byId = Object.fromEntries(show.people.map(p => [p.id, p]));
+  conceptById = Object.fromEntries(show.concepts.map(c => [c.id, c]));
+  const saved = store.get(`pos:${show.id}`, {});
+  if (saved.t == null && saved.m != null) saved.t = saved.m * 60; // older saves stored minutes
+  Object.assign(state, { showId: show.id, s: show.seasons[0].n, e: 1, t: 0, spoil: false, sel: null, trail: [], tl: "all", mtl: "all" },
+    { s: saved.s ?? show.seasons[0].n, e: saved.e ?? 1, t: saved.t ?? 0, view: saved.view || "now" });
+  $("#showTitle").textContent = `${show.title} · who's who`;
+  document.title = `${show.title} · who's who`;
+  const ch = show.changes?.at(-1);
+  $("#showNote").textContent = [show.note, ch ? `Last update ${ch.date}: ${ch.text}` : "", show.overridden ? "Your overrides.json corrections are applied." : ""].filter(Boolean).join(" ");
+  $("#se").innerHTML = show.seasons.map(s => `<option value="${s.n}">${s.n}</option>`).join("");
+  $("#tl").innerHTML = `<button data-t="all">All</button>` + show.timelines.map(t => `<button data-t="${esc(t.id)}">${esc(t.label)}</button>`).join("");
+  $("#mtl").innerHTML = `<button data-t="all">All</button>` + show.timelines.map(t => `<button data-t="${esc(t.id)}">${esc(t.label)}</button>`).join("");
+  const mp = store.get("mapPrefs", {});
+  if (mp.shape) state.mshape = mp.shape;
+  if (Array.isArray(mp.types)) state.mtypes = mp.types;
+  $("#ddTypes").innerHTML = [["person", "People"], ...Object.entries(kinds()).map(([k, v]) => [k, v.label])]
+    .map(([k, l]) => `<label><input type="checkbox" value="${esc(k)}"> ${esc(l)}</label>`).join("");
+  $("#hookBtn").hidden = !hooks.toolbarButton.show; $("#hookBtn").textContent = hooks.toolbarButton.label;
+  render();
+}
+
+// ---------- Controls ----------
+function setTime(t) { state.t = Math.max(0, Math.min(MAX_T, Math.round(t))); render(); }
+
+function bindControls() {
+  $("#se").onchange = e => { state.s = +e.target.value; state.e = 1; state.t = 0; render(); };
+  $("#ep").onchange = e => { state.e = +e.target.value; state.t = 0; render(); };
+  $("#mn").oninput = e => setTime(+e.target.value);
+  document.querySelectorAll(".step").forEach(b => b.onclick = () => setTime(state.t + +b.dataset.step));
+  const commit = () => { const v = parseTime($("#tm").value); if (v == null) $("#tm").value = fmt(state.t); else setTime(v); };
+  $("#tm").onchange = commit;
+  $("#tm").onkeydown = e => {
+    if (e.key === "Enter") { commit(); e.target.blur(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); setTime(state.t + (e.shiftKey ? 10 : 60)); }
+    if (e.key === "ArrowDown") { e.preventDefault(); setTime(state.t - (e.shiftKey ? 10 : 60)); }
+  };
+  $("#tm").onfocus = e => e.target.select();
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { state.view = b.dataset.v; render(); });
+  $("#tl").onclick = e => { const b = e.target.closest("button"); if (b) { state.tl = b.dataset.t; render(); } };
+  $("#mtl").onclick = e => { const b = e.target.closest("button"); if (b) { state.mtl = b.dataset.t; state.sel = null; state.trail = []; render(); } };
+  $("#mapReset").onclick = () => { state.sel = null; state.trail = []; renderMap(); };
+  $("#mshape").onclick = e => { const b = e.target.closest("button"); if (b) { state.mshape = b.dataset.s; saveMapPrefs(); renderMap(); } };
+  $("#ddTypes").onchange = () => {
+    state.mtypes = [...document.querySelectorAll("#ddTypes input:checked")].map(i => i.value);
+    saveMapPrefs(); renderMap();
+  };
+  document.addEventListener("click", e => { const dd = $("#ddWrap"); if (dd.open && !dd.contains(e.target)) dd.open = false; });
+  $("#find").oninput = e => { state.q = e.target.value.toLowerCase(); renderPeople(); };
+  $("#lock").onclick = () => {
+    if (state.spoil) { state.spoil = false; render(); return; }
+    $("#modal").hidden = false; $("#code").value = ""; $("#mErr").textContent = ""; $("#code").focus();
+  };
+  $("#mNo").onclick = () => $("#modal").hidden = true;
+  $("#mOk").onclick = () => {
+    if ($("#code").value.trim().toLowerCase() === "spoil") { state.spoil = true; $("#modal").hidden = true; render(); }
+    else $("#mErr").textContent = "That's not it. Type the word spoil.";
+  };
+  $("#code").onkeydown = e => { if (e.key === "Enter") $("#mOk").click(); };
+  $("#hookBtn").onclick = () => hooks.onToolbarButton({ show, people: show.people, rerender: render });
+  document.addEventListener("click", e => {
+    const o = e.target.closest("[data-open]"); if (o) { openPerson(o.dataset.open); return; }
+    const c = e.target.closest("[data-concept]"); if (c) { openConcept(c.dataset.concept); return; }
+    const f = e.target.closest("[data-focus]"); if (f) { e.preventDefault(); focusOn(f.dataset.focus); return; }
+    const b = e.target.closest(".custom-btn");
+    if (b) { e.preventDefault(); const card = b.closest(".pc"); hooks.onCustomButton({ person: byId[b.dataset.person], show, card, avatar: card.querySelector(".av") }); }
+  });
+  map = createMap($("#map"), { onSelect: focusOn });
+  new ResizeObserver(() => { if (state.view === "map" && show) map.redraw(); }).observe($("#map"));
+}
+
+function saveMapPrefs() { store.set("mapPrefs", { shape: state.mshape, types: state.mtypes }); }
+
+function focusOn(id) {
+  if (state.sel === id) return;
+  state.sel = id;
+  state.trail = [...state.trail.filter(x => x !== id), id].slice(-6);
+  if (state.view !== "map") { state.view = "map"; render(); } else renderMap();
+}
+function openPerson(id) {
+  state.view = "people"; state.tl = "all"; state.q = ""; $("#find").value = ""; render();
+  const d = document.getElementById("p-" + id); if (d) { d.open = true; d.scrollIntoView({ block: "start" }); }
+}
+function openConcept(id) {
+  state.view = "ideas"; render();
+  document.getElementById("c-" + id)?.scrollIntoView({ block: "start" });
+}
+
+// ---------- Shared HTML pieces ----------
+const av = (p, big) => `<span class="av ${p.tlIndex === 1 ? "tl2" : ""} ${big ? "big" : ""}" aria-hidden="true">${hooks.avatarContent(p, esc(initials(p.name)))}</span>`;
+const factLi = f => `<li class="${seen(f.at) ? "" : "spoil"}"><span class="tag">${esc(tagLabel(f.at, f.timing))}</span>${esc(f.text)}</li>`;
+const types = () => show.relationshipTypes;
+
+function visibleRels() {
+  const m = new Map();
+  for (const r of [...show.relationships].sort((x, y) => toKey(x.at) - toKey(y.at)))
+    if (shown(r.at) && byId[r.a] && byId[r.b] && known(byId[r.a]) && known(byId[r.b])) m.set([r.a, r.b].sort().join("|"), r);
+  return [...m.values()];
+}
+const visibleCL = () => show.conceptLinks.filter(l => shown(l.at) && byId[l.person] && conceptById[l.concept] && known(byId[l.person]));
+const peopleLinks = id => visibleRels().filter(r => r.a === id || r.b === id).map(r => ({ other: r.a === id ? r.b : r.a, ...r }));
+const chip = (label, name, color, attr, cls = "") => `<li class="${cls}" style="border-color:${color}"><a href="#" ${attr}>${esc(label)}: <b>${esc(name)}</b></a></li>`;
+function linkList(id) {
+  const ps = peopleLinks(id).map(l => chip(l.label, byId[l.other].name, types()[l.type]?.color, `data-focus="${esc(l.other)}"`));
+  const cs = visibleCL().filter(l => l.person === id).map(l => chip(l.label, conceptById[l.concept].name, kindColor(conceptById[l.concept]), `data-focus="${esc(l.concept)}"`, "concept"));
+  return ps.length + cs.length ? `<ul class="links">${ps.join("")}${cs.join("")}</ul>` : "";
+}
+
+function epFacts(label) {
+  const out = [];
+  for (const p of show.people) for (const f of p.facts) if (parts(f.at).label === label) out.push({ ...f, who: p.name });
+  for (const c of show.concepts) for (const f of c.facts) if (parts(f.at).label === label) out.push({ ...f, who: c.name });
+  const seenText = new Set();
+  return out.sort((a, b) => toKey(a.at) - toKey(b.at)).filter(f => !seenText.has(f.text) && seenText.add(f.text));
+}
+
+// ---------- RENDER ----------
+function render() {
+  if (!show) return;
+  const season = show.seasons.find(x => x.n === state.s) || show.seasons[0];
+  state.s = season.n; state.e = Math.min(state.e, season.episodes);
+  $("#se").value = state.s;
+  $("#ep").innerHTML = Array.from({ length: season.episodes }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
+  $("#ep").value = state.e;
+  $("#mn").value = state.t;
+  if (document.activeElement !== $("#tm")) $("#tm").value = fmt(state.t);
+  const label = `S${state.s}E${state.e}`;
+  $("#where").textContent = `Season ${state.s} · Episode ${state.e} · ${fmt(state.t)}`;
+  const loaded = toKey(label) <= toKey(show.loadedThrough);
+  $("#epTitle").textContent = show.episodeTitles?.[label] ? `"${show.episodeTitles[label]}"${loaded ? "" : " · not loaded yet"}` : "Not loaded yet";
+  $("#lock").textContent = state.spoil ? "Spoilers showing · lock" : "Spoilers locked";
+  $("#lock").classList.toggle("on", state.spoil);
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === state.view));
+  document.querySelectorAll("#app .view").forEach(v => v.classList.toggle("on", v.id === "v-" + state.view));
+  document.querySelectorAll("#tl button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === state.tl));
+  document.querySelectorAll("#mtl button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === state.mtl));
+  renderNow(); renderPeople(); renderStory(); renderIdeas(); renderNotes();
+  if (state.view === "map") renderMap();
+  store.set(`pos:${show.id}`, { s: state.s, e: state.e, t: state.t, view: state.view });
+  hooks.afterRender({ show, state });
+}
+
+function renderNow() {
+  const label = `S${state.s}E${state.e}`;
+  const cur = epFacts(label).filter(f => shown(f.at));
+  $("#nowEv").innerHTML = cur.map(f => factLi({ ...f, text: `${f.who}: ${f.text}` })).join("")
+    || `<li class="empty">Nothing yet at this point. Move the time forward.</li>`;
+  const prev = state.e > 1 ? epFacts(`S${state.s}E${state.e - 1}`) : [];
+  $("#prevEv").innerHTML = prev.length ? prev.map(f => factLi({ ...f, text: `${f.who}: ${f.text}` })).join("")
+    : `<li class="empty">See "Story so far" for earlier episodes.</li>`;
+  const who = show.people.filter(p => p.facts.some(f => parts(f.at).label === label && shown(f.at)));
+  $("#nowWho").innerHTML = who.map(p => `<button type="button" data-open="${esc(p.id)}">${av(p)}<span>${esc(p.name)}</span></button>`).join("")
+    || `<span class="empty">No one yet.</span>`;
+}
+
+function renderPeople() {
+  const list = show.people.filter(p => known(p) && (state.tl === "all" || p.timeline === state.tl)
+    && (!state.q || [p.name, p.role, p.cast].join(" ").toLowerCase().includes(state.q)));
+  $("#plist").innerHTML = list.map(p => {
+    const facts = p.facts.filter(f => shown(f.at));
+    const qs = show.questions.filter(q => (q.about || []).includes(p.id) && shown(q.at));
+    const tl = show.timelines[p.tlIndex]?.label || "";
+    return `<details class="card pc" id="p-${esc(p.id)}" data-person="${esc(p.id)}">
+      <summary>${av(p, true)}<div><h3>${esc(p.name)}</h3><div class="role">${esc(p.role)} · ${esc(tl)}${p.cast ? `<br>Played by ${esc(p.cast)}` : ""}</div></div>
+        ${hooks.customButton.show ? `<button type="button" class="btn small ghost custom-btn" data-person="${esc(p.id)}">${esc(hooks.customButton.label)}</button>` : ""}
+      </summary>
+      <ul class="facts">${facts.map(factLi).join("")}</ul>
+      ${linkList(p.id)}
+      <button type="button" class="btn small ghost" data-focus="${esc(p.id)}" style="margin-top:10px">Show on map</button>
+      ${qs.map(q => `<details class="spec"><summary>Fan speculation: ${esc(q.question)}</summary><p>${esc(q.speculation)}</p></details>`).join("")}
+    </details>`;
+  }).join("") || `<p class="empty">No one matches yet.</p>`;
+}
+
+function mapData() {
+  const want = new Set(state.mtypes);
+  const inTl = show.people.filter(p => known(p) && (state.mtl === "all" || p.timeline === state.mtl));
+  const tlIds = new Set(inTl.map(p => p.id));
+  const cls = visibleCL().filter(l => tlIds.has(l.person));
+  const concepts = show.concepts.filter(c => want.has(kindOf(c)) && cls.some(l => l.concept === c.id));
+  const cSet = new Set(concepts.map(c => c.id));
+  const people = want.has("person") ? inTl : [];
+  const pSet = new Set(people.map(p => p.id));
+  const nodes = [
+    ...people.map(p => ({ id: p.id, kind: "person", name: p.name, short: p.name.replace(/^(The|Deputy|Senator|Dr\.?)\s+/, "").split(/[\s(]/)[0], initials: initials(p.name), group: p.tlIndex === 1 ? 2 : 0 })),
+    ...concepts.map(c => ({ id: c.id, kind: kindOf(c), name: c.name, short: c.short || c.name.replace(/^The\s+/, "").split(/\s+/).slice(0, 2).join(" ").slice(0, 14), initials: "", group: 1, color: kindColor(c) })),
+  ];
+  const edges = [
+    ...visibleRels().filter(r => pSet.has(r.a) && pSet.has(r.b)).map(r => ({ id: r.id || `${r.a}|${r.b}`, a: r.a, b: r.b, color: types()[r.type]?.color || "#888", label: r.label })),
+    ...cls.filter(l => pSet.has(l.person) && cSet.has(l.concept)).map(l => ({ id: l.id, a: l.person, b: l.concept, color: kindColor(conceptById[l.concept]), label: l.label })),
+  ];
+  // People hidden: connect places/ideas that share people, labelled with who links them.
+  if (!want.has("person")) {
+    const who = new Map(concepts.map(c => [c.id, new Set(cls.filter(l => l.concept === c.id).map(l => l.person))]));
+    for (let i = 0; i < concepts.length; i++) for (let j = i + 1; j < concepts.length; j++) {
+      const shared = [...who.get(concepts[i].id)].filter(p => who.get(concepts[j].id).has(p));
+      if (shared.length) edges.push({ id: `via-${concepts[i].id}-${concepts[j].id}`, a: concepts[i].id, b: concepts[j].id, color: "#8fa9a0",
+        label: "via " + shared.slice(0, 2).map(p => byId[p].name.split(" ")[0]).join(", ") + (shared.length > 2 ? ` +${shared.length - 2}` : "") });
+    }
+  }
+  return { nodes, edges };
+}
+
+function renderMap() {
+  const { nodes, edges } = mapData();
+  if (state.sel && !nodes.some(n => n.id === state.sel)) state.sel = null;
+  map.update({ nodes, edges, selected: state.sel, shape: state.mshape });
+  document.querySelectorAll("#mshape button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === state.mshape));
+  document.querySelectorAll("#ddTypes input").forEach(i => i.checked = state.mtypes.includes(i.value));
+  const all = $("#ddTypes").querySelectorAll("input").length;
+  $("#ddLabel").textContent = state.mtypes.length === all ? "Show: everything" : state.mtypes.length ? "Show: " + [...document.querySelectorAll("#ddTypes input:checked")].map(i => i.parentElement.textContent.trim()).join(", ") : "Show: nothing";
+  const shapes = { person: "●", place: "■", group: "⬢", idea: "◆" };
+  $("#legend").innerHTML = `<span class="lg-h">Shapes</span><span><b class="sh" style="color:#4f9d93">●</b>People</span>`
+    + Object.entries(kinds()).map(([k, v]) => `<span><b class="sh" style="color:${v.color}">${shapes[k] || "◆"}</b>${esc(v.label)}</span>`).join("")
+    + `<span class="lg-h">Lines</span>` + Object.values(types()).map(t => `<span><i style="background:${t.color}"></i>${esc(t.label)}</span>`).join("");
+  if (!nodes.length) $("#mapSel").innerHTML = `<p class="empty">Nothing to show. Turn on at least one type in the "Show" menu.</p>`;
+  const nameOf = id => byId[id]?.name || conceptById[id]?.name || id;
+  $("#trail").innerHTML = state.trail.length ? `<span>Trail:</span>` + state.trail.map((id, i) => (i ? `<span>›</span>` : "") + `<button type="button" data-focus="${esc(id)}">${esc(nameOf(id))}</button>`).join("") : "";
+  const p = byId[state.sel], c = conceptById[state.sel];
+  if (p) {
+    $("#mapSel").innerHTML = `<div style="display:flex;gap:12px;align-items:center">${av(p, true)}<div><h3>${esc(p.name)}</h3><div class="note">${esc(p.role)}${p.cast ? ` · Played by ${esc(p.cast)}` : ""}</div></div></div>${linkList(p.id)}<button class="btn" type="button" data-open="${esc(p.id)}">Open full file</button>`;
+  } else if (c) {
+    const who = visibleCL().filter(l => l.concept === c.id);
+    $("#mapSel").innerHTML = `<div class="note">${esc(kinds()[kindOf(c)]?.label || "")}</div><h3>${esc(c.name)}</h3><p style="margin:4px 0">${esc(c.desc)}</p><ul class="links">${who.map(l => chip(l.label, byId[l.person].name, kindColor(c), `data-focus="${esc(l.person)}"`, "concept")).join("")}</ul><button class="btn" type="button" data-concept="${esc(c.id)}">Open in Places &amp; ideas</button>`;
+  } else if (nodes.length) $("#mapSel").innerHTML = `<p class="empty">Nothing selected. Tap a person, place, group or idea.</p>`;
+}
+
+function renderStory() {
+  const labels = [...new Set([...show.people, ...show.concepts].flatMap(x => x.facts.map(f => parts(f.at).label)))].sort((a, b) => toKey(a) - toKey(b));
+  $("#story").innerHTML = labels.map(label => {
+    const fs = epFacts(label).filter(f => shown(f.at)); if (!fs.length) return "";
+    const p = parts(label), seasonOnly = fs.every(f => f.timing === "season");
+    const title = seasonOnly ? `Season ${p.s}` : `Season ${p.s} · Episode ${p.e}${show.episodeTitles?.[label] ? ` "${show.episodeTitles[label]}"` : ""}`;
+    return `<details class="card" id="story-${label}" ${label === `S${state.s}E${state.e}` ? "open" : ""}><summary><h3 style="display:inline">${esc(title)}</h3></summary><ul class="facts">${fs.map(f => factLi({ ...f, text: `${f.who}: ${f.text}` })).join("")}</ul></details>`;
+  }).join("");
+}
+
+function renderIdeas() {
+  $("#ideas").innerHTML = show.concepts.filter(conceptKnown).map(c => {
+    const fs = c.facts.filter(f => shown(f.at));
+    const who = visibleCL().filter(l => l.concept === c.id);
+    return `<div class="card" id="c-${esc(c.id)}"><div class="note">${esc(kinds()[kindOf(c)]?.label || "")}</div><h3>${esc(c.name)}</h3><p style="margin:4px 0 0">${esc(c.desc)}</p><ul class="facts">${fs.map(factLi).join("")}</ul>
+      ${who.length ? `<ul class="links">${who.map(l => chip(l.label, byId[l.person].name, kindColor(c), `data-focus="${esc(l.person)}"`, "concept")).join("")}</ul>` : ""}
+      <button type="button" class="btn small ghost" data-focus="${esc(c.id)}" style="margin-top:10px">Show on map</button></div>`;
+  }).join("") + `<h2 class="h2">Open questions</h2>` + show.questions.filter(q => shown(q.at)).map(q =>
+    `<div class="card" id="q-${esc(q.id)}"><h3>${esc(q.question)}</h3><details class="spec"><summary>Show fan speculation</summary><p>${esc(q.speculation)}</p></details></div>`).join("");
+}
+
+function renderNotes() {
+  const k = `note:${show.id}:S${state.s}E${state.e}`;
+  $("#ntWhere").textContent = `Season ${state.s}, Episode ${state.e}`;
+  $("#nt").value = store.get(k, "");
+  $("#nt").oninput = () => { $("#ntSaved").textContent = store.set(k, $("#nt").value) ? "Saved in this browser." : "Couldn't save here. Copy your notes somewhere safe."; };
+}
+
+boot().catch(err => {
+  console.error(err);
+  document.body.insertAdjacentHTML("afterbegin", `<p class="card" style="margin:16px">Couldn't load the show data (${esc(err.message)}). If you opened index.html straight from your computer, run a local server instead (see DOCS.md).</p>`);
+});
