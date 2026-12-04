@@ -64,6 +64,7 @@ Then open http://localhost:8000. GitHub Pages works as-is.
   "changes": [{ "date": "2026-12-04", "text": "What changed" }],   // newest last; shown under the tabs
   "note": "Data caveats, shown under the tabs",
   "loadedThrough": "S3E7",                      // later episodes say "not loaded yet"
+  "timeOffsets": { "S3E7": 151 },               // optional: seconds your player runs ahead of the subtitle times
   "timelines": [
     { "id": "silo", "label": "Silo 18", "hub": "juliette" },
     { "id": "past", "label": "Before Times", "hub": "daniel" }

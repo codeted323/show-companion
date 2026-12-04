@@ -1327,7 +1327,7 @@
      "id": "f-amy-1"
     },
     {
-     "at": "S3E7@50:30",
+     "at": "S3E7@50:57",
      "text": "Chained up in Judicial Seclusion, terrified.",
      "timing": "subs",
      "id": "f-amy-2"
@@ -3514,7 +3514,7 @@
    "at": "S3E5@13:00"
   }
  ],
- "version": 4,
+ "version": 5,
  "changes": [
   {
    "date": "2026-12-04",
@@ -3527,6 +3527,10 @@
   {
    "date": "2026-12-04",
    "text": "Added a short who-they-are summary for every character, which updates as the story reveals more."
+  },
+  {
+   "date": "2026-12-04",
+   "text": "Episode 7 times now match Ted's Apple TV player, which runs 2:31 ahead of the subtitle files (checked against Amy in Judicial Seclusion at 53:28). Amy's Seclusion fact moved to the exact start of the scene."
   }
  ],
  "conceptKinds": {
@@ -3542,5 +3546,8 @@
    "label": "Ideas & events",
    "color": "#9b8cf0"
   }
+ },
+ "timeOffsets": {
+  "S3E7": 151
  }
 }

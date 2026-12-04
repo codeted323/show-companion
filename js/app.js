@@ -22,7 +22,7 @@ const VIEWS = { board: caseboard, columns, flow, arcs, matrix, story: storyline 
 import * as hooks from "./hooks.js";
 
 const $ = sel => document.querySelector(sel);
-const MAX_T = 70 * 60; // slider range: 70 minutes
+const MAX_T = 75 * 60; // slider range: 70 minutes
 const CONCEPT_COLOR = "#9b8cf0";
 const KIND_DEFAULTS = { place: { label: "Places", color: "#5aa9e6" }, group: { label: "Groups", color: "#e6c35a" }, idea: { label: "Ideas & events", color: "#9b8cf0" } };
 const kinds = () => ({ ...KIND_DEFAULTS, ...(show?.conceptKinds || {}) });
@@ -47,7 +47,16 @@ const state = {
 let show = null, byId = {}, conceptById = {}, shows = [], site = {}, map = null;
 
 // ---------- Visibility: the spoiler rule ----------
-const seen = at => toKey(at) <= posKey(state);
+// timeOffsets: seconds your player runs ahead of the subtitle times, per episode (e.g. a recap
+// the subtitle file doesn't include). Facts are compared and shown on your player's clock.
+const offsetOf = at => show?.timeOffsets?.[parts(at).label] || 0;
+const onScreen = at => {
+  const off = offsetOf(at), p = parts(at);
+  if (!off || !p.time || p.time === "end") return at;
+  const [m, s] = p.time.split(":").map(Number), t = m * 60 + s + off;
+  return `${p.label}@${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+};
+const seen = at => toKey(onScreen(at)) <= posKey(state);
 const shown = at => seen(at) || state.spoil;
 const known = p => p.facts.some(f => shown(f.at));
 const conceptKnown = c => c.facts.some(f => shown(f.at));
@@ -213,7 +222,7 @@ function openConcept(id) {
 
 // ---------- Shared HTML pieces ----------
 const av = (p, big) => `<span class="av ${p.tlIndex === 1 ? "tl2" : ""} ${big ? "big" : ""}" aria-hidden="true">${hooks.avatarContent(p, esc(initials(p.name)))}</span>`;
-const factLi = f => `<li class="${seen(f.at) ? "" : "spoil"}"><span class="tag">${esc(tagLabel(f.at, f.timing))}</span>${esc(f.text)}</li>`;
+const factLi = f => `<li class="${seen(f.at) ? "" : "spoil"}"><span class="tag">${esc(tagLabel(onScreen(f.at), f.timing))}</span>${esc(f.text)}</li>`;
 const types = () => show.relationshipTypes;
 
 function visibleRels() {
