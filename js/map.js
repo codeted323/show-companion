@@ -21,7 +21,7 @@
 
 const DUR = 650;
 
-export function createMap(svgEl, { onSelect }) {
+export function createMap(svgEl, { onSelect, onBackground = () => {} }) {
   const d3 = window.d3;
   const svg = d3.select(svgEl);
   const root = svg.append("g").attr("class", "root");
@@ -30,6 +30,8 @@ export function createMap(svgEl, { onSelect }) {
   const gN = root.append("g").attr("class", "nodes");
   const zoom = d3.zoom().scaleExtent([0.5, 4]).on("zoom", e => root.attr("transform", e.transform));
   svg.call(zoom).on("dblclick.zoom", null);
+  // A tap on empty space (node taps stop here first; drags don't count as taps).
+  svg.on("click", ev => { if (!ev.defaultPrevented) onBackground(); });
   let last = null;
 
   // A ribbon: a curved band from s to t, ws wide at s and wt wide at t, bent through c.

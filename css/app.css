@@ -157,3 +157,16 @@ main{padding:12px 0 60px}
 .legend .sh{display:inline-block;width:18px;text-align:center;margin-right:4px;font-size:15px}
 .legend .lg-h{color:var(--mute);font-size:13px;font-weight:700}
 .board .node.person.grp-2 path.shape{fill:#c98e52}
+
+/* ---------- Character summary and grouped connections ---------- */
+.bio{margin:10px 0 4px;font-size:17px;line-height:1.5}
+.bio.spoil{padding:6px 8px}
+.conn-h{margin:14px 0 2px;font:700 13px/1.3 "Public Sans",system-ui,sans-serif;color:var(--mute)}
+.conn .links{margin-top:4px}
+/* ---------- Map details popup ---------- */
+.mappop{position:absolute;z-index:4;top:10px;left:10px;width:min(380px,calc(100% - 20px));max-height:calc(100% - 40px);overflow:auto;
+  margin:0;box-shadow:0 10px 30px rgb(0 0 0/.45)}
+.mappop[hidden]{display:none}
+.pophead{display:flex;gap:12px;align-items:center;padding-right:36px}
+.popx{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:var(--mute)}
+.mappop .btn{width:100%}

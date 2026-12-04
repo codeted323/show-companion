@@ -229,7 +229,25 @@
      "timing": "subs"
     }
    ],
-   "cast": "Rebecca Ferguson"
+   "cast": "Rebecca Ferguson",
+   "summary": [
+    {
+     "at": "S1E10@end",
+     "text": "An engineer from the deep Mechanical levels who became sheriff to dig into deaths the silo covered up. Stubborn, brave and always chasing the truth. Sent out to 'clean' at the end of Season 1."
+    },
+    {
+     "at": "S2E10@end",
+     "text": "Engineer turned sheriff who survived going outside, found the dead Silo 17 and its lone survivor Solo, then made it back into Silo 18 during the rebellion."
+    },
+    {
+     "at": "S3E1@00:30",
+     "text": "Now Mayor of Silo 18, treated as a hero for coming back alive, but with no memory of her time outside or much of her past. Uncertain and polite, she lives by what Camille tells her."
+    },
+    {
+     "at": "S3E5@48:30",
+     "text": "Mayor of Silo 18 with her memories back. She knows the Safeguard is a poison pipe and is quietly working to stop it while pretending to cooperate. Determined, and willing to bluff."
+    }
+   ]
   },
   {
    "id": "bernard",
@@ -304,7 +322,25 @@
      "timing": "subs"
     }
    ],
-   "cast": "Tim Robbins"
+   "cast": "Tim Robbins",
+   "summary": [
+    {
+     "at": "S1E10@end",
+     "text": "Head of IT and the silo's real power: he kept its secrets, ran its surveillance and decided who was sent out. Clever and controlling, convinced secrecy keeps everyone alive."
+    },
+    {
+     "at": "S2E10@end",
+     "text": "Head of IT who also became Mayor, then lost control in the rebellion and ended up in the burning airlock with Juliette."
+    },
+    {
+     "at": "S3E1@14:30",
+     "text": "Former head of IT and Mayor, believed dead after the airlock fire."
+    },
+    {
+     "at": "S3E4@46:30",
+     "text": "Former head of IT, secretly alive and badly burned, hidden beneath the silo. Still sharp and sardonic, and now sharing what he knows with Juliette's side."
+    }
+   ]
   },
   {
    "id": "sims",
@@ -403,7 +439,21 @@
      "timing": "subs"
     }
    ],
-   "cast": "Common"
+   "cast": "Common",
+   "summary": [
+    {
+     "at": "S1E10@end",
+     "text": "Head of Judicial security and Bernard's enforcer: intimidating, ruthless and loyal to the system. Married to Camille, father of Anthony."
+    },
+    {
+     "at": "S3E1@16:00",
+     "text": "Now the Judge of the Silo, presenting himself as a reformer after the rebellion. Still cold to Juliette, who once held his family at gunpoint."
+    },
+    {
+     "at": "S3E5@15:00",
+     "text": "Judge of the Silo who has secretly switched sides: he saved Bernard, made Juliette mayor to protect her, and helps her behind his wife's back. A devoted father in a dangerous double game."
+    }
+   ]
   },
   {
    "id": "camille",
@@ -508,7 +558,25 @@
      "timing": "subs"
     }
    ],
-   "cast": "Alexandria Riley"
+   "cast": "Alexandria Riley",
+   "summary": [
+    {
+     "at": "S2E10@end",
+     "text": "Robert Sims's wife and Anthony's mother. Sharp and ambitious, she played both sides in the rebellion."
+    },
+    {
+     "at": "S3E1@02:30",
+     "text": "Juliette's minder and confidante: warm on the surface, but in control of Juliette's days."
+    },
+    {
+     "at": "S3E1@46:30",
+     "text": "Secretly runs IT and takes orders from the Algorithm, including drugging Juliette to keep her memory blank. Under huge pressure, and fiercely protective of her son."
+    },
+    {
+     "at": "S3E3@45:30",
+     "text": "Head of IT, trained as a raider and picked for her ability to lie. She's agreed to have Juliette killed for the silo's sake, while doubting herself and her husband."
+    }
+   ]
   },
   {
    "id": "algorithm",
@@ -569,6 +637,16 @@
      "at": "S3E7@12:30",
      "text": "Tells Camille that Lukas and Kennedy were 'neutralized'. It says the bodies outside are a whole silo that only briefly held off its Safeguard, and that the Safeguard can't be stopped.",
      "timing": "subs"
+    }
+   ],
+   "summary": [
+    {
+     "at": "S3E1@46:30",
+     "text": "An unseen AI voice in IT's vault that guides the head of IT. Calm, polite, and coldly focused on the numbers."
+    },
+    {
+     "at": "S3E3@45:00",
+     "text": "The AI in IT's vault. Calm and polite, it will wipe memories or end lives if its numbers say that keeps the silo alive, and it treats any contact between silos as a mortal threat."
     }
    ]
   },
@@ -651,7 +729,25 @@
      "timing": "subs"
     }
    ],
-   "cast": "Avi Nash"
+   "cast": "Avi Nash",
+   "summary": [
+    {
+     "at": "S1E10@end",
+     "text": "A quiet IT worker who loves the stars, and became close to Juliette."
+    },
+    {
+     "at": "S2E10@end",
+     "text": "Bernard's shadow (trainee head of IT). Went down into the mines and found a huge door at the bottom of the silo."
+    },
+    {
+     "at": "S3E1@30:00",
+     "text": "Bernard's former shadow, a fugitive since the rebellion and possibly dead."
+    },
+    {
+     "at": "S3E3@41:00",
+     "text": "Bernard's former shadow, alive and hiding in the mines. Gentle, curious and loyal to Juliette."
+    }
+   ]
   },
   {
    "id": "kennedy",
@@ -708,7 +804,17 @@
      "timing": "subs"
     }
    ],
-   "cast": "Rick Gomez"
+   "cast": "Rick Gomez",
+   "summary": [
+    {
+     "at": "S3E1@30:00",
+     "text": "Patrick Kennedy: a fugitive followed by the masked Outsiders."
+    },
+    {
+     "at": "S3E2@31:00",
+     "text": "Patrick Kennedy: leader of the Outsiders, sure the outside is beautiful. Loud, bitter and restless, and he blames Juliette for wrecking his life after she pulled him into the hard-drive affair."
+    }
+   ]
   },
   {
    "id": "knox",
@@ -789,7 +895,21 @@
      "timing": "subs"
     }
    ],
-   "cast": "Shane McRae"
+   "cast": "Shane McRae",
+   "summary": [
+    {
+     "at": "S1E10@end",
+     "text": "Head of Mechanical: gruff, foul-mouthed and fiercely loyal to Juliette."
+    },
+    {
+     "at": "S2E10@end",
+     "text": "Head of Mechanical, who led the rebellion against IT and Judicial."
+    },
+    {
+     "at": "S3E6@31:00",
+     "text": "Head of Mechanical and Shirley's partner; they're expecting a baby. Tough on the outside, with an old wound about his absent, criminal father."
+    }
+   ]
   },
   {
    "id": "shirley",
@@ -834,7 +954,21 @@
      "timing": "subs"
     }
    ],
-   "cast": "Remmie Milner"
+   "cast": "Remmie Milner",
+   "summary": [
+    {
+     "at": "S1E10@end",
+     "text": "Shirley Campbell: a Mechanical worker and one of Juliette's closest friends since childhood."
+    },
+    {
+     "at": "S3E1@33:00",
+     "text": "Shirley Campbell: leads reconstruction after the rebellion. Hurt and guarded because her best friend Juliette doesn't remember her."
+    },
+    {
+     "at": "S3E6@31:00",
+     "text": "Shirley Campbell: Mechanical engineer, Juliette's best friend, and Knox's partner, expecting their baby. Brave and blunt."
+    }
+   ]
   },
   {
    "id": "martha",
@@ -879,7 +1013,17 @@
      "timing": "subs"
     }
    ],
-   "cast": "Harriet Walter"
+   "cast": "Harriet Walter",
+   "summary": [
+    {
+     "at": "S1E10@end",
+     "text": "Martha Walker: Mechanical's brilliant old electrician, who rarely leaves her workshop. Like a mother to Juliette, and sharp-tongued."
+    },
+    {
+     "at": "S3E5@16:30",
+     "text": "Martha Walker: Mechanical's old electrician, like a mother to Juliette. She's secretly hiding Bernard, though she can't stand him."
+    }
+   ]
   },
   {
    "id": "billings",
@@ -942,7 +1086,21 @@
      "timing": "subs"
     }
    ],
-   "cast": "Chinaza Uche"
+   "cast": "Chinaza Uche",
+   "summary": [
+    {
+     "at": "S1E10@end",
+     "text": "Paul Billings: Juliette's deputy when she was sheriff. Decent and rule-following."
+    },
+    {
+     "at": "S3E1@30:00",
+     "text": "Paul Billings: now Sheriff of Silo 18, rewriting the Pact and hunting fugitives. Earnest, but out of his depth."
+    },
+    {
+     "at": "S3E2@44:30",
+     "text": "Paul Billings: Sheriff of Silo 18, torn between the law and his wife Kat, who secretly helps the Outsiders."
+    }
+   ]
   },
   {
    "id": "hank",
@@ -967,6 +1125,12 @@
      "at": "S3E1@34:30",
      "text": "Deputy who tells Juliette how her father died.",
      "timing": "subs"
+    }
+   ],
+   "summary": [
+    {
+     "at": "S3E1@34:30",
+     "text": "Hank Murphy: a kind, steady deputy who works with Sheriff Billings."
     }
    ]
   },
@@ -1018,6 +1182,16 @@
      "text": "Her sister says Orla had a new boyfriend, Mike Davidson, who used to date Glenda Harwood, and seemed burdened lately.",
      "timing": "subs"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E1@27:30",
+     "text": "Orla Kent: 26, from a long line of Supply workers, and shadow to the head of Supply. Confident and conscientious."
+    },
+    {
+     "at": "S3E4@07:30",
+     "text": "Orla Kent: young shadow to the head of Supply, murdered while quietly looking into thefts from Critical Supply."
+    }
    ]
   },
   {
@@ -1037,6 +1211,16 @@
      "at": "S3E1@27:30",
      "text": "Sends Orla to the Council in her place; she's set on retiring.",
      "timing": "subs"
+    }
+   ],
+   "summary": [
+    {
+     "at": "S3E1@27:30",
+     "text": "Carla McLain: head of Supply, close to retiring."
+    },
+    {
+     "at": "S3E5@44:30",
+     "text": "Carla McLain: head of Supply, secretly hunting a thief in Critical Supply. She put Orla on it, and blames herself."
     }
    ]
   },
@@ -1069,6 +1253,16 @@
      "at": "S3E6@48:00",
      "text": "Gives harsh orders to new convicts sent to work in the mines.",
      "timing": "subs"
+    }
+   ],
+   "summary": [
+    {
+     "at": "S3E1@26:00",
+     "text": "Ed Harwood: blunt, profane Head of Mines who resents the Pact and IT. Glenda's father."
+    },
+    {
+     "at": "S3E7@23:30",
+     "text": "Ed Harwood: blunt Head of Mines and Glenda's father, long suspected of crooked dealings but never caught."
     }
    ]
   },
@@ -1108,6 +1302,16 @@
      "text": "Has taken over the Supply office while Orla and McLain are missing. Says Mike was never really Orla's boyfriend, and that losing the shadow job was a relief.",
      "timing": "subs"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E1@31:30",
+     "text": "Glenda Harwood: Ed's daughter, a former shadow to the head of Supply who was replaced by Orla."
+    },
+    {
+     "at": "S3E4@38:30",
+     "text": "Glenda Harwood: Ed's daughter and Orla's predecessor in Supply. Capable but prickly, she took over the Supply office when Orla went missing."
+    }
    ]
   },
   {
@@ -1140,6 +1344,16 @@
      "text": "Draws the raiders away so Juliette can escape, and is caught.",
      "timing": "subs"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E3@05:00",
+     "text": "Amy Hansen: the nurse watching over Juliette for Camille."
+    },
+    {
+     "at": "S3E4@20:30",
+     "text": "Amy Hansen: Juliette's nurse, who secretly took her side and helped her escape."
+    }
    ]
   },
   {
@@ -1160,6 +1374,16 @@
      "timing": "subs",
      "id": "f-jerry-2"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E2@17:00",
+     "text": "Deputy Jerry: Juliette's assigned security, reporting to Camille."
+    },
+    {
+     "at": "S3E2@42:30",
+     "text": "Deputy Jerry: Juliette's assigned security, quietly loyal to her as mayor rather than to Camille."
+    }
    ]
   },
   {
@@ -1174,6 +1398,12 @@
      "timing": "subs",
      "id": "f-gloria-1"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E7@32:00",
+     "text": "Gloria Hildebrandt: spent years on the forgetting drugs and is slowly getting her memory back. Gentle and understanding."
+    }
    ]
   },
   {
@@ -1187,6 +1417,12 @@
      "text": "Stole 12 credits from his teacher's desk and blamed another boy. He could be expelled and sent to Supply.",
      "timing": "subs",
      "id": "f-anthony-1"
+    }
+   ],
+   "summary": [
+    {
+     "at": "S3E1@15:30",
+     "text": "Anthony Sims: Robert and Camille's young son, still shaken by the day Juliette held his family at gunpoint."
     }
    ]
   },
@@ -1220,6 +1456,12 @@
      "text": "His mother was a Flamekeeper.",
      "timing": "subs"
     }
+   ],
+   "summary": [
+    {
+     "at": "S1E10@end",
+     "text": "George Wilkins: Juliette's late boyfriend, a curious tinkerer drawn to relics. His death started her investigation."
+    }
    ]
   },
   {
@@ -1241,7 +1483,13 @@
      "id": "f-solo-2"
     }
    ],
-   "cast": "Steve Zahn"
+   "cast": "Steve Zahn",
+   "summary": [
+    {
+     "at": "S2E10@end",
+     "text": "Solo (Jimmy): the lone survivor of Silo 17, alone there for decades. Eccentric and childlike, he helped Juliette."
+    }
+   ]
   },
   {
    "id": "daniel",
@@ -1328,7 +1576,17 @@
      "timing": "subs"
     }
    ],
-   "cast": "Ashley Zukerman"
+   "cast": "Ashley Zukerman",
+   "summary": [
+    {
+     "at": "S2E10@end",
+     "text": "Daniel Keene: a U.S. congressman, living centuries before the silos."
+    },
+    {
+     "at": "S3E1@18:30",
+     "text": "Daniel Keene: Georgia congressman and former Army engineer, known for tunnels and a new kind of drill. Earnest, a bit awkward, and devoted to his sister Charlotte."
+    }
+   ]
   },
   {
    "id": "helen",
@@ -1397,7 +1655,21 @@
      "timing": "subs"
     }
    ],
-   "cast": "Jessica Henwick"
+   "cast": "Jessica Henwick",
+   "summary": [
+    {
+     "at": "S2E10@end",
+     "text": "Helen Drew: a Washington reporter who met Daniel Keene."
+    },
+    {
+     "at": "S3E2@16:00",
+     "text": "Helen Drew: a sharp, pushy online reporter digging into the failed Iran mission."
+    },
+    {
+     "at": "S3E6@29:30",
+     "text": "Helen Drew: a sharp, pushy reporter who lost her career at the Post protecting a source. Now digging into Charlotte's mission with Daniel."
+    }
+   ]
   },
   {
    "id": "charlotte",
@@ -1441,6 +1713,16 @@
      "text": "Victor has brought back her memories up to the mission. The rest is locked away, so she knows the facts but they feel like someone else's.",
      "timing": "subs"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E1@09:00",
+     "text": "Charlotte 'Char' Keene: Daniel's younger sister, a Navy F-35 pilot. Tough, funny, and suspicious of her own mission."
+    },
+    {
+     "at": "S3E1@41:30",
+     "text": "Charlotte 'Char' Keene: Daniel's sister, a Navy F-35 pilot who survived a mysterious crash with no memory."
+    }
    ]
   },
   {
@@ -1480,7 +1762,13 @@
      "timing": "subs"
     }
    ],
-   "cast": "Matt Craven"
+   "cast": "Matt Craven",
+   "summary": [
+    {
+     "at": "S3E2@05:00",
+     "text": "Dr. Victor Crnkovich: Charlotte's doctor, who blocks and rebuilds memories. Gentle and persuasive, with ethically troubling methods."
+    }
+   ]
   },
   {
    "id": "thurman",
@@ -1499,6 +1787,12 @@
      "text": "Waiting at the end of the van's route. Asks Daniel and Helen if they want to help save the world.",
      "timing": "subs",
      "id": "f-thurman-2"
+    }
+   ],
+   "summary": [
+    {
+     "at": "S3E1@18:00",
+     "text": "Senator Thurman: a powerful Georgia senator who runs the Iran Committee. Dry and hard to impress."
     }
    ]
   },
@@ -1533,7 +1827,17 @@
      "timing": "subs"
     }
    ],
-   "cast": "Colin Hanks"
+   "cast": "Colin Hanks",
+   "summary": [
+    {
+     "at": "S3E1@40:30",
+     "text": "Per Stensen: a billionaire who funds the Stensen brain-injury clinic."
+    },
+    {
+     "at": "S3E7@18:30",
+     "text": "Per Stensen: the richest man in the world. Playful, eccentric and very sure of himself, and at the centre of a huge secret."
+    }
+   ]
   },
   {
    "id": "sam",
@@ -1559,6 +1863,12 @@
      "text": "Daniel's old Army friend at the Pentagon (they played in an '80s cover band). At first he refuses to help find the chess player.",
      "timing": "subs"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E4@27:00",
+     "text": "Sam Ramsey: Daniel's old Army buddy and bandmate, now at the Pentagon. Cautious but loyal."
+    }
    ]
   },
   {
@@ -1579,6 +1889,12 @@
      "timing": "subs",
      "id": "f-steve-2"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E3@17:30",
+     "text": "Steve (Steven Price): a paranoid dark-web hacker who exposes government secrets."
+    }
    ]
   },
   {
@@ -1598,6 +1914,16 @@
      "at": "S3E7@30:00",
      "text": "Tells Helen he did 20 years in military intelligence, then became Senator Thurman's driver. Now he looks after the senator and Anna.",
      "timing": "subs"
+    }
+   ],
+   "summary": [
+    {
+     "at": "S3E4@30:30",
+     "text": "The fixer: a smooth, unnamed go-between for powerful people, who makes problems go away with favors."
+    },
+    {
+     "at": "S3E7@30:00",
+     "text": "The fixer: a smooth go-between, ex-military intelligence, devoted to Senator Thurman and Anna."
     }
    ]
   },
@@ -1631,6 +1957,16 @@
      "text": "Brings Daniel and Helen to lawyers with non-disclosure agreements.",
      "timing": "subs"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E1@18:00",
+     "text": "Anna: Senator Thurman's aide and speechwriter."
+    },
+    {
+     "at": "S3E2@13:30",
+     "text": "Anna Thurman: Senator Thurman's daughter and speechwriter. Savvy and protective."
+    }
    ]
   },
   {
@@ -1644,6 +1980,12 @@
      "text": "Helen's source in the Speaker's office. Helen sacrificed her career to protect her.",
      "timing": "subs",
      "id": "f-gillian-1"
+    }
+   ],
+   "summary": [
+    {
+     "at": "S3E6@29:30",
+     "text": "Gillian Aikens: Helen's former source in the Speaker's office."
     }
    ]
   },
@@ -1665,6 +2007,12 @@
      "text": "Brings the chowder that has the secret note in it.",
      "timing": "subs"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E1@00:30",
+     "text": "Tony: the friendly man who brings Juliette her meals and nightly 'vitamins'."
+    }
    ]
   },
   {
@@ -1678,6 +2026,12 @@
      "at": "S3E1@34:00",
      "text": "Died in the rebellion: he stayed with the bomb when the timer was lost.",
      "timing": "subs"
+    }
+   ],
+   "summary": [
+    {
+     "at": "S3E1@34:00",
+     "text": "Dr. Pete Nichols: Juliette's father, a doctor, who died in the rebellion protecting others."
     }
    ]
   },
@@ -1699,6 +2053,12 @@
      "text": "Explains Shirley is hurt: she camped by Juliette's hospital bed, then Juliette didn't recognize her.",
      "timing": "subs"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E2@20:00",
+     "text": "Teddy: a Mechanical worker close to Shirley. Easygoing and honest."
+    }
    ]
   },
   {
@@ -1712,6 +2072,12 @@
      "at": "S3E2@31:30",
      "text": "Wrote the chowder note. Worked for Juliette when she was sheriff.",
      "timing": "subs"
+    }
+   ],
+   "summary": [
+    {
+     "at": "S3E2@31:30",
+     "text": "Sandy: an Outsider who used to work for Juliette when she was sheriff, and still doesn't like her."
     }
    ]
   },
@@ -1733,6 +2099,12 @@
      "text": "Juliette guesses she's an Outsider from her hurt wrist. Says Lukas is dead, and that his mother last saw him when Sims burst in with a gun during the rebellion.",
      "timing": "subs"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E2@44:00",
+     "text": "Kat Billings: Paul's wife and a secret Outsider, who believes the world outside is beautiful."
+    }
    ]
   },
   {
@@ -1752,6 +2124,16 @@
      "at": "S3E4@21:30",
      "text": "Says he last saw Orla outside Critical Supply after the Council, and doesn't seem worried.",
      "timing": "subs"
+    }
+   ],
+   "summary": [
+    {
+     "at": "S3E3@14:30",
+     "text": "Mike Davidson: Supply worker, Orla's supposed boyfriend and Glenda's ex."
+    },
+    {
+     "at": "S3E4@39:30",
+     "text": "Mike Davidson: Supply worker, Orla's supposed boyfriend and Glenda's ex. Cocky, and oddly unworried about Orla."
     }
    ]
   },
@@ -1779,6 +2161,16 @@
      "text": "Taunts Billings, saying people know his wife is with the Outsiders.",
      "timing": "subs"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E3@32:00",
+     "text": "Mark Chambers: head of Tool Fabrication and an ex-miner. Hostile and hard to read."
+    },
+    {
+     "at": "S3E6@13:30",
+     "text": "Mark Chambers: head of Tool Fabrication, who secretly made weapons for Knox's rebels. Raiders killed his best friend."
+    }
    ]
   },
   {
@@ -1793,6 +2185,12 @@
      "text": "Sims leans on her to pass sugar pills to Juliette's nurse and to start trading Juliette relics again.",
      "timing": "subs"
     }
+   ],
+   "summary": [
+    {
+     "at": "S3E5@22:00",
+     "text": "Regina: a black-market relic trader whom Sims pressures into helping Juliette."
+    }
    ]
   },
   {
@@ -1806,6 +2204,12 @@
      "at": "S3E7@05:00",
      "text": "Kennedy's late wife. Friends remember she'd have gone out singing, happy to be free.",
      "timing": "subs"
+    }
+   ],
+   "summary": [
+    {
+     "at": "S3E7@05:00",
+     "text": "Doris: Kennedy's late wife, remembered as smart, fearless and longing to see the outside."
     }
    ]
   }
@@ -3110,7 +3514,7 @@
    "at": "S3E5@13:00"
   }
  ],
- "version": 3,
+ "version": 4,
  "changes": [
   {
    "date": "2026-12-04",
@@ -3119,6 +3523,10 @@
   {
    "date": "2026-12-04",
    "text": "Season 3 episodes 1-7 checked against the official captions: every fact now has its real time. Fixed mix-ups (Sims is the Judge; Glenda is Ed Harwood's daughter; Anna is Senator Thurman's daughter; Teddy, not Knox, told Juliette about Lukas; Mark Chambers runs Tool Fabrication; Knox and Shirley are expecting a baby). Added Kat Billings, Teddy, Sandy, Mike Davidson, Mark Chambers, Regina, Tony, Pete Nichols and Doris."
+  },
+  {
+   "date": "2026-12-04",
+   "text": "Added a short who-they-are summary for every character, which updates as the story reveals more."
   }
  ],
  "conceptKinds": {

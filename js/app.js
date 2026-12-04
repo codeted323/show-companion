@@ -31,6 +31,7 @@ const state = {
   mtl: "all",        // Map tab timeline ("all" or a timeline id)
   sel: null,         // focused node on the map (person id or concept id)
   trail: [],         // focus history on the map
+  pop: null,         // id whose details popup is open on the map (or null)
   mshape: "circle",  // map layout: "circle" or "lateral"
   mtypes: ["person", "place", "group", "idea"], // map type filter
   q: "",             // People tab search
@@ -127,7 +128,7 @@ function bindControls() {
   document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { state.view = b.dataset.v; render(); });
   $("#tl").onclick = e => { const b = e.target.closest("button"); if (b) { state.tl = b.dataset.t; render(); } };
   $("#mtl").onclick = e => { const b = e.target.closest("button"); if (b) { state.mtl = b.dataset.t; state.sel = null; state.trail = []; render(); } };
-  $("#mapReset").onclick = () => { state.sel = null; state.trail = []; renderMap(); };
+  $("#mapReset").onclick = () => { state.sel = null; state.trail = []; state.pop = null; renderMap(); };
   $("#mshape").onclick = e => { const b = e.target.closest("button"); if (b) { state.mshape = b.dataset.s; saveMapPrefs(); renderMap(); } };
   $("#ddTypes").onchange = () => {
     state.mtypes = [...document.querySelectorAll("#ddTypes input:checked")].map(i => i.value);
@@ -147,20 +148,37 @@ function bindControls() {
   $("#code").onkeydown = e => { if (e.key === "Enter") $("#mOk").click(); };
   $("#hookBtn").onclick = () => hooks.onToolbarButton({ show, people: show.people, rerender: render });
   document.addEventListener("click", e => {
+    if (e.target.closest("[data-popclose]")) { state.pop = null; renderPopup(); return; }
     const o = e.target.closest("[data-open]"); if (o) { openPerson(o.dataset.open); return; }
     const c = e.target.closest("[data-concept]"); if (c) { openConcept(c.dataset.concept); return; }
     const f = e.target.closest("[data-focus]"); if (f) { e.preventDefault(); focusOn(f.dataset.focus); return; }
     const b = e.target.closest(".custom-btn");
     if (b) { e.preventDefault(); const card = b.closest(".pc"); hooks.onCustomButton({ person: byId[b.dataset.person], show, card, avatar: card.querySelector(".av") }); }
   });
-  map = createMap($("#map"), { onSelect: focusOn });
+  map = createMap($("#map"), { onSelect: mapTap, onBackground: mapBack });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && state.view === "map") mapBack(); });
   new ResizeObserver(() => { if (state.view === "map" && show) map.redraw(); }).observe($("#map"));
 }
 
 function saveMapPrefs() { store.set("mapPrefs", { shape: state.mshape, types: state.mtypes }); }
 
+// Map taps: first tap focuses, a tap on the focused node opens its details.
+function mapTap(id) {
+  if (state.sel === id) { state.pop = id; renderPopup(); }
+  else focusOn(id);
+}
+// Empty-space tap (or Esc): close the details popup, or else go back one level.
+function mapBack() {
+  if (state.pop) { state.pop = null; renderPopup(); return; }
+  if (!state.sel) return;
+  state.trail.pop();
+  state.sel = state.trail.at(-1) || null;
+  renderMap();
+}
+
 function focusOn(id) {
-  if (state.sel === id) return;
+  state.pop = null;
+  if (state.sel === id) { renderMap(); return; }
   state.sel = id;
   state.trail = [...state.trail.filter(x => x !== id), id].slice(-6);
   if (state.view !== "map") { state.view = "map"; render(); } else renderMap();
@@ -188,11 +206,23 @@ function visibleRels() {
 const visibleCL = () => show.conceptLinks.filter(l => shown(l.at) && byId[l.person] && conceptById[l.concept] && known(byId[l.person]));
 const peopleLinks = id => visibleRels().filter(r => r.a === id || r.b === id).map(r => ({ other: r.a === id ? r.b : r.a, ...r }));
 const chip = (label, name, color, attr, cls = "") => `<li class="${cls}" style="border-color:${color}"><a href="#" ${attr}>${esc(label)}: <b>${esc(name)}</b></a></li>`;
+// Connections grouped by type: People, then each concept kind (Places, Groups, Ideas & events).
 function linkList(id) {
-  const ps = peopleLinks(id).map(l => chip(l.label, byId[l.other].name, types()[l.type]?.color, `data-focus="${esc(l.other)}"`));
-  const cs = visibleCL().filter(l => l.person === id).map(l => chip(l.label, conceptById[l.concept].name, kindColor(conceptById[l.concept]), `data-focus="${esc(l.concept)}"`, "concept"));
-  return ps.length + cs.length ? `<ul class="links">${ps.join("")}${cs.join("")}</ul>` : "";
+  const groups = [["People", peopleLinks(id).map(l => chip(l.label, byId[l.other].name, types()[l.type]?.color, `data-focus="${esc(l.other)}"`))]];
+  for (const [k, v] of Object.entries(kinds()))
+    groups.push([v.label, visibleCL().filter(l => l.person === id && kindOf(conceptById[l.concept]) === k)
+      .map(l => chip(l.label, conceptById[l.concept].name, kindColor(conceptById[l.concept]), `data-focus="${esc(l.concept)}"`, "concept"))]);
+  const out = groups.filter(g => g[1].length).map(([h, cs]) => `<h4 class="conn-h">${esc(h)}</h4><ul class="links">${cs.join("")}</ul>`).join("");
+  return out ? `<div class="conn">${out}</div>` : "";
 }
+
+// The newest summary the viewer has reached ({ text, spoil }), or null.
+function bioOf(p) {
+  const list = (p.summary || []).filter(x => shown(x.at)).sort((a, b) => toKey(a.at) - toKey(b.at));
+  const last = list.at(-1);
+  return last ? { text: last.text, spoil: !seen(last.at) } : null;
+}
+const bioHtml = p => { const b = bioOf(p); return b ? `<p class="bio${b.spoil ? " spoil" : ""}">${esc(b.text)}</p>` : ""; };
 
 function epFacts(label) {
   const out = [];
@@ -245,13 +275,15 @@ function renderPeople() {
   const list = show.people.filter(p => known(p) && (state.tl === "all" || p.timeline === state.tl)
     && (!state.q || [p.name, p.role, p.cast].join(" ").toLowerCase().includes(state.q)));
   $("#plist").innerHTML = list.map(p => {
-    const facts = p.facts.filter(f => shown(f.at));
+    const facts = p.facts.filter(f => shown(f.at)).sort((a, b) => toKey(a.at) - toKey(b.at));
     const qs = show.questions.filter(q => (q.about || []).includes(p.id) && shown(q.at));
     const tl = show.timelines[p.tlIndex]?.label || "";
     return `<details class="card pc" id="p-${esc(p.id)}" data-person="${esc(p.id)}">
       <summary>${av(p, true)}<div><h3>${esc(p.name)}</h3><div class="role">${esc(p.role)} · ${esc(tl)}${p.cast ? `<br>Played by ${esc(p.cast)}` : ""}</div></div>
         ${hooks.customButton.show ? `<button type="button" class="btn small ghost custom-btn" data-person="${esc(p.id)}">${esc(hooks.customButton.label)}</button>` : ""}
       </summary>
+      ${bioHtml(p)}
+      <h4 class="conn-h">What you've seen</h4>
       <ul class="facts">${facts.map(factLi).join("")}</ul>
       ${linkList(p.id)}
       <button type="button" class="btn small ghost" data-focus="${esc(p.id)}" style="margin-top:10px">Show on map</button>
@@ -304,13 +336,28 @@ function renderMap() {
   if (!nodes.length) $("#mapSel").innerHTML = `<p class="empty">Nothing to show. Turn on at least one type in the "Show" menu.</p>`;
   const nameOf = id => byId[id]?.name || conceptById[id]?.name || id;
   $("#trail").innerHTML = state.trail.length ? `<span>Trail:</span>` + state.trail.map((id, i) => (i ? `<span>›</span>` : "") + `<button type="button" data-focus="${esc(id)}">${esc(nameOf(id))}</button>`).join("") : "";
-  const p = byId[state.sel], c = conceptById[state.sel];
+  $("#mapSel").innerHTML = !nodes.length ? `<p class="empty">Nothing to show. Turn on at least one type in the "Show" menu.</p>`
+    : state.sel ? `<p class="note">Tap <b>${esc(nameOf(state.sel))}</b> again for details. Tap empty space to go back.</p>`
+    : `<p class="note">Tap a person, place, group or idea to focus on it.</p>`;
+  renderPopup();
+}
+
+function renderPopup() {
+  const box = $("#mapPop"), id = state.pop, p = byId[id], c = conceptById[id];
+  if (!id || (!p && !c)) { box.hidden = true; box.innerHTML = ""; return; }
+  const close = `<button class="popx" type="button" aria-label="Close details" data-popclose>×</button>`;
   if (p) {
-    $("#mapSel").innerHTML = `<div style="display:flex;gap:12px;align-items:center">${av(p, true)}<div><h3>${esc(p.name)}</h3><div class="note">${esc(p.role)}${p.cast ? ` · Played by ${esc(p.cast)}` : ""}</div></div></div>${linkList(p.id)}<button class="btn" type="button" data-open="${esc(p.id)}">Open full file</button>`;
-  } else if (c) {
+    box.innerHTML = `${close}<div class="pophead">${av(p, true)}<div><h3>${esc(p.name)}</h3><div class="note">${esc(p.role)}${p.cast ? ` · Played by ${esc(p.cast)}` : ""}</div></div></div>
+      ${bioHtml(p)}${linkList(p.id)}<button class="btn" type="button" data-open="${esc(p.id)}">Open full file</button>`;
+  } else {
+    const fs = c.facts.filter(f => shown(f.at)).sort((a, b) => toKey(a.at) - toKey(b.at)).slice(-2);
     const who = visibleCL().filter(l => l.concept === c.id);
-    $("#mapSel").innerHTML = `<div class="note">${esc(kinds()[kindOf(c)]?.label || "")}</div><h3>${esc(c.name)}</h3><p style="margin:4px 0">${esc(c.desc)}</p><ul class="links">${who.map(l => chip(l.label, byId[l.person].name, kindColor(c), `data-focus="${esc(l.person)}"`, "concept")).join("")}</ul><button class="btn" type="button" data-concept="${esc(c.id)}">Open in Places &amp; ideas</button>`;
-  } else if (nodes.length) $("#mapSel").innerHTML = `<p class="empty">Nothing selected. Tap a person, place, group or idea.</p>`;
+    box.innerHTML = `${close}<div class="note">${esc(kinds()[kindOf(c)]?.label || "")}</div><h3>${esc(c.name)}</h3><p class="bio">${esc(c.desc)}</p>
+      <ul class="facts">${fs.map(factLi).join("")}</ul>
+      ${who.length ? `<h4 class="conn-h">People</h4><ul class="links">${who.map(l => chip(l.label, byId[l.person].name, kindColor(c), `data-focus="${esc(l.person)}"`, "concept")).join("")}</ul>` : ""}
+      <button class="btn" type="button" data-concept="${esc(c.id)}">Open in Places &amp; ideas</button>`;
+  }
+  box.hidden = false;
 }
 
 function renderStory() {
@@ -325,7 +372,7 @@ function renderStory() {
 
 function renderIdeas() {
   $("#ideas").innerHTML = show.concepts.filter(conceptKnown).map(c => {
-    const fs = c.facts.filter(f => shown(f.at));
+    const fs = c.facts.filter(f => shown(f.at)).sort((a, b) => toKey(a.at) - toKey(b.at));
     const who = visibleCL().filter(l => l.concept === c.id);
     return `<div class="card" id="c-${esc(c.id)}"><div class="note">${esc(kinds()[kindOf(c)]?.label || "")}</div><h3>${esc(c.name)}</h3><p style="margin:4px 0 0">${esc(c.desc)}</p><ul class="facts">${fs.map(factLi).join("")}</ul>
       ${who.length ? `<ul class="links">${who.map(l => chip(l.label, byId[l.person].name, kindColor(c), `data-focus="${esc(l.person)}"`, "concept")).join("")}</ul>` : ""}

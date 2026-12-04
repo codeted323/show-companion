@@ -76,6 +76,10 @@ Then open http://localhost:8000. GitHub Pages works as-is.
     "timeline": "silo",                  // a timelines[].id
     "role": "Engineer from Mechanical; now Mayor",
     "cast": "Rebecca Ferguson",          // optional, shown as "Played by"
+    "summary": [                         // who they are, background, disposition. The newest one reached is shown,
+      { "at": "S1E10@end", "text": "..." },   // so it updates as the story reveals more without spoiling
+      { "at": "S3E5@48:30", "text": "..." }
+    ],
     "facts": [{ "id": "f-juliette-3", "at": "S3E1@03:00", "text": "...", "timing": "approx" }]
   }],
 
@@ -166,7 +170,8 @@ state = { showId, s, e, t, spoil, view, tl, mtl, sel, trail, q }
 | `tl` | People tab filter: `all` or a timeline id |
 | `mtl` | Map timeline: `all` or a timeline id |
 | `sel` | the person or idea focused on the map |
-| `trail` | recent focus history (the clickable "Trail") |
+| `trail` | recent focus history (the clickable "Trail"); empty-space taps step back through it |
+| `pop` | id whose details popup is open on the map, or `null` |
 | `q` | People tab search text (matches name, role, actor) |
 
 Visibility helpers: `seen(at)` (you've reached it), `shown(at)` (reached, or spoilers unlocked), `known(person)` (has at least one shown fact).
@@ -197,6 +202,10 @@ Circle layout:
 - **Focus:** tap any node. It moves to the centre, direct connections form the inner ring joined by thick labelled ribbons,
   second-degree connections sit faded on the outer ring, and everything else fades out. Tapping another node refocuses.
   The **Trail** above the map lets you jump back. **Overview** resets.
+- **Tapping:** tap a node to focus on it; tap the focused node again to open its details popup (`#mapPop`: summary,
+  connections grouped by type, and a button to the full file).
+- **Empty space (or Esc):** first closes the popup if it's open; otherwise goes back one level along the Trail
+  (to the previous focus, then to the overview).
 - Drag to pan, and pinch or scroll to zoom. Zoom resets on every refocus.
 
 Lateral layout:
@@ -227,7 +236,7 @@ Node classes (style them in the "Case board" section of `app.css`):
 | `#where`, `#epTitle`, `#lock` | status chips and spoiler button (`.on` when unlocked) |
 | `#v-now` … `#v-notes` | one section per tab (`.view`, plus `.on` when open) |
 | `#plist`, `#find`, `#tl` | People tab |
-| `#map`, `#mtl`, `#ddWrap`/`#ddTypes` (Show menu), `#mshape` (Circle/Lateral), `#trail`, `#mapReset`, `#legend`, `#mapSel` | Map tab |
+| `#map`, `#mtl`, `#ddWrap`/`#ddTypes` (Show menu), `#mshape` (Circle/Lateral), `#trail`, `#mapReset`, `#mapPop` (details popup), `#legend`, `#mapSel` (hint line) | Map tab |
 | `#story`, `#ideas`, `#nt` | Story, Places & ideas, notes |
 
 **IDs generated from data:** `#p-<personId>` person card, `#c-<conceptId>` concept card, `#q-<questionId>` question,
@@ -246,11 +255,13 @@ Node classes (style them in the "Case board" section of `app.css`):
     <div><h3>Robert Sims</h3><div class="role">Head of Judicial security · Silo 18<br>Played by Common</div></div>
     <button class="custom-btn" ...>Custom</button>  <!-- only if hooks.customButton.show -->
   </summary>
-  <ul class="facts"><li><span class="tag">E5 ~15m</span>...</li><li class="spoil">...</li></ul>
-  <ul class="links">                               <!-- chips; tap one to focus the map on it -->
-    <li><a data-focus="camille">Married: <b>Camille Sims</b></a></li>
-    <li class="concept"><a data-focus="raiders">Commands Judicial security: <b>Raiders</b></a></li>
-  </ul>
+  <p class="bio">Judge of the Silo who...</p>     <!-- newest summary reached (bioOf / bioHtml) -->
+  <h4 class="conn-h">What you've seen</h4>
+  <ul class="facts"><li><span class="tag">E5 15:00</span>...</li><li class="spoil">...</li></ul>
+  <div class="conn">                               <!-- linkList(): grouped connections; tap a chip to focus the map -->
+    <h4 class="conn-h">People</h4><ul class="links"><li><a data-focus="camille">Married: <b>Camille Sims</b></a></li></ul>
+    <h4 class="conn-h">Groups</h4><ul class="links"><li class="concept"><a data-focus="raiders">Commands Judicial security: <b>Raiders</b></a></li></ul>
+  </div>
   <button data-focus="sims">Show on map</button>
   <details class="spec">Fan speculation...</details>
 </details>
