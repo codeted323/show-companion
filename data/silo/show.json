@@ -3,7 +3,7 @@
  "title": "Silo",
  "imdb": "tt14688458",
  "tmdb": 125988,
- "note": "Built from episode recaps. Seasons 1-2 are season-level summaries. Season 3 minute marks are estimates until the subtitle pass runs.",
+ "note": "Built from episode recaps and checked against the official Apple TV captions. Season 3 episodes 1-7 are timed to the subtitles. Seasons 1-2 are still season-level summaries.",
  "loadedThrough": "S3E7",
  "timelines": [
   {
@@ -109,70 +109,124 @@
      "id": "f-juliette-2"
     },
     {
-     "at": "S3E1@03:00",
-     "text": "Three months later she's Mayor, but has lost her memory. Camille gives her 'vitamins' that are really memory-suppressing drugs.",
-     "timing": "approx",
+     "at": "S3E1@00:30",
+     "text": "Three months after her return she's Mayor, with no memory of her time outside or of her old life. Each night she's brought 'vitamins'.",
+     "timing": "subs",
      "id": "f-juliette-3"
     },
     {
-     "at": "S3E1@45:00",
-     "text": "A secret note in her chowder tells her to go to the marketplace.",
-     "timing": "approx",
+     "at": "S3E1@49:00",
+     "text": "A note hidden in her chowder: she turns the bowl upside down as a signal.",
+     "timing": "subs",
      "id": "f-juliette-4"
     },
     {
-     "at": "S3E2@35:00",
-     "text": "Slips her guard and is taken to the Outsiders' refuge, where Patrick Kennedy says her pills hide the truth.",
-     "timing": "approx",
+     "at": "S3E2@30:00",
+     "text": "Slips Jerry at the market and is led by a masked woman to the Outsiders' hideout.",
+     "timing": "subs",
      "id": "f-juliette-5"
     },
     {
-     "at": "S3E3@20:00",
-     "text": "Goes into the mines looking for Lukas Kyle; caught in a gas attack and rescued by Lukas.",
-     "timing": "approx",
+     "at": "S3E3@41:00",
+     "text": "Searches the mines with Knox for Lukas. Caught in the gas, she's saved by Lukas, who then escapes.",
+     "timing": "subs",
      "id": "f-juliette-6"
     },
     {
-     "at": "S3E4@15:00",
-     "text": "Survives an attempt on her life thanks to nurse Amy, then Shirley leads her deep down.",
-     "timing": "approx",
+     "at": "S3E4@26:00",
+     "text": "Shirley finds her and helps her hide from the raiders.",
+     "timing": "subs",
      "id": "f-juliette-7"
     },
     {
-     "at": "S3E4@50:00",
-     "text": "Finds Bernard alive in the Digger Void, in the shelter she once shared with George.",
-     "timing": "approx",
+     "at": "S3E4@46:30",
+     "text": "Finds Bernard alive in a hidden room below the Digger Void.",
+     "timing": "subs",
      "id": "f-juliette-8"
     },
     {
-     "at": "S3E5@45:00",
-     "text": "Her memories come back, triggered by George's watch and the Pez dispenser, including what Solo told her about poison in the pipes.",
-     "timing": "approx",
+     "at": "S3E5@48:30",
+     "text": "With the Pez dispenser her memory floods back: the Safeguard is a pipe that brings poison in from outside, and Silo 17's was capped.",
+     "timing": "subs",
      "id": "f-juliette-9"
     },
     {
-     "at": "S3E6@30:00",
-     "text": "Makes a deal with the Algorithm, but it's a trick: she really wants Silo 17's blueprints to find where the Safeguard poison enters.",
-     "timing": "approx",
+     "at": "S3E6@17:30",
+     "text": "Asks the Algorithm to let her bring the Silo 17 children back. After it refuses, she offers to go back on the drugs, and drug the kids too.",
+     "timing": "subs",
      "id": "f-juliette-10"
     },
     {
-     "at": "S3E7@05:00",
-     "text": "Sends Lukas and Kennedy outside at dawn on the Silo 17 mission.",
-     "timing": "approx",
+     "at": "S3E7@00:30",
+     "text": "Tells Lukas and Kennedy they're going out. The kids are the cover story; the real job is finding where the poison comes in.",
+     "timing": "subs",
      "id": "f-juliette-11"
     },
     {
-     "at": "S3E7@30:00",
-     "text": "Visits Gloria Hildebrandt, who is also getting memories back after coming off the drugs.",
-     "timing": "approx",
+     "at": "S3E7@32:00",
+     "text": "Meets Gloria Hildebrandt, who was also drugged and understands what she's going through.",
+     "timing": "subs",
      "id": "f-juliette-12"
     },
     {
-     "at": "S3E7@42:00",
-     "text": "Uses passes from Sims to get into Judicial, then calls off the mission at the last moment.",
-     "timing": "approx",
+     "at": "S3E7@49:30",
+     "text": "Her team heads into Judicial with explosives. When Kennedy radios from Silo 17, she calls it off.",
+     "timing": "subs",
      "id": "f-juliette-13"
+    },
+    {
+     "id": "f-juliette-14",
+     "at": "S3E1@34:00",
+     "text": "Learns her father, Dr. Pete Nichols, died during the rebellion: he stayed with the bomb when its timer was lost.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-15",
+     "at": "S3E1@43:00",
+     "text": "Remembers using a crowbar to get through doors, and thinks she may have been in another silo. Camille steers her back to the 'refuge hut' story.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-16",
+     "at": "S3E2@36:30",
+     "text": "Learns her returned helmet says 17, not 18, and that the 'Not safe' sign she held up wasn't in her handwriting.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-17",
+     "at": "S3E4@02:00",
+     "text": "Attacked in her hospital bed. Nurse Amy turns on the guard and gets her out.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-18",
+     "at": "S3E4@40:30",
+     "text": "In the Void she remembers George, and finds a hidden latch.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-19",
+     "at": "S3E5@01:00",
+     "text": "Flashback: after the airlock fire, Knox and the others break the door open early and carry Juliette and Bernard down while the whole silo sings.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-20",
+     "at": "S3E6@03:00",
+     "text": "Her memory is back. She tells the group she knows what they have to do.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-21",
+     "at": "S3E6@11:00",
+     "text": "Confronts Camille: she knows about the voice, she went into another silo, and she promised the children there she'd bring them back.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-juliette-22",
+     "at": "S3E7@25:30",
+     "text": "Learns Knox's plan could kill 100 to 1,000 people in the levels nearby, and refuses.",
+     "timing": "subs"
     }
    ],
    "cast": "Rebecca Ferguson"
@@ -196,40 +250,58 @@
      "id": "f-bernard-2"
     },
     {
-     "at": "S3E1@05:00",
-     "text": "Officially dead from the fire. Six porters carried a body to the incinerator.",
-     "timing": "approx",
+     "at": "S3E1@14:30",
+     "text": "Officially dead: Sims says the fire melted his suit and the poison got in. Six porters took six hours to carry him to the incinerator.",
+     "timing": "subs",
      "id": "f-bernard-3"
     },
     {
-     "at": "S3E4@50:00",
-     "text": "Turns out he's alive and badly burned, hidden in the Digger Void.",
-     "timing": "approx",
+     "at": "S3E4@46:30",
+     "text": "Alive, badly burned, hidden in a room below the Digger Void.",
+     "timing": "subs",
      "id": "f-bernard-4"
     },
     {
-     "at": "S3E5@10:00",
-     "text": "Tells Sims the Algorithm can kill everyone at once, and that Juliette found a way to stop it.",
-     "timing": "approx",
+     "at": "S3E5@13:00",
+     "text": "Flashback: badly burned, he tells Sims that 'they' can kill the whole silo at any time, and that Juliette knows how to stop it.",
+     "timing": "subs",
      "id": "f-bernard-5"
     },
     {
-     "at": "S3E5@30:00",
-     "text": "Explains that old confiscated relics can break through the memory drugs.",
-     "timing": "approx",
+     "at": "S3E5@20:30",
+     "text": "Explains The Order, the secret rulebook for IT's head and shadow. It says objects from someone's past can bring memories back, which is why relics are banned.",
+     "timing": "subs",
      "id": "f-bernard-6"
     },
     {
-     "at": "S3E6@15:00",
-     "text": "Points out that Silo 18's power comes from Silo 1.",
-     "timing": "approx",
+     "at": "S3E6@03:30",
+     "text": "Says the line into IT carries backup power from Silo 1.",
+     "timing": "subs",
      "id": "f-bernard-7"
     },
     {
      "at": "S3E7@35:00",
-     "text": "Explains that 140 years ago, IT head Salvador Quinn drugged the whole silo to stop the Safeguard, accepting about 2,000 deaths.",
-     "timing": "approx",
+     "text": "Tells Juliette that IT head Salvador Quinn chose to drug the silo rather than face a Safeguard, at a cost of about 2,000 lives. If she doesn't act, that will be the cost again.",
+     "timing": "subs",
      "id": "f-bernard-8"
+    },
+    {
+     "id": "f-bernard-9",
+     "at": "S3E5@27:30",
+     "text": "Tells Juliette her airlock 'dream' was real: he had a gun, said they could all be killed, and she answered 'maybe not'.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-bernard-10",
+     "at": "S3E5@42:30",
+     "text": "Knox and Shirley accuse him of murdering the judge and blaming them.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-bernard-11",
+     "at": "S3E7@28:30",
+     "text": "Asks for the Mission Diary and whoever has it.",
+     "timing": "subs"
     }
    ],
    "cast": "Tim Robbins"
@@ -238,7 +310,7 @@
    "id": "sims",
    "name": "Robert Sims",
    "timeline": "silo",
-   "role": "Head of Judicial security",
+   "role": "Judge of the Silo (head of Judicial); Camille's husband",
    "facts": [
     {
      "at": "S1E10@end",
@@ -247,58 +319,88 @@
      "id": "f-sims-1"
     },
     {
-     "at": "S3E1@10:00",
-     "text": "Tells Juliette her suit protected her and Bernard burned. A scene seems to show him smothering Bernard.",
-     "timing": "approx",
+     "at": "S3E1@14:00",
+     "text": "Tells Juliette her insulated suit saved her in the burning airlock, and that he watched Bernard burn.",
+     "timing": "subs",
      "id": "f-sims-2"
     },
     {
-     "at": "S3E3@15:00",
-     "text": "Cold to Juliette and won't help her find Lukas.",
-     "timing": "approx",
+     "at": "S3E3@21:30",
+     "text": "Furious when Juliette turns up at his son's school. Says Anthony still has nightmares about the hostage day, and he knows nothing about Lukas.",
+     "timing": "subs",
      "id": "f-sims-3"
     },
     {
-     "at": "S3E4@05:00",
-     "text": "Offers Camille to kill Juliette himself.",
-     "timing": "approx",
+     "at": "S3E4@01:30",
+     "text": "Offers Camille to do the killing for her.",
+     "timing": "subs",
      "id": "f-sims-4"
     },
     {
      "at": "S3E5@15:00",
-     "text": "Big reveal: he secretly saved Bernard and faked his death, and has been protecting Juliette all along.",
-     "timing": "approx",
+     "text": "Big reveal: he went against Camille. With Martha's help he faked Bernard's death and hid him deep in the silo.",
+     "timing": "subs",
      "id": "f-sims-5"
     },
     {
-     "at": "S3E5@25:00",
-     "text": "Got Juliette made Mayor so the silo's support would protect her, and had her pills swapped for sugar pills.",
-     "timing": "approx",
+     "at": "S3E5@18:00",
+     "text": "Says he's made Juliette 'unkillable', and soon the crowd is chanting for her to be mayor.",
+     "timing": "subs",
      "id": "f-sims-6"
     },
     {
-     "at": "S3E6@05:00",
-     "text": "Lies to Camille that he lost track of Juliette.",
-     "timing": "approx",
+     "at": "S3E6@00:30",
+     "text": "Tells Camille that Juliette got away from him. Camille sends him home and quietly has him watched.",
+     "timing": "subs",
      "id": "f-sims-7"
     },
     {
-     "at": "S3E7@03:00",
-     "text": "Slips away from Camille while she sleeps.",
-     "timing": "approx",
+     "at": "S3E7@02:30",
+     "text": "Warns Juliette that guards are at Water Filtration, so the drug is already in the water. Says he's being followed and they can't meet again.",
+     "timing": "subs",
      "id": "f-sims-8"
     },
     {
-     "at": "S3E7@40:00",
-     "text": "Gets Juliette passes into Judicial.",
-     "timing": "approx",
+     "at": "S3E7@42:00",
+     "text": "Gets Juliette passes into Judicial, smuggling them through his son's school-jacket swap.",
+     "timing": "subs",
      "id": "f-sims-9"
     },
     {
-     "at": "S3E7@48:00",
-     "text": "Camille drags him to Judicial Seclusion and holds a gun on Amy while he begs her to stop.",
-     "timing": "approx",
+     "at": "S3E7@51:00",
+     "text": "Camille confronts him in Seclusion: she knows he used Anthony's jacket. He begs her to stop drugging the water.",
+     "timing": "subs",
      "id": "f-sims-10"
+    },
+    {
+     "id": "f-sims-11",
+     "at": "S3E1@16:00",
+     "text": "Introduces himself as the Judge of the Silo. Still angry that Juliette once held his wife and son at gunpoint.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-sims-12",
+     "at": "S3E1@19:30",
+     "text": "Gives a speech: Bernard's hidden power is gone, most cameras are removed, and a new Council of level reps and department heads now meets.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-sims-13",
+     "at": "S3E3@28:30",
+     "text": "Camille tells him she may put Vitamin D+ in the water. He knows from working for Bernard that it's the same drug as Juliette's, only slower.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-sims-14",
+     "at": "S3E5@22:00",
+     "text": "Has sugar pills passed to Juliette's nurse, Amy Hansen, through a relic trader named Regina, so Juliette slowly comes off the drugs.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-sims-15",
+     "at": "S3E5@47:00",
+     "text": "Gives Juliette the Pez dispenser. He'd given it to Anthony as a good-luck charm, but it was George's gift to her.",
+     "timing": "subs"
     }
    ],
    "cast": "Common"
@@ -316,46 +418,94 @@
      "id": "f-camille-1"
     },
     {
-     "at": "S3E1@05:00",
-     "text": "Runs IT in practice and takes orders from the Algorithm. Doses Juliette with memory drugs.",
-     "timing": "approx",
+     "at": "S3E1@02:30",
+     "text": "Manages Juliette's days and appearances. Behind the scenes she runs IT and doses Juliette with memory-suppressing drugs.",
+     "timing": "subs",
      "id": "f-camille-2"
     },
     {
-     "at": "S3E2@05:00",
-     "text": "The Algorithm tells her full 'resets' have worked before, including in this silo 140 years ago.",
-     "timing": "approx",
+     "at": "S3E2@01:00",
+     "text": "The Algorithm scolds her: Juliette lied about the note, and Camille must be the 'narrator' Juliette trusts.",
+     "timing": "subs",
      "id": "f-camille-3"
     },
     {
-     "at": "S3E3@30:00",
-     "text": "Has the mines gassed without warning, then agrees to have Juliette killed.",
-     "timing": "approx",
+     "at": "S3E3@37:30",
+     "text": "Afraid Lukas is digging toward another silo, she orders the mines gassed with no warning.",
+     "timing": "subs",
      "id": "f-camille-4"
     },
     {
-     "at": "S3E4@03:00",
-     "text": "Gives the go-ahead to kill Juliette.",
-     "timing": "approx",
+     "at": "S3E4@00:30",
+     "text": "Tells Sims to start installing an interim mayor, since Juliette is 'unlikely to survive the night'. Insists she must do it herself.",
+     "timing": "subs",
      "id": "f-camille-5"
     },
     {
-     "at": "S3E6@35:00",
-     "text": "Swaps Lukas and Kennedy in for Knox and Shirley on the outside mission. Adds 'Vitamin D' to the water.",
-     "timing": "approx",
+     "at": "S3E6@43:00",
+     "text": "Won't let Knox and Shirley go. Juliette names Lukas and Kennedy instead, knowing Camille wants them dead.",
+     "timing": "subs",
      "id": "f-camille-6"
     },
     {
-     "at": "S3E7@20:00",
-     "text": "The Algorithm tells her Lukas and Kennedy were 'neutralized'. She tells Juliette the suits failed.",
-     "timing": "approx",
+     "at": "S3E7@14:30",
+     "text": "Tells Juliette that Lukas and Kennedy died from a suit malfunction. Juliette retorts that the suits should have been bulletproof.",
+     "timing": "subs",
      "id": "f-camille-7"
     },
     {
-     "at": "S3E7@48:00",
-     "text": "Knows Sims has been helping Juliette. Holds a gun on Amy in Judicial Seclusion.",
-     "timing": "approx",
+     "at": "S3E7@52:00",
+     "text": "Holds a gun on Amy and demands the truth from Sims. Admits she has done worse.",
+     "timing": "subs",
      "id": "f-camille-8"
+    },
+    {
+     "id": "f-camille-9",
+     "at": "S3E3@29:30",
+     "text": "Makes Sims promise to do anything to keep Anthony alive, even if it means the family forgets each other.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-camille-10",
+     "at": "S3E3@45:30",
+     "text": "The Algorithm says she was made Head of IT for her ability to lie. She was trained as a raider. She agrees to have Juliette killed.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-camille-11",
+     "at": "S3E3@47:00",
+     "text": "Admits she once let Juliette go during the hostage standoff because she admired her.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-camille-12",
+     "at": "S3E4@18:30",
+     "text": "She and Sims had handpicked the nurse. Sims says he'll handle it himself.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-camille-13",
+     "at": "S3E5@09:00",
+     "text": "Flashback: fresh from the vault, she tells Sims that Bernard, Lukas and Juliette are threats and must be 'taken care of'.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-camille-14",
+     "at": "S3E6@36:00",
+     "text": "Tells Sims she knows he's hiding something, and warns she'll have to act when she finds out.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-camille-15",
+     "at": "S3E6@38:00",
+     "text": "Breaks down to the Algorithm about Juliette, Sims and Anthony. It comforts her.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-camille-16",
+     "at": "S3E7@45:00",
+     "text": "Asks Sims to come with her to Judicial Seclusion to question the nurse.",
+     "timing": "subs"
     }
    ],
    "cast": "Alexandria Riley"
@@ -367,28 +517,58 @@
    "role": "The AI that oversees the silo",
    "facts": [
     {
-     "at": "S3E1@30:00",
-     "text": "An AI Camille consults in IT. It orders Juliette's drug dose doubled.",
-     "timing": "approx",
+     "at": "S3E1@46:30",
+     "text": "Camille reports to it about Juliette. It says the drugs aren't perfect and orders her dose doubled.",
+     "timing": "subs",
      "id": "f-algorithm-1"
     },
     {
-     "at": "S3E2@05:00",
-     "text": "Pushes a 'Memory Protocol': wiping the whole silo's memory.",
-     "timing": "approx",
+     "at": "S3E2@01:30",
+     "text": "Says 352 years of data back its memory protocol. Calls Juliette an outlier and orders two more weeks of drugs plus tighter security.",
+     "timing": "subs",
      "id": "f-algorithm-2"
     },
     {
-     "at": "S3E6@25:00",
-     "text": "Agrees to help Juliette if she goes back on the memory pills once the Silo 17 kids arrive.",
-     "timing": "approx",
+     "at": "S3E3@09:30",
+     "text": "Tells Camille the silo of 9,913 people is dangerously close to a Safeguard, and urges her to rush Vitamin D+ into the water.",
+     "timing": "subs",
      "id": "f-algorithm-3"
     },
     {
-     "at": "S3E7@20:00",
-     "text": "Reports that the two who went outside were 'neutralized'. It has a way to deal with people outside, not just poison.",
-     "timing": "approx",
+     "at": "S3E7@12:30",
+     "text": "Has a way of dealing with people who go outside, separate from the poison.",
+     "timing": "subs",
      "id": "f-algorithm-4"
+    },
+    {
+     "id": "f-algorithm-5",
+     "at": "S3E2@49:30",
+     "text": "Shows Camille a graph: Juliette's calming value versus her risk. If the lines cross, she has 'outlived her usefulness'. It wants the drug in the water supply first.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-algorithm-6",
+     "at": "S3E6@17:30",
+     "text": "Refuses to let Silo 17's children in ('invasive'), until Juliette offers to go back on the drugs. Then it asks how many children there are.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-algorithm-7",
+     "at": "S3E6@49:30",
+     "text": "Rejects Knox and Shirley (their absence raises risk by 34%) and approves Lukas Kyle and Patrick Kennedy to go out at dawn.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-algorithm-8",
+     "at": "S3E6@50:30",
+     "text": "Tells Camille that Lukas and Kennedy will never reach Silo 17, and that Vitamin D+ entered the water two hours ago.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-algorithm-9",
+     "at": "S3E7@12:30",
+     "text": "Tells Camille that Lukas and Kennedy were 'neutralized'. It says the bodies outside are a whole silo that only briefly held off its Safeguard, and that the Safeguard can't be stopped.",
+     "timing": "subs"
     }
    ]
   },
@@ -411,40 +591,64 @@
      "id": "f-lukas-2"
     },
     {
-     "at": "S3E2@25:00",
-     "text": "Knox says he may know what happened while Juliette was gone.",
-     "timing": "approx",
+     "at": "S3E2@20:30",
+     "text": "Teddy says Lukas, Bernard's shadow, came down during the rebellion saying Juliette might have survived outside, and went looking for something in the Digger Void.",
+     "timing": "subs",
      "id": "f-lukas-3"
     },
     {
-     "at": "S3E3@40:00",
-     "text": "Alive and hiding in the mines. Rescues Juliette from the gas.",
-     "timing": "approx",
+     "at": "S3E3@41:00",
+     "text": "Alive in the mines. Saves Juliette from the gas, then flees with raiders chasing him.",
+     "timing": "subs",
      "id": "f-lukas-4"
     },
     {
-     "at": "S3E4@20:00",
-     "text": "Tells the Outsiders the outside isn't what they imagine.",
-     "timing": "approx",
+     "at": "S3E4@14:30",
+     "text": "Found by Kennedy's Outsiders. Tells them what the screens show outside is real.",
+     "timing": "subs",
      "id": "f-lukas-5"
     },
     {
-     "at": "S3E6@10:00",
-     "text": "Rebuilt a hard drive showing lines that run to IT and Judicial.",
-     "timing": "approx",
+     "at": "S3E6@03:00",
+     "text": "Rebuilt the hard drive Juliette once smashed. Its diagram shows two lines coming in from outside, one to IT and one to Judicial.",
+     "timing": "subs",
      "id": "f-lukas-6"
     },
     {
-     "at": "S3E7@15:00",
-     "text": "Goes outside with Kennedy. Awed by the stars. Gunfire breaks out.",
-     "timing": "approx",
+     "at": "S3E7@11:00",
+     "text": "Outside with Kennedy, under code names on the radio. A buzzing sound, then what sounds like gunfire, and the radio goes dead.",
+     "timing": "subs",
      "id": "f-lukas-7"
     },
     {
-     "at": "S3E7@42:00",
-     "text": "Kennedy has Lukas's helmet. What happened to Lukas is unclear.",
-     "timing": "approx",
+     "at": "S3E7@49:00",
+     "text": "Kennedy makes it to Silo 17. What happened to Lukas is unclear.",
+     "timing": "subs",
      "id": "f-lukas-8"
+    },
+    {
+     "id": "f-lukas-9",
+     "at": "S3E1@30:00",
+     "text": "A fugitive. The sheriff thinks he may have died in the rebellion.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-lukas-10",
+     "at": "S3E3@08:00",
+     "text": "His mother last saw him during the rebellion, when Sims threatened him at gunpoint to learn what he and Bernard had discussed.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-lukas-11",
+     "at": "S3E4@37:30",
+     "text": "Realizes where Juliette is heading and wants to get there.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-lukas-12",
+     "at": "S3E5@35:30",
+     "text": "Tells Juliette that at the bottom of the silo he found a door, where a voice said only three people had ever been there: Salvador Quinn, Mary Meadows and George Wilkins.",
+     "timing": "subs"
     }
    ],
    "cast": "Avi Nash"
@@ -456,34 +660,52 @@
    "role": "Outsider rebel",
    "facts": [
     {
-     "at": "S3E2@35:00",
-     "text": "Hides Juliette in the Outsiders' refuge and shows her pieces of her past.",
-     "timing": "approx",
+     "at": "S3E2@31:00",
+     "text": "Leads the Outsiders. Says Juliette once strong-armed him into helping with the hard drive, and insists outside is beautiful. Thinks her pills are wiping her memory.",
+     "timing": "subs",
      "id": "f-kennedy-1"
     },
     {
-     "at": "S3E4@20:00",
-     "text": "Still wants to go outside, even after Lukas's warning.",
-     "timing": "approx",
+     "at": "S3E4@15:00",
+     "text": "Refuses to believe Lukas. Says the cleaning helmets play a fake video so people clean.",
+     "timing": "subs",
      "id": "f-kennedy-2"
     },
     {
      "at": "S3E7@05:00",
-     "text": "Hopes outside is paradise, like Doris, who left 'happy and free'.",
-     "timing": "approx",
+     "text": "His friends remember his late wife Doris, who said that if she were sent to clean she'd go out singing, happy to be free.",
+     "timing": "subs",
      "id": "f-kennedy-3"
     },
     {
-     "at": "S3E7@15:00",
-     "text": "Finds a wasteland full of bodies.",
-     "timing": "approx",
+     "at": "S3E7@08:30",
+     "text": "Outside: nothing but wasteland and bodies.",
+     "timing": "subs",
      "id": "f-kennedy-4"
     },
     {
-     "at": "S3E7@42:00",
-     "text": "Radios that 'the kids are okay' and that he has Lukas's helmet.",
-     "timing": "approx",
+     "at": "S3E7@49:00",
+     "text": "Alive. Radios from Silo 17 that the kids are all right.",
+     "timing": "subs",
      "id": "f-kennedy-5"
+    },
+    {
+     "id": "f-kennedy-6",
+     "at": "S3E1@30:00",
+     "text": "A fugitive. Sheriff Billings's people keep almost catching him. The masked Outsiders follow him.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-kennedy-7",
+     "at": "S3E2@37:30",
+     "text": "Says Lukas was sent to the mines years ago for not reporting a red-level relic Juliette showed him.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-kennedy-8",
+     "at": "S3E7@01:30",
+     "text": "Only wants out. Juliette agrees that once he gets Lukas to Silo 17, he can do whatever he likes.",
+     "timing": "subs"
     }
    ],
    "cast": "Rick Gomez"
@@ -501,28 +723,70 @@
      "id": "f-knox-1"
     },
     {
-     "at": "S3E2@25:00",
-     "text": "Tells Juliette to focus on finding Lukas Kyle.",
-     "timing": "approx",
+     "at": "S3E2@17:30",
+     "text": "Urges Shirley to talk to Juliette herself.",
+     "timing": "subs",
      "id": "f-knox-2"
     },
     {
-     "at": "S3E5@35:00",
-     "text": "Helps move and hide Bernard.",
-     "timing": "approx",
+     "at": "S3E5@30:00",
+     "text": "Learns Bernard is alive and helps move him.",
+     "timing": "subs",
      "id": "f-knox-3"
     },
     {
-     "at": "S3E6@20:00",
-     "text": "Picked for the outside mission, then replaced. His father is thought to be dead; a smelter tells Billings he was known for black-market smuggling.",
-     "timing": "approx",
+     "at": "S3E6@23:30",
+     "text": "Angrily refuses when Billings asks about his father and the stolen-goods trade.",
+     "timing": "subs",
      "id": "f-knox-4"
     },
     {
-     "at": "S3E7@30:00",
-     "text": "Learns his father is still alive.",
-     "timing": "approx",
+     "at": "S3E7@28:00",
+     "text": "Learns his father isn't dead. He designed something for Harwood, and in exchange took the identity of someone who died in the mines.",
+     "timing": "subs",
      "id": "f-knox-5"
+    },
+    {
+     "id": "f-knox-6",
+     "at": "S3E1@29:00",
+     "text": "Reports to the Council for Mechanical. Martha has sealed off the Digger Void.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-knox-7",
+     "at": "S3E3@26:00",
+     "text": "Helps Juliette search for Lukas and takes her to Mark Chambers, an ex-miner. Says Juliette was once his shadow.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-knox-8",
+     "at": "S3E4@17:00",
+     "text": "Blocked from seeing Juliette in Medical. A raider tells him he should have been blown up with the rebels' gunpowder.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-knox-9",
+     "at": "S3E6@31:00",
+     "text": "He and Shirley are expecting a baby. He doesn't want her to go to Silo 17.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-knox-10",
+     "at": "S3E6@44:30",
+     "text": "Tells Shirley about his father: a talented engineer who loved trading stolen goods, was cruel at home, and kept getting arrested. He hasn't seen him in years.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-knox-11",
+     "at": "S3E6@49:00",
+     "text": "Goes to the mines to find his father. Ed says he died two years ago.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-knox-12",
+     "at": "S3E7@24:30",
+     "text": "Plans to blow open Judicial's wall and the poison pipe with leftover gunpowder, with a team in cleaning suits under maintenance coveralls.",
+     "timing": "subs"
     }
    ],
    "cast": "Shane McRae"
@@ -534,28 +798,40 @@
    "role": "Mechanical; leads rebuilding",
    "facts": [
     {
-     "at": "S3E1@15:00",
-     "text": "In charge of reconstruction. Unsettled by how calm Juliette seems.",
-     "timing": "approx",
+     "at": "S3E1@33:00",
+     "text": "In charge of reconstruction. Upset that Juliette doesn't remember their friendship.",
+     "timing": "subs",
      "id": "f-shirley-1"
     },
     {
-     "at": "S3E3@10:00",
-     "text": "Still hurt, and refuses to help Juliette at first.",
-     "timing": "approx",
+     "at": "S3E3@25:00",
+     "text": "Ignored Juliette's note. Hurt that her best friend doesn't know her, and says the Digger Void is sealed.",
+     "timing": "subs",
      "id": "f-shirley-2"
     },
     {
-     "at": "S3E4@30:00",
-     "text": "Sneaks Juliette down to the Digger Void.",
-     "timing": "approx",
+     "at": "S3E4@36:30",
+     "text": "Takes Juliette down the gap toward the Digger Void.",
+     "timing": "subs",
      "id": "f-shirley-3"
     },
     {
-     "at": "S3E5@35:00",
-     "text": "Helps hide Bernard.",
-     "timing": "approx",
+     "at": "S3E5@30:00",
+     "text": "Learns Bernard is alive and helps move him.",
+     "timing": "subs",
      "id": "f-shirley-4"
+    },
+    {
+     "id": "f-shirley-5",
+     "at": "S3E2@18:30",
+     "text": "Gatekeeps the rope down and keeps her distance from Juliette.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-shirley-6",
+     "at": "S3E6@31:00",
+     "text": "Pregnant with Knox's child. Insists they go to Silo 17 together, since they're the best engineers.",
+     "timing": "subs"
     }
    ],
    "cast": "Remmie Milner"
@@ -573,22 +849,34 @@
      "id": "f-martha-1"
     },
     {
-     "at": "S3E2@25:00",
-     "text": "Urges Juliette to fight for her memories.",
-     "timing": "approx",
+     "at": "S3E2@25:30",
+     "text": "Didn't send the note. Remembers Juliette as stubborn and usually right, and tells her to trust her gut and try harder.",
+     "timing": "subs",
      "id": "f-martha-2"
     },
     {
-     "at": "S3E5@20:00",
-     "text": "Helped Sims hide Bernard, and warned she'd turn on him if Juliette got hurt.",
-     "timing": "approx",
+     "at": "S3E5@16:30",
+     "text": "Agrees to help Sims hide Bernard, on one condition: if anything happens to Juliette, she'll tell Camille everything.",
+     "timing": "subs",
      "id": "f-martha-3"
     },
     {
-     "at": "S3E6@20:00",
-     "text": "Moves Bernard to safety.",
-     "timing": "approx",
+     "at": "S3E6@05:30",
+     "text": "Moves Bernard again as Camille comes looking.",
+     "timing": "subs",
      "id": "f-martha-4"
+    },
+    {
+     "id": "f-martha-5",
+     "at": "S3E2@24:00",
+     "text": "Once secretly sent Juliette 'they're good in Supply' to show she'd swapped the heat tape, risking cleaning herself.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-martha-6",
+     "at": "S3E5@29:00",
+     "text": "Tells Knox and Shirley about the 50 silos and the Safeguard so they'll help.",
+     "timing": "subs"
     }
    ],
    "cast": "Harriet Walter"
@@ -606,55 +894,79 @@
      "id": "f-billings-1"
     },
     {
-     "at": "S3E2@15:00",
-     "text": "Now sheriff. Takes a missing-person case: Orla Kent.",
-     "timing": "approx",
+     "at": "S3E2@11:30",
+     "text": "Takes the missing-person report for Orla Kent from her sister.",
+     "timing": "subs",
      "id": "f-billings-2"
     },
     {
-     "at": "S3E4@10:00",
-     "text": "Finds that Orla was killed somewhere else and dumped in the mines.",
-     "timing": "approx",
+     "at": "S3E4@07:30",
+     "text": "The coroner says Orla wasn't gassed: she was struck on the head with rebar days earlier, then dumped in a closed-off tunnel.",
+     "timing": "subs",
      "id": "f-billings-3"
     },
     {
-     "at": "S3E5@35:00",
-     "text": "Learns that Critical Supply is being emptied, especially lightbulbs.",
-     "timing": "approx",
+     "at": "S3E5@40:00",
+     "text": "Carla shows him Critical Supply: irreplaceable original stock, with empty boxes left to hide how much is gone.",
+     "timing": "subs",
      "id": "f-billings-4"
     },
     {
-     "at": "S3E6@30:00",
-     "text": "Trades for information that points to Knox's father. Camera footage hints that a mine tunnel reaches the upper silo.",
-     "timing": "approx",
+     "at": "S3E6@15:00",
+     "text": "Mark Chambers gives him a tip (Knox's father once stole diamond drill bits to sell as jewelry) in exchange for the names of the raiders who killed Mark's friend.",
+     "timing": "subs",
      "id": "f-billings-5"
     },
     {
-     "at": "S3E7@25:00",
-     "text": "Questions Ed Harwood, who denies killing Orla.",
-     "timing": "approx",
+     "at": "S3E7@21:00",
+     "text": "Questions Ed Harwood about how Orla's body got into the mines without being seen on camera.",
+     "timing": "subs",
      "id": "f-billings-6"
+    },
+    {
+     "id": "f-billings-7",
+     "at": "S3E1@30:00",
+     "text": "Sheriff. Rewriting parts of the Pact and hunting the fugitives Kennedy and Lukas.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-billings-8",
+     "at": "S3E2@44:30",
+     "text": "Finds out his wife Kat is helping Kennedy. They argue; he's torn about the Pact he enforces.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-billings-9",
+     "at": "S3E6@41:00",
+     "text": "Finds a secret camera room, which proves more cameras survived than Sims claimed.",
+     "timing": "subs"
     }
    ],
    "cast": "Chinaza Uche"
   },
   {
    "id": "hank",
-   "name": "Hank",
+   "name": "Hank Murphy",
    "timeline": "silo",
-   "role": "Deputy, Billings's partner",
+   "role": "Deputy sheriff",
    "facts": [
     {
-     "at": "S3E5@40:00",
-     "text": "Was holding George's watch, which Juliette's father wanted her to have.",
-     "timing": "approx",
+     "at": "S3E5@36:30",
+     "text": "Kept George's watch for Juliette, as her father asked, along with her father's last message of love.",
+     "timing": "subs",
      "id": "f-hank-1"
     },
     {
-     "at": "S3E6@15:00",
-     "text": "Works the bulb-theft and Orla cases with Billings.",
-     "timing": "approx",
+     "at": "S3E6@05:30",
+     "text": "Learns the bulbs are down from 70 years' worth to two. He and Billings keep it secret to avoid another rebellion.",
+     "timing": "subs",
      "id": "f-hank-2"
+    },
+    {
+     "id": "f-hank-3",
+     "at": "S3E1@34:30",
+     "text": "Deputy who tells Juliette how her father died.",
+     "timing": "subs"
     }
    ]
   },
@@ -665,42 +977,66 @@
    "role": "Shadow (trainee) to the head of Supply",
    "facts": [
     {
-     "at": "S3E1@15:00",
-     "text": "Warns Juliette that supplies are going missing. Clashes with Ed.",
-     "timing": "approx",
+     "at": "S3E1@38:30",
+     "text": "Tells Juliette privately that things are going missing from Critical Supply, possibly through construction.",
+     "timing": "subs",
      "id": "f-orla-1"
     },
     {
-     "at": "S3E2@15:00",
-     "text": "Never arrives home.",
-     "timing": "approx",
+     "at": "S3E2@11:30",
+     "text": "Reported missing by her sister: she didn't come by after her shift.",
+     "timing": "subs",
      "id": "f-orla-2"
     },
     {
-     "at": "S3E3@40:00",
-     "text": "Found in the mines.",
-     "timing": "approx",
+     "at": "S3E3@44:00",
+     "text": "Found among the gassed miners, though she wasn't registered as a miner.",
+     "timing": "subs",
      "id": "f-orla-3"
     },
     {
-     "at": "S3E4@10:00",
-     "text": "She was murdered, not killed by the gas.",
-     "timing": "approx",
+     "at": "S3E4@07:30",
+     "text": "Murdered: hit on the back of the head with rebar, killed somewhere else and hidden in the mines.",
+     "timing": "subs",
      "id": "f-orla-4"
+    },
+    {
+     "id": "f-orla-5",
+     "at": "S3E1@27:30",
+     "text": "Shadow (trainee) to Carla McLain, head of Supply. 26, from a long Supply family.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-orla-6",
+     "at": "S3E1@45:30",
+     "text": "Says she's investigating Glenda Harwood and has an idea how things are being moved.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-orla-7",
+     "at": "S3E3@14:30",
+     "text": "Her sister says Orla had a new boyfriend, Mike Davidson, who used to date Glenda Harwood, and seemed burdened lately.",
+     "timing": "subs"
     }
    ]
   },
   {
    "id": "carla",
-   "name": "Carla",
+   "name": "Carla McLain",
    "timeline": "silo",
-   "role": "Supply department; Orla was her Shadow",
+   "role": "Head of Supply (retiring); Orla's boss",
    "facts": [
     {
-     "at": "S3E5@35:00",
-     "text": "Chose Orla as her Shadow over Glenda, because she wanted to catch whoever is stealing from Critical Supply.",
-     "timing": "approx",
+     "at": "S3E5@44:30",
+     "text": "Made Orla her shadow to find the Critical Supply thief. Blames herself for Orla's death.",
+     "timing": "subs",
      "id": "f-carla-1"
+    },
+    {
+     "id": "f-carla-2",
+     "at": "S3E1@27:30",
+     "text": "Sends Orla to the Council in her place; she's set on retiring.",
+     "timing": "subs"
     }
    ]
   },
@@ -708,59 +1044,101 @@
    "id": "ed",
    "name": "Ed Harwood",
    "timeline": "silo",
-   "role": "Miner",
+   "role": "Head of Mines; Glenda's father",
    "facts": [
     {
-     "at": "S3E1@15:00",
-     "text": "Grumpy miner who argues with Orla.",
-     "timing": "approx",
+     "at": "S3E1@26:00",
+     "text": "Head of Mines. Gruff at the Council; says 300 years of tunnels make collapses likely.",
+     "timing": "subs",
      "id": "f-ed-1"
     },
     {
-     "at": "S3E7@25:00",
-     "text": "Resents how the silo is run and that Glenda was passed over. Denies being a killer.",
-     "timing": "approx",
+     "at": "S3E7@23:30",
+     "text": "Mocks Billings, and says Holston opened seven investigations into him. Admits he was angry Orla took Glenda's path to head of Supply, but denies anything more.",
+     "timing": "subs",
      "id": "f-ed-2"
+    },
+    {
+     "id": "f-ed-3",
+     "at": "S3E1@31:30",
+     "text": "Grabs Orla's arm at the Council. Bitter that Orla took his daughter Glenda's old job.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-ed-4",
+     "at": "S3E6@48:00",
+     "text": "Gives harsh orders to new convicts sent to work in the mines.",
+     "timing": "subs"
     }
    ]
   },
   {
    "id": "glenda",
-   "name": "Glenda",
+   "name": "Glenda Harwood",
    "timeline": "silo",
-   "role": "Passed over for the Supply Shadow job",
+   "role": "Ed Harwood's daughter; Orla's predecessor in Supply",
    "facts": [
     {
-     "at": "S3E5@35:00",
-     "text": "Carla didn't trust her.",
-     "timing": "approx",
+     "at": "S3E5@44:30",
+     "text": "Carla calls her capable but prickly.",
+     "timing": "subs",
      "id": "f-glenda-1"
     },
     {
-     "at": "S3E6@40:00",
-     "text": "Footage shows her getting from the mines to Supply in about 10 minutes.",
-     "timing": "approx",
+     "at": "S3E6@42:30",
+     "text": "Hidden cameras show her getting from the mines to Supply in about 10 minutes, which suggests a secret passage.",
+     "timing": "subs",
      "id": "f-glenda-2"
+    },
+    {
+     "id": "f-glenda-3",
+     "at": "S3E1@31:30",
+     "text": "Ed's daughter. She used to be shadow to the head of Supply and is back in the mines. Orla is investigating her.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-glenda-4",
+     "at": "S3E3@14:30",
+     "text": "Her ex, Mike Davidson, is now dating Orla.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-glenda-5",
+     "at": "S3E4@38:30",
+     "text": "Has taken over the Supply office while Orla and McLain are missing. Says Mike was never really Orla's boyfriend, and that losing the shadow job was a relief.",
+     "timing": "subs"
     }
    ]
   },
   {
    "id": "amy",
-   "name": "Amy",
+   "name": "Amy Hansen",
    "timeline": "silo",
    "role": "Nurse, secretly a Flamekeeper",
    "facts": [
     {
-     "at": "S3E4@15:00",
-     "text": "Ordered to kill Juliette, she helps her escape instead.",
-     "timing": "approx",
+     "at": "S3E4@20:30",
+     "text": "Sent to sedate Juliette, she helps her escape instead. Says she took Juliette off the forgetting drugs because someone asked her to.",
+     "timing": "subs",
      "id": "f-amy-1"
     },
     {
-     "at": "S3E7@48:00",
-     "text": "Chained up in Judicial Seclusion.",
-     "timing": "approx",
+     "at": "S3E7@50:30",
+     "text": "Chained up in Judicial Seclusion, terrified.",
+     "timing": "subs",
      "id": "f-amy-2"
+    },
+    {
+     "id": "f-amy-3",
+     "at": "S3E3@05:00",
+     "text": "Juliette's nurse. Tells Camille that Juliette is spitting out her medication.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-amy-4",
+     "at": "S3E4@23:30",
+     "text": "Draws the raiders away so Juliette can escape, and is caught.",
+     "timing": "subs"
     }
    ]
   },
@@ -771,15 +1149,15 @@
    "role": "Juliette's assigned guard",
    "facts": [
     {
-     "at": "S3E2@10:00",
-     "text": "Assigned to stick close to Juliette.",
-     "timing": "approx",
+     "at": "S3E2@17:00",
+     "text": "Camille has him log the mayor's movements and stick close.",
+     "timing": "subs",
      "id": "f-jerry-1"
     },
     {
-     "at": "S3E2@50:00",
-     "text": "Offers to help her in secret, behind Camille's back.",
-     "timing": "approx",
+     "at": "S3E2@42:30",
+     "text": "Apologizes for the market scuffle and offers to help Juliette get time away, behind Camille's back.",
+     "timing": "subs",
      "id": "f-jerry-2"
     }
    ]
@@ -791,9 +1169,9 @@
    "role": "Former drug patient",
    "facts": [
     {
-     "at": "S3E7@30:00",
-     "text": "Was heavily medicated. Off the drugs, her memories are coming back.",
-     "timing": "approx",
+     "at": "S3E7@32:00",
+     "text": "Bernard and Sims took her off the drugs so she could help the nurse swap Juliette's pills.",
+     "timing": "subs",
      "id": "f-gloria-1"
     }
    ]
@@ -805,9 +1183,9 @@
    "role": "Son of Robert and Camille",
    "facts": [
     {
-     "at": "S3E6@35:00",
-     "text": "In trouble at school for stealing credits and blaming someone else.",
-     "timing": "approx",
+     "at": "S3E6@34:00",
+     "text": "Stole 12 credits from his teacher's desk and blamed another boy. He could be expelled and sent to Supply.",
+     "timing": "subs",
      "id": "f-anthony-1"
     }
    ]
@@ -825,10 +1203,22 @@
      "id": "f-george-1"
     },
     {
-     "at": "S3E5@40:00",
-     "text": "His watch is what brings Juliette's memories back.",
-     "timing": "approx",
+     "at": "S3E5@38:30",
+     "text": "His watch brings back Juliette's memories of him.",
+     "timing": "subs",
      "id": "f-george-2"
+    },
+    {
+     "id": "f-george-3",
+     "at": "S3E5@35:30",
+     "text": "One of only three people known to have reached the door at the bottom of the silo.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-george-4",
+     "at": "S3E7@32:30",
+     "text": "His mother was a Flamekeeper.",
+     "timing": "subs"
     }
    ]
   },
@@ -845,9 +1235,9 @@
      "id": "f-solo-1"
     },
     {
-     "at": "S3E6@15:00",
-     "text": "Juliette thinks he may hold the clue to the Judicial line.",
-     "timing": "approx",
+     "at": "S3E6@04:00",
+     "text": "Juliette remembers he had an old blueprint and called the Judicial line the Safeguard.",
+     "timing": "subs",
      "id": "f-solo-2"
     }
    ],
@@ -866,40 +1256,76 @@
      "id": "f-daniel-1"
     },
     {
-     "at": "S3E1@10:00",
-     "text": "Joins Senator Thurman's Iran committee. His sister's planes crash.",
-     "timing": "approx",
+     "at": "S3E1@18:30",
+     "text": "Georgia congressman, ex-Army engineer, 'hero of New Orleans' for tunnels and a new kind of drill. Asks Thurman for a spot on the Iran Committee.",
+     "timing": "subs",
      "id": "f-daniel-2"
     },
     {
-     "at": "S3E3@30:00",
-     "text": "Hears a secret recording from the pilots' last moments.",
-     "timing": "approx",
+     "at": "S3E3@20:00",
+     "text": "Hears a leaked recording of the pilots' final moments: something took control of all four planes at once.",
+     "timing": "subs",
      "id": "f-daniel-3"
     },
     {
-     "at": "S3E4@30:00",
-     "text": "Turns down a deal to stay quiet. His Army friend Sam finds hidden information.",
-     "timing": "approx",
+     "at": "S3E4@32:30",
+     "text": "The fixer hints Charlotte's costly care could stop if he keeps digging.",
+     "timing": "subs",
      "id": "f-daniel-4"
     },
     {
-     "at": "S3E5@45:00",
-     "text": "Realizes an AI has taken over their car.",
-     "timing": "approx",
+     "at": "S3E5@51:00",
+     "text": "Their car starts driving itself.",
+     "timing": "subs",
      "id": "f-daniel-5"
     },
     {
-     "at": "S3E6@45:00",
-     "text": "The car delivers them to Senator Thurman, who asks if they want to save the world.",
-     "timing": "approx",
+     "at": "S3E6@52:30",
+     "text": "A police escort brings them to an airstrip, where Senator Thurman asks if they'd like to help save the world.",
+     "timing": "subs",
      "id": "f-daniel-6"
     },
     {
-     "at": "S3E7@40:00",
-     "text": "Finds Charlotte alive. Signs an NDA for Per Stensen and sees a giant digger in Georgia.",
-     "timing": "approx",
+     "at": "S3E7@19:30",
+     "text": "Signs Per Stensen's NDA to find out what happened to Charlotte.",
+     "timing": "subs",
      "id": "f-daniel-7"
+    },
+    {
+     "id": "f-daniel-8",
+     "at": "S3E1@08:30",
+     "text": "Meets his sister Charlotte in secret; she urges him to get on the Iran Committee and to talk to reporter Helen Drew.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-daniel-9",
+     "at": "S3E2@03:00",
+     "text": "Tells Charlotte their childhood story (a farm near Cartersville, Georgia; parents Grace and William died young). She doesn't remember.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-daniel-10",
+     "at": "S3E3@01:00",
+     "text": "At the funeral of Juan Alameda, a pilot from Charlotte's squadron. Juan's father says the planes' comms weren't encrypted, so a recording may exist.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-daniel-11",
+     "at": "S3E4@05:00",
+     "text": "After Steve vanishes, he and Helen hide at the house of her ex, Palmer.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-daniel-12",
+     "at": "S3E6@09:00",
+     "text": "Trapped in the self-driving van. He thinks Stensen was on the Nimitz because he feared the planes could be hacked.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-daniel-13",
+     "at": "S3E7@53:00",
+     "text": "Recognizes the machine on Per's land: a very big drill.",
+     "timing": "subs"
     }
    ],
    "cast": "Ashley Zukerman"
@@ -917,34 +1343,58 @@
      "id": "f-helen-1"
     },
     {
-     "at": "S3E2@20:00",
-     "text": "Questions Charlotte at the clinic, which sets off a panic attack.",
-     "timing": "approx",
+     "at": "S3E2@27:30",
+     "text": "Gets in to see Charlotte by saying she's from Daniel's office. Her questions about Iran set off a panic attack.",
+     "timing": "subs",
      "id": "f-helen-2"
     },
     {
-     "at": "S3E3@10:00",
-     "text": "Fired, with no clear reason given.",
-     "timing": "approx",
+     "at": "S3E3@13:00",
+     "text": "Fired from her online reporting job, with no reason given. She wonders if it's because she asked about Charlotte's mission.",
+     "timing": "subs",
      "id": "f-helen-3"
     },
     {
-     "at": "S3E4@30:00",
-     "text": "Hesitates to keep digging, out of fear for their safety.",
-     "timing": "approx",
+     "at": "S3E4@33:30",
+     "text": "Torn: she wants the Times job, and wants Charlotte to keep her care. Daniel says she once had a journalistic fraud scandal.",
+     "timing": "subs",
      "id": "f-helen-4"
     },
     {
-     "at": "S3E6@20:00",
-     "text": "Remembers protecting her source, Gillian, at her own cost.",
-     "timing": "approx",
+     "at": "S3E6@29:30",
+     "text": "Tells Daniel the truth behind her 'fraud': she falsely confessed to making up a source to protect Gillian Aikens, whose real name had leaked.",
+     "timing": "subs",
      "id": "f-helen-5"
     },
     {
-     "at": "S3E7@40:00",
-     "text": "Wary of Per Stensen but goes along.",
-     "timing": "approx",
+     "at": "S3E7@20:00",
+     "text": "Signs too, after being told she can write about it within five years.",
+     "timing": "subs",
      "id": "f-helen-6"
+    },
+    {
+     "id": "f-helen-7",
+     "at": "S3E2@33:30",
+     "text": "Tells Daniel that Charlotte came to her first: the mountain mission carried bunker busters, the planes' comms were swapped for an old 1980s system, and the rest of the squadron is dead.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-helen-8",
+     "at": "S3E2@16:00",
+     "text": "Anna says she left the Washington Post a year ago and now writes for an online site.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-helen-9",
+     "at": "S3E4@12:00",
+     "text": "Spots a clue at Steve's: a chess game he seemed to throw, against a player with a username ending 'bigfoot lives'.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-helen-10",
+     "at": "S3E6@36:30",
+     "text": "She kept Daniel's Pez.",
+     "timing": "subs"
     }
    ],
    "cast": "Jessica Henwick"
@@ -953,25 +1403,43 @@
    "id": "charlotte",
    "name": "Charlotte 'Char' Keene",
    "timeline": "past",
-   "role": "Navy pilot; Daniel's sister",
+   "role": "Navy F-35 pilot; Daniel's sister ('Charles')",
    "facts": [
     {
-     "at": "S3E1@15:00",
-     "text": "Her squadron flies into a strange cloud and crashes. She survives with no memory.",
-     "timing": "approx",
+     "at": "S3E1@24:00",
+     "text": "Navy F-35 pilot off the Nimitz. On a secret mission her squadron flies into a strange cloud at 50,000 feet; oily goo appears and the planes go down.",
+     "timing": "subs",
      "id": "f-charlotte-1"
     },
     {
-     "at": "S3E2@15:00",
-     "text": "Her medication seems to be blocking her memories.",
-     "timing": "approx",
+     "at": "S3E2@07:00",
+     "text": "Her doctor's medication is deliberately blocking her memories for now.",
+     "timing": "subs",
      "id": "f-charlotte-2"
     },
     {
-     "at": "S3E7@38:00",
-     "text": "Alive at an airbase, recovering memories with Victor's help. Urges Daniel to do what Anna says.",
-     "timing": "approx",
+     "at": "S3E7@17:30",
+     "text": "Alive and well, and she knows Daniel. But she can't say anything until he does what Anna says.",
+     "timing": "subs",
      "id": "f-charlotte-3"
+    },
+    {
+     "id": "f-charlotte-4",
+     "at": "S3E1@41:30",
+     "text": "Rescued alive but with a brain injury. Taken to the Heidi Stensen Clinic, she doesn't recognize Daniel.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-charlotte-5",
+     "at": "S3E2@28:00",
+     "text": "Panics when Helen asks about the Iran mission.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-charlotte-6",
+     "at": "S3E7@26:30",
+     "text": "Victor has brought back her memories up to the mission. The rest is locked away, so she knows the facts but they feel like someone else's.",
+     "timing": "subs"
     }
    ]
   },
@@ -982,16 +1450,34 @@
    "role": "Charlotte's doctor",
    "facts": [
     {
-     "at": "S3E2@15:00",
-     "text": "Says memories can be blocked, and rebuilt by retelling a story, which means they could also be faked.",
-     "timing": "approx",
+     "at": "S3E2@05:00",
+     "text": "Charlotte's doctor. Says his medication is why she doesn't remember Daniel: it raises a 'drawbridge' over her memories.",
+     "timing": "subs",
      "id": "f-victor-1"
     },
     {
-     "at": "S3E7@42:00",
-     "text": "The doctor who made Charlotte forget is now helping her remember.",
-     "timing": "approx",
+     "at": "S3E7@27:00",
+     "text": "Charlotte says the doctor who made her forget has also helped her remember.",
+     "timing": "subs",
      "id": "f-victor-2"
+    },
+    {
+     "id": "f-victor-3",
+     "at": "S3E2@08:00",
+     "text": "Plans to lower the drawbridge later and rebuild her memory by telling her story, choosing what to bring back. Says a lie could even be implanted.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-victor-4",
+     "at": "S3E2@15:00",
+     "text": "Helen says his earlier trials wiped memories of prisoners and military recruits. Daniel says Victor lost his wife and child in a car crash.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-victor-5",
+     "at": "S3E7@38:30",
+     "text": "Tells Daniel his daughter Lulu died in the car crash. He invented his memory treatment 30 years ago to forget it himself.",
+     "timing": "subs"
     }
    ],
    "cast": "Matt Craven"
@@ -1003,15 +1489,15 @@
    "role": "Runs the Iran committee",
    "facts": [
     {
-     "at": "S3E1@10:00",
-     "text": "Heads the committee Daniel joins.",
-     "timing": "approx",
+     "at": "S3E1@18:00",
+     "text": "Georgia senator (other party from Daniel) who runs the Iran Committee.",
+     "timing": "subs",
      "id": "f-thurman-1"
     },
     {
-     "at": "S3E6@50:00",
-     "text": "Waiting at an airstrip. Asks Daniel and Helen if they want to help save the world.",
-     "timing": "approx",
+     "at": "S3E6@52:30",
+     "text": "Waiting at the end of the van's route. Asks Daniel and Helen if they want to help save the world.",
+     "timing": "subs",
      "id": "f-thurman-2"
     }
    ]
@@ -1020,19 +1506,31 @@
    "id": "per",
    "name": "Per Stensen",
    "timeline": "past",
-   "role": "Mystery power player",
+   "role": "Billionaire behind the Stensen Clinic",
    "facts": [
     {
-     "at": "S3E5@40:00",
-     "text": "Was on the Nimitz the night of Operation Righteous Vengeance.",
-     "timing": "approx",
+     "at": "S3E5@50:00",
+     "text": "Sam says he's the top advocate for AI control, funds Charlotte's clinic, and was on the Nimitz the night of the mission.",
+     "timing": "subs",
      "id": "f-per-1"
     },
     {
-     "at": "S3E7@40:00",
-     "text": "Has Daniel and Helen sign NDAs, offers $1 million, and has bought 42 farms in Georgia where a huge digger is at work.",
-     "timing": "approx",
+     "at": "S3E7@18:30",
+     "text": "Introduces himself: the richest man on the planet. Offers Daniel and Helen $1 million each to sign NDAs and learn 'the world's most important secret'.",
+     "timing": "subs",
      "id": "f-per-2"
+    },
+    {
+     "id": "f-per-3",
+     "at": "S3E1@40:30",
+     "text": "His late mother is the namesake of the Heidi Stensen Clinic, a brain-injury clinic he funds.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-per-4",
+     "at": "S3E7@43:00",
+     "text": "Flies them by helicopter over his 300,000-acre property, once 42 Georgia farms.",
+     "timing": "subs"
     }
    ],
    "cast": "Colin Hanks"
@@ -1044,16 +1542,22 @@
    "role": "Daniel's old Army friend",
    "facts": [
     {
-     "at": "S3E4@40:00",
-     "text": "Finds hidden information that could change everything.",
-     "timing": "approx",
+     "at": "S3E4@44:00",
+     "text": "Calls Daniel on a burner: he kept digging and found something they won't believe.",
+     "timing": "subs",
      "id": "f-sam-1"
     },
     {
-     "at": "S3E5@40:00",
-     "text": "Daniel has never seen him this scared.",
-     "timing": "approx",
+     "at": "S3E5@50:30",
+     "text": "Finds a contact at the Norfolk base willing to talk. Daniel has rarely heard him so scared.",
+     "timing": "subs",
      "id": "f-sam-2"
+    },
+    {
+     "id": "f-sam-3",
+     "at": "S3E4@27:00",
+     "text": "Daniel's old Army friend at the Pentagon (they played in an '80s cover band). At first he refuses to help find the chess player.",
+     "timing": "subs"
     }
    ]
   },
@@ -1061,67 +1565,247 @@
    "id": "steve",
    "name": "Steve",
    "timeline": "past",
-   "role": "Hacker",
+   "role": "Dark-web hacker",
    "facts": [
     {
-     "at": "S3E3@30:00",
-     "text": "Plays them the pilots' recording.",
-     "timing": "approx",
+     "at": "S3E3@17:30",
+     "text": "Dark-web hacker who clones Daniel's congressional badge in exchange for playing them a 20-second cassette of the pilots' comms.",
+     "timing": "subs",
      "id": "f-steve-1"
     },
     {
-     "at": "S3E4@05:00",
-     "text": "Vanishes, and later turns out to have been given a security job.",
-     "timing": "approx",
+     "at": "S3E4@31:00",
+     "text": "Vanishes, then turns up with a cushy job at the Radford Group, a cybersecurity think tank.",
+     "timing": "subs",
      "id": "f-steve-2"
     }
    ]
   },
   {
    "id": "henry",
-   "name": "Henry ('the old man')",
+   "name": "The fixer",
    "timeline": "past",
-   "role": "Powerful insider",
+   "role": "Unnamed go-between for powerful people",
    "facts": [
     {
-     "at": "S3E4@20:00",
-     "text": "Got Helen fired, then offers them both favors if they stop digging.",
-     "timing": "approx",
+     "at": "S3E4@30:30",
+     "text": "A fixer who knows everything: Steve got a job, Alameda's father got a loan, and Helen is offered a New York Times job if they stop.",
+     "timing": "subs",
      "id": "f-henry-1"
+    },
+    {
+     "id": "f-henry-2",
+     "at": "S3E7@30:00",
+     "text": "Tells Helen he did 20 years in military intelligence, then became Senator Thurman's driver. Now he looks after the senator and Anna.",
+     "timing": "subs"
     }
    ]
   },
   {
    "id": "anna",
-   "name": "Anna",
+   "name": "Anna Thurman",
    "timeline": "past",
-   "role": "Connected to Charlotte's story",
+   "role": "Senator Thurman's daughter and speechwriter",
    "facts": [
     {
-     "at": "S3E2@30:00",
-     "text": "Appears in Charlotte's storyline.",
-     "timing": "approx",
+     "at": "S3E2@13:30",
+     "text": "Senator Thurman's daughter and speechwriter. Warns Daniel that Helen is a reporter and he gave her Charlotte's location for free.",
+     "timing": "subs",
      "id": "f-anna-1"
     },
     {
-     "at": "S3E7@38:00",
+     "at": "S3E7@17:30",
      "text": "Charlotte tells Daniel to do what Anna says.",
-     "timing": "approx",
+     "timing": "subs",
      "id": "f-anna-2"
+    },
+    {
+     "id": "f-anna-3",
+     "at": "S3E1@18:00",
+     "text": "Senator Thurman's aide. Gets Daniel news of Charlotte through a JSOC contact.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-anna-4",
+     "at": "S3E7@17:30",
+     "text": "Brings Daniel and Helen to lawyers with non-disclosure agreements.",
+     "timing": "subs"
     }
    ]
   },
   {
    "id": "gillian",
-   "name": "Gillian",
+   "name": "Gillian Aikens",
    "timeline": "past",
    "role": "Helen's old source",
    "facts": [
     {
-     "at": "S3E6@20:00",
-     "text": "Helen protected her at a cost to herself.",
-     "timing": "approx",
+     "at": "S3E6@29:30",
+     "text": "Helen's source in the Speaker's office. Helen sacrificed her career to protect her.",
+     "timing": "subs",
      "id": "f-gillian-1"
+    }
+   ]
+  },
+  {
+   "id": "tony",
+   "name": "Tony",
+   "timeline": "silo",
+   "role": "Brings Juliette her meals and vitamins",
+   "facts": [
+    {
+     "id": "f-tony-1",
+     "at": "S3E1@00:30",
+     "text": "Brings Juliette dinner and her 'vitamins' every night.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-tony-2",
+     "at": "S3E1@48:00",
+     "text": "Brings the chowder that has the secret note in it.",
+     "timing": "subs"
+    }
+   ]
+  },
+  {
+   "id": "pete",
+   "name": "Dr. Pete Nichols",
+   "timeline": "silo",
+   "role": "Juliette's late father, a doctor",
+   "facts": [
+    {
+     "id": "f-pete-1",
+     "at": "S3E1@34:00",
+     "text": "Died in the rebellion: he stayed with the bomb when the timer was lost.",
+     "timing": "subs"
+    }
+   ]
+  },
+  {
+   "id": "teddy",
+   "name": "Teddy",
+   "timeline": "silo",
+   "role": "Mechanical; Shirley's crewmate",
+   "facts": [
+    {
+     "id": "f-teddy-1",
+     "at": "S3E2@20:00",
+     "text": "Tells Juliette that during the rebellion a man claiming to be Bernard's shadow, Lukas Kyle, came down and Shirley took him to the Digger Void.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-teddy-2",
+     "at": "S3E2@21:00",
+     "text": "Explains Shirley is hurt: she camped by Juliette's hospital bed, then Juliette didn't recognize her.",
+     "timing": "subs"
+    }
+   ]
+  },
+  {
+   "id": "sandy",
+   "name": "Sandy",
+   "timeline": "silo",
+   "role": "Outsider; once Juliette's deputy",
+   "facts": [
+    {
+     "id": "f-sandy-1",
+     "at": "S3E2@31:30",
+     "text": "Wrote the chowder note. Worked for Juliette when she was sheriff.",
+     "timing": "subs"
+    }
+   ]
+  },
+  {
+   "id": "kat",
+   "name": "Kat Billings",
+   "timeline": "silo",
+   "role": "Paul Billings's wife; secretly helps the Outsiders",
+   "facts": [
+    {
+     "id": "f-kat-1",
+     "at": "S3E2@44:00",
+     "text": "Paul's wife. She's the Outsider with the hurt wrist, and believes the outside is beautiful.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-kat-2",
+     "at": "S3E3@06:30",
+     "text": "Juliette guesses she's an Outsider from her hurt wrist. Says Lukas is dead, and that his mother last saw him when Sims burst in with a gun during the rebellion.",
+     "timing": "subs"
+    }
+   ]
+  },
+  {
+   "id": "mike",
+   "name": "Mike Davidson",
+   "timeline": "silo",
+   "role": "Orla's boyfriend; Glenda's ex",
+   "facts": [
+    {
+     "id": "f-mike-1",
+     "at": "S3E3@14:30",
+     "text": "Orla's new boyfriend. He used to date Glenda Harwood.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-mike-2",
+     "at": "S3E4@21:30",
+     "text": "Says he last saw Orla outside Critical Supply after the Council, and doesn't seem worried.",
+     "timing": "subs"
+    }
+   ]
+  },
+  {
+   "id": "mark",
+   "name": "Mark Chambers",
+   "timeline": "silo",
+   "role": "Head of Tool Fabrication; ex-miner",
+   "facts": [
+    {
+     "id": "f-mark-1",
+     "at": "S3E3@32:00",
+     "text": "Ex-miner who tells Juliette people who go into the mines don't come out.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-mark-2",
+     "at": "S3E6@13:30",
+     "text": "His best friend Lee Torgenson was thrown over the rail by raiders during the rebellion. He made the rebels' weapons for Knox.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-mark-3",
+     "at": "S3E6@14:00",
+     "text": "Taunts Billings, saying people know his wife is with the Outsiders.",
+     "timing": "subs"
+    }
+   ]
+  },
+  {
+   "id": "regina",
+   "name": "Regina",
+   "timeline": "silo",
+   "role": "Relic trader",
+   "facts": [
+    {
+     "id": "f-regina-1",
+     "at": "S3E5@22:00",
+     "text": "Sims leans on her to pass sugar pills to Juliette's nurse and to start trading Juliette relics again.",
+     "timing": "subs"
+    }
+   ]
+  },
+  {
+   "id": "doris",
+   "name": "Doris",
+   "timeline": "silo",
+   "role": "Kennedy's late wife",
+   "facts": [
+    {
+     "id": "f-doris-1",
+     "at": "S3E7@05:00",
+     "text": "Kennedy's late wife. Friends remember she'd have gone out singing, happy to be free.",
+     "timing": "subs"
     }
    ]
   }
@@ -1140,7 +1824,7 @@
    "b": "anthony",
    "type": "family",
    "label": "Father",
-   "at": "S3E6@35:00",
+   "at": "S3E3@21:00",
    "id": "r-2"
   },
   {
@@ -1148,7 +1832,7 @@
    "b": "anthony",
    "type": "family",
    "label": "Mother",
-   "at": "S3E6@35:00",
+   "at": "S3E3@23:00",
    "id": "r-3"
   },
   {
@@ -1163,7 +1847,7 @@
    "a": "juliette",
    "b": "lukas",
    "type": "love",
-   "label": "Close (S1–2)",
+   "label": "Close (S1\u20132)",
    "at": "S1E10@end",
    "id": "r-5"
   },
@@ -1188,7 +1872,7 @@
    "b": "shirley",
    "type": "ally",
    "label": "Friend",
-   "at": "S3E1@15:00",
+   "at": "S3E1@33:00",
    "id": "r-8"
   },
   {
@@ -1196,7 +1880,7 @@
    "b": "shirley",
    "type": "tense",
    "label": "Strained",
-   "at": "S3E3@10:00",
+   "at": "S3E3@25:00",
    "id": "r-9"
   },
   {
@@ -1204,7 +1888,7 @@
    "b": "shirley",
    "type": "ally",
    "label": "Helps her escape",
-   "at": "S3E4@30:00",
+   "at": "S3E4@26:00",
    "id": "r-10"
   },
   {
@@ -1220,7 +1904,7 @@
    "b": "bernard",
    "type": "ally",
    "label": "Uneasy allies",
-   "at": "S3E5@30:00",
+   "at": "S3E5@27:30",
    "id": "r-12"
   },
   {
@@ -1236,7 +1920,7 @@
    "b": "sims",
    "type": "enemy",
    "label": "Seems hostile",
-   "at": "S3E1@10:00",
+   "at": "S3E1@15:00",
    "id": "r-14"
   },
   {
@@ -1252,7 +1936,7 @@
    "b": "camille",
    "type": "enemy",
    "label": "Drugging her",
-   "at": "S3E1@05:00",
+   "at": "S3E1@02:30",
    "id": "r-16"
   },
   {
@@ -1260,7 +1944,7 @@
    "b": "algorithm",
    "type": "works",
    "label": "Takes its orders",
-   "at": "S3E1@30:00",
+   "at": "S3E1@46:30",
    "id": "r-17"
   },
   {
@@ -1276,7 +1960,7 @@
    "b": "bernard",
    "type": "ally",
    "label": "Hiding him",
-   "at": "S3E5@20:00",
+   "at": "S3E5@16:30",
    "id": "r-19"
   },
   {
@@ -1284,7 +1968,7 @@
    "b": "kennedy",
    "type": "ally",
    "label": "Outsider ally",
-   "at": "S3E2@35:00",
+   "at": "S3E2@31:00",
    "id": "r-20"
   },
   {
@@ -1292,7 +1976,7 @@
    "b": "jerry",
    "type": "works",
    "label": "Her guard",
-   "at": "S3E2@10:00",
+   "at": "S3E2@17:00",
    "id": "r-21"
   },
   {
@@ -1300,7 +1984,7 @@
    "b": "jerry",
    "type": "ally",
    "label": "Secret helper",
-   "at": "S3E2@50:00",
+   "at": "S3E2@42:30",
    "id": "r-22"
   },
   {
@@ -1308,7 +1992,7 @@
    "b": "amy",
    "type": "ally",
    "label": "Saved her",
-   "at": "S3E4@15:00",
+   "at": "S3E4@02:00",
    "id": "r-23"
   },
   {
@@ -1316,7 +2000,7 @@
    "b": "amy",
    "type": "enemy",
    "label": "Holds her captive",
-   "at": "S3E7@48:00",
+   "at": "S3E7@50:30",
    "id": "r-24"
   },
   {
@@ -1324,7 +2008,7 @@
    "b": "camille",
    "type": "tense",
    "label": "Married, now at odds",
-   "at": "S3E7@48:00",
+   "at": "S3E7@51:00",
    "id": "r-25"
   },
   {
@@ -1332,7 +2016,7 @@
    "b": "kennedy",
    "type": "works",
    "label": "Mission partners",
-   "at": "S3E6@35:00",
+   "at": "S3E6@50:00",
    "id": "r-26"
   },
   {
@@ -1340,7 +2024,7 @@
    "b": "gloria",
    "type": "ally",
    "label": "Both recovering memory",
-   "at": "S3E7@30:00",
+   "at": "S3E7@32:00",
    "id": "r-27"
   },
   {
@@ -1348,7 +2032,7 @@
    "b": "hank",
    "type": "works",
    "label": "Partners",
-   "at": "S3E6@15:00",
+   "at": "S3E1@34:30",
    "id": "r-28"
   },
   {
@@ -1356,7 +2040,7 @@
    "b": "orla",
    "type": "works",
    "label": "Investigating her death",
-   "at": "S3E2@15:00",
+   "at": "S3E2@11:30",
    "id": "r-29"
   },
   {
@@ -1364,7 +2048,7 @@
    "b": "carla",
    "type": "works",
    "label": "Her Shadow",
-   "at": "S3E5@35:00",
+   "at": "S3E1@27:30",
    "id": "r-30"
   },
   {
@@ -1372,15 +2056,15 @@
    "b": "orla",
    "type": "tense",
    "label": "Clashed",
-   "at": "S3E1@15:00",
+   "at": "S3E1@28:00",
    "id": "r-31"
   },
   {
    "a": "ed",
    "b": "glenda",
    "type": "ally",
-   "label": "Resents her being passed over",
-   "at": "S3E7@25:00",
+   "label": "Father; angry she lost the Supply job",
+   "at": "S3E7@23:30",
    "id": "r-32"
   },
   {
@@ -1388,7 +2072,7 @@
    "b": "charlotte",
    "type": "family",
    "label": "Siblings",
-   "at": "S3E1@10:00",
+   "at": "S3E1@09:00",
    "id": "r-33"
   },
   {
@@ -1404,7 +2088,7 @@
    "b": "charlotte",
    "type": "works",
    "label": "Her doctor",
-   "at": "S3E2@15:00",
+   "at": "S3E2@05:00",
    "id": "r-35"
   },
   {
@@ -1412,7 +2096,7 @@
    "b": "thurman",
    "type": "works",
    "label": "On her committee",
-   "at": "S3E1@10:00",
+   "at": "S3E1@18:30",
    "id": "r-36"
   },
   {
@@ -1420,7 +2104,7 @@
    "b": "sam",
    "type": "ally",
    "label": "Old Army friends",
-   "at": "S3E4@40:00",
+   "at": "S3E4@27:00",
    "id": "r-37"
   },
   {
@@ -1428,7 +2112,7 @@
    "b": "steve",
    "type": "works",
    "label": "Her hacker contact",
-   "at": "S3E3@30:00",
+   "at": "S3E3@17:30",
    "id": "r-38"
   },
   {
@@ -1436,7 +2120,7 @@
    "b": "helen",
    "type": "enemy",
    "label": "Got her fired",
-   "at": "S3E4@20:00",
+   "at": "S3E4@31:30",
    "id": "r-39"
   },
   {
@@ -1444,7 +2128,7 @@
    "b": "gillian",
    "type": "ally",
    "label": "Her source",
-   "at": "S3E6@20:00",
+   "at": "S3E6@29:30",
    "id": "r-40"
   },
   {
@@ -1452,7 +2136,7 @@
    "b": "daniel",
    "type": "works",
    "label": "Recruiting him",
-   "at": "S3E7@40:00",
+   "at": "S3E7@19:00",
    "id": "r-41"
   },
   {
@@ -1460,7 +2144,7 @@
    "b": "helen",
    "type": "works",
    "label": "Recruiting her",
-   "at": "S3E7@40:00",
+   "at": "S3E7@19:00",
    "id": "r-42"
   },
   {
@@ -1468,8 +2152,216 @@
    "b": "anna",
    "type": "ally",
    "label": "Trusts her",
-   "at": "S3E7@38:00",
+   "at": "S3E7@17:30",
    "id": "r-43"
+  },
+  {
+   "id": "r-44",
+   "a": "juliette",
+   "b": "pete",
+   "type": "family",
+   "label": "Father",
+   "at": "S3E1@34:00"
+  },
+  {
+   "id": "r-45",
+   "a": "juliette",
+   "b": "tony",
+   "type": "works",
+   "label": "Her attendant",
+   "at": "S3E1@00:30"
+  },
+  {
+   "id": "r-46",
+   "a": "ed",
+   "b": "glenda",
+   "type": "family",
+   "label": "Father",
+   "at": "S3E1@31:30"
+  },
+  {
+   "id": "r-47",
+   "a": "orla",
+   "b": "glenda",
+   "type": "tense",
+   "label": "Investigating her",
+   "at": "S3E1@45:30"
+  },
+  {
+   "id": "r-48",
+   "a": "daniel",
+   "b": "anna",
+   "type": "works",
+   "label": "Helps him",
+   "at": "S3E1@22:00"
+  },
+  {
+   "id": "r-49",
+   "a": "anna",
+   "b": "thurman",
+   "type": "works",
+   "label": "Her aide",
+   "at": "S3E1@18:00"
+  },
+  {
+   "id": "r-50",
+   "a": "kennedy",
+   "b": "billings",
+   "type": "enemy",
+   "label": "Hunted by",
+   "at": "S3E1@30:00"
+  },
+  {
+   "id": "r-51",
+   "a": "billings",
+   "b": "kat",
+   "type": "family",
+   "label": "Married",
+   "at": "S3E2@44:00"
+  },
+  {
+   "id": "r-52",
+   "a": "kat",
+   "b": "kennedy",
+   "type": "ally",
+   "label": "Helps his Outsiders",
+   "at": "S3E2@44:00"
+  },
+  {
+   "id": "r-53",
+   "a": "sandy",
+   "b": "juliette",
+   "type": "ally",
+   "label": "Sent her the note",
+   "at": "S3E2@31:30"
+  },
+  {
+   "id": "r-54",
+   "a": "sandy",
+   "b": "kennedy",
+   "type": "ally",
+   "label": "Fellow Outsider",
+   "at": "S3E2@31:00"
+  },
+  {
+   "id": "r-55",
+   "a": "teddy",
+   "b": "shirley",
+   "type": "ally",
+   "label": "Crewmates",
+   "at": "S3E2@21:00"
+  },
+  {
+   "id": "r-56",
+   "a": "teddy",
+   "b": "juliette",
+   "type": "ally",
+   "label": "Points her to Lukas",
+   "at": "S3E2@20:00"
+  },
+  {
+   "id": "r-57",
+   "a": "anna",
+   "b": "thurman",
+   "type": "family",
+   "label": "Daughter",
+   "at": "S3E2@13:30"
+  },
+  {
+   "id": "r-58",
+   "a": "lukas",
+   "b": "bernard",
+   "type": "works",
+   "label": "Bernard's shadow",
+   "at": "S3E2@20:30"
+  },
+  {
+   "id": "r-59",
+   "a": "mike",
+   "b": "orla",
+   "type": "love",
+   "label": "Boyfriend",
+   "at": "S3E3@14:30"
+  },
+  {
+   "id": "r-60",
+   "a": "mike",
+   "b": "glenda",
+   "type": "love",
+   "label": "Ex",
+   "at": "S3E3@14:30"
+  },
+  {
+   "id": "r-61",
+   "a": "knox",
+   "b": "mark",
+   "type": "works",
+   "label": "Knows him",
+   "at": "S3E3@32:00"
+  },
+  {
+   "id": "r-62",
+   "a": "juliette",
+   "b": "knox",
+   "type": "ally",
+   "label": "Was once his shadow",
+   "at": "S3E3@32:00"
+  },
+  {
+   "id": "r-63",
+   "a": "sims",
+   "b": "regina",
+   "type": "works",
+   "label": "Uses her",
+   "at": "S3E5@22:00"
+  },
+  {
+   "id": "r-64",
+   "a": "amy",
+   "b": "juliette",
+   "type": "ally",
+   "label": "Her nurse",
+   "at": "S3E3@05:00"
+  },
+  {
+   "id": "r-65",
+   "a": "knox",
+   "b": "shirley",
+   "type": "love",
+   "label": "Partners; expecting a baby",
+   "at": "S3E6@31:00"
+  },
+  {
+   "id": "r-66",
+   "a": "mark",
+   "b": "billings",
+   "type": "tense",
+   "label": "Trades tips",
+   "at": "S3E6@15:00"
+  },
+  {
+   "id": "r-67",
+   "a": "camille",
+   "b": "sims",
+   "type": "tense",
+   "label": "Suspects him",
+   "at": "S3E6@36:00"
+  },
+  {
+   "id": "r-68",
+   "a": "henry",
+   "b": "thurman",
+   "type": "works",
+   "label": "Works for her",
+   "at": "S3E7@30:00"
+  },
+  {
+   "id": "r-69",
+   "a": "kennedy",
+   "b": "doris",
+   "type": "family",
+   "label": "Late wife",
+   "at": "S3E7@05:00"
   }
  ],
  "concepts": [
@@ -1485,16 +2377,28 @@
      "id": "f-the-safeguard-1"
     },
     {
-     "at": "S3E5@10:00",
-     "text": "Bernard: the Algorithm can kill everyone at once.",
-     "timing": "approx",
+     "at": "S3E5@13:00",
+     "text": "Bernard tells Sims that whoever controls it can kill everyone in the silo at once.",
+     "timing": "subs",
      "id": "f-the-safeguard-2"
     },
     {
-     "at": "S3E6@30:00",
-     "text": "A Safeguard pipe feeds through Judicial. Juliette wants to block it.",
-     "timing": "approx",
+     "at": "S3E6@04:00",
+     "text": "They believe the line into Judicial is the Safeguard pipe. Solo had a blueprint showing where it enters.",
+     "timing": "subs",
      "id": "f-the-safeguard-3"
+    },
+    {
+     "id": "f-the-safeguard-4",
+     "at": "S3E3@37:00",
+     "text": "The Algorithm warns any contact between silos triggers an immediate Safeguard.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-the-safeguard-5",
+     "at": "S3E5@48:30",
+     "text": "Juliette remembers: it's a pipe carrying poison from outside. Silo 17's was capped.",
+     "timing": "subs"
     }
    ],
    "kind": "idea",
@@ -1506,22 +2410,28 @@
    "desc": "Barrels marked as vitamins that are really a memory drug.",
    "facts": [
     {
-     "at": "S3E2@55:00",
-     "text": "Barrels hauled up the stairs.",
-     "timing": "approx",
+     "at": "S3E1@44:30",
+     "text": "IT orders barrels of 'D+' sent to Water Filtration.",
+     "timing": "subs",
      "id": "f-vitamin-d-1"
     },
     {
-     "at": "S3E3@25:00",
-     "text": "Meant for the water supply, to wipe memories.",
-     "timing": "approx",
+     "at": "S3E3@28:30",
+     "text": "Camille admits it's a memory drug, the same one Juliette gets, given slowly so no one notices. She's having barrels hauled to Water Filtration.",
+     "timing": "subs",
      "id": "f-vitamin-d-2"
     },
     {
-     "at": "S3E6@45:00",
-     "text": "Camille adds it to the water.",
-     "timing": "approx",
+     "at": "S3E6@47:30",
+     "text": "Camille has the water-filtration manager switch off filtering and add a 'boost'.",
+     "timing": "subs",
      "id": "f-vitamin-d-3"
+    },
+    {
+     "id": "f-vitamin-d-4",
+     "at": "S3E2@50:00",
+     "text": "The Algorithm wants the 'vitamin compound' in the water supply before it has to remove Juliette.",
+     "timing": "subs"
     }
    ],
    "kind": "idea",
@@ -1533,15 +2443,15 @@
    "desc": "Wiping a whole silo's memory to keep it under control.",
    "facts": [
     {
-     "at": "S3E2@05:00",
-     "text": "The Algorithm says six silos have done it, including this one 140 years ago.",
-     "timing": "approx",
+     "at": "S3E2@01:30",
+     "text": "The Algorithm says six silos have had full memory resets, including Silo 18 about 140 years ago.",
+     "timing": "subs",
      "id": "f-memory-resets-1"
     },
     {
      "at": "S3E7@35:00",
-     "text": "Salvador Quinn chose the drugs over the Safeguard, accepting about 2,000 deaths.",
-     "timing": "approx",
+     "text": "Salvador Quinn drugged the silo 140 years ago to avoid a Safeguard. The confusion cost about 2,000 lives.",
+     "timing": "subs",
      "id": "f-memory-resets-2"
     }
    ],
@@ -1554,16 +2464,22 @@
    "desc": "Forbidden objects from the past.",
    "facts": [
     {
-     "at": "S3E5@30:00",
-     "text": "They can break through the memory drugs. George's watch and the Pez dispenser worked on Juliette.",
-     "timing": "approx",
+     "at": "S3E5@20:30",
+     "text": "The Order says personal objects can break through the forgetting drugs.",
+     "timing": "subs",
      "id": "f-relics-1"
     },
     {
-     "at": "S3E7@35:00",
-     "text": "The Mission Diary and a spiral notepad are the most wanted. Mission was a porter 140 years ago who wrote about losing his memory.",
-     "timing": "approx",
+     "at": "S3E7@33:00",
+     "text": "Two documents were most wanted: a spiral notepad no one ever found, and the Mission Diary. Mission was a porter 140 years ago who carried explosives in the Great Rebellion.",
+     "timing": "subs",
      "id": "f-relics-2"
+    },
+    {
+     "id": "f-relics-3",
+     "at": "S3E7@34:00",
+     "text": "Gloria reads the diary's last entry: Mission was losing his memory like everyone else, and many people jumped from the stairs.",
+     "timing": "subs"
     }
    ],
    "kind": "idea"
@@ -1574,15 +2490,15 @@
    "desc": "A secret citizen group that keeps relics and memories.",
    "facts": [
     {
-     "at": "S3E4@15:00",
-     "text": "Nurse Amy is one.",
+     "at": "S3E4@20:30",
+     "text": "Recaps describe nurse Amy as a secret Flamekeeper.",
      "timing": "approx",
      "id": "f-flamekeepers-1"
     },
     {
-     "at": "S3E7@35:00",
-     "text": "Bernard and Sims once hunted their relics.",
-     "timing": "approx",
+     "at": "S3E7@32:30",
+     "text": "Bernard says they were a secret group seeking truth about the past and a livable world outside. George's mother was one, and he and Sims hunted their relics.",
+     "timing": "subs",
      "id": "f-flamekeepers-2"
     }
    ],
@@ -1594,16 +2510,28 @@
    "desc": "Rebels who want to leave the silo.",
    "facts": [
     {
-     "at": "S3E2@35:00",
-     "text": "They hid Juliette in a refuge.",
-     "timing": "approx",
+     "at": "S3E1@38:30",
+     "text": "Masked followers of Kennedy who stage stunts, then vanish.",
+     "timing": "subs",
      "id": "f-outsiders-1"
     },
     {
-     "at": "S3E7@05:00",
-     "text": "Kennedy believes outside could be paradise.",
-     "timing": "approx",
+     "at": "S3E7@04:00",
+     "text": "Kat is no longer sure the outside is good. Danny and Kennedy still believe it is.",
+     "timing": "subs",
      "id": "f-outsiders-2"
+    },
+    {
+     "id": "f-outsiders-3",
+     "at": "S3E1@38:30",
+     "text": "Masked Kennedy followers. They steal a helmet from IT and leave a banner: the display is a lie.",
+     "timing": "subs"
+    },
+    {
+     "id": "f-outsiders-4",
+     "at": "S3E2@31:00",
+     "text": "Their hideout: Kennedy, Danny and Sandy. They think the outside is safe and Juliette was drugged to forget.",
+     "timing": "subs"
     }
    ],
    "kind": "group"
@@ -1628,9 +2556,9 @@
    "desc": "Space far below the silo, where the giant digging machine sits.",
    "facts": [
     {
-     "at": "S3E4@50:00",
-     "text": "Bernard was hidden there, in Juliette and George's old shelter.",
-     "timing": "approx",
+     "at": "S3E4@46:30",
+     "text": "A hidden room below it, where Juliette once met George, is where Bernard is hiding.",
+     "timing": "subs",
      "id": "f-digger-void-1"
     }
    ],
@@ -1643,9 +2571,9 @@
    "desc": "Locked stores of original supplies.",
    "facts": [
     {
-     "at": "S3E5@35:00",
-     "text": "Boxes are empty. Only a few years of grow-light bulbs are left, and without them the farms fail.",
-     "timing": "approx",
+     "at": "S3E5@44:00",
+     "text": "Grow-light bulbs are being stolen. There are only about two years of bulbs left, and without them the farms fail.",
+     "timing": "subs",
      "id": "f-critical-supply-and-the-bulbs-1"
     }
    ],
@@ -1664,16 +2592,22 @@
      "id": "f-the-50-other-silos-1"
     },
     {
-     "at": "S3E5@25:00",
-     "text": "Sims tells Martha there are 50 others.",
-     "timing": "approx",
+     "at": "S3E5@24:00",
+     "text": "Bernard explains that all 50 silos have the same radio, each on its own channel, and Silo 1 listens to all of them.",
+     "timing": "subs",
      "id": "f-the-50-other-silos-2"
     },
     {
-     "at": "S3E6@15:00",
-     "text": "Silo 18's backup power comes from Silo 1.",
-     "timing": "approx",
+     "at": "S3E6@03:30",
+     "text": "Silo 18's backup power comes in from Silo 1.",
+     "timing": "subs",
      "id": "f-the-50-other-silos-3"
+    },
+    {
+     "id": "f-the-50-other-silos-4",
+     "at": "S3E5@29:00",
+     "text": "Knox and Shirley are told about the 50 silos and the Safeguard.",
+     "timing": "subs"
     }
    ],
    "kind": "place",
@@ -1685,15 +2619,15 @@
    "desc": "The dead silo Juliette visited.",
    "facts": [
     {
-     "at": "S3E6@25:00",
-     "text": "Some children live there. Juliette wants its blueprints.",
-     "timing": "approx",
+     "at": "S3E6@05:00",
+     "text": "Every silo is built the same, so finding the pipe in 17 would show where it is in 18. Children are living there on their own.",
+     "timing": "subs",
      "id": "f-silo-17-and-the-kids-1"
     },
     {
-     "at": "S3E7@42:00",
-     "text": "Kennedy says 'the kids are okay'.",
-     "timing": "approx",
+     "at": "S3E7@49:00",
+     "text": "Kennedy reaches it and says the kids are all right.",
+     "timing": "subs",
      "id": "f-silo-17-and-the-kids-2"
     }
    ],
@@ -1706,22 +2640,28 @@
    "desc": "Before Times: planes on an Iran mission fly into a strange cloud.",
    "facts": [
     {
-     "at": "S3E1@15:00",
-     "text": "All the planes crash. Charlotte survives with amnesia.",
-     "timing": "approx",
+     "at": "S3E1@24:00",
+     "text": "After a dirty bomb in Washington, a retaliation squadron flies into a cloud at 50,000 feet and goes down. The real target was a facility in the mountains.",
+     "timing": "subs",
      "id": "f-the-cloud-crash-1"
     },
     {
-     "at": "S3E3@30:00",
-     "text": "The pilots' recording captures their last moments.",
-     "timing": "approx",
+     "at": "S3E2@34:30",
+     "text": "Helen: the planes had their digital comms replaced with an old analog system, as if to stop them being hacked.",
+     "timing": "subs",
      "id": "f-the-cloud-crash-2"
     },
     {
-     "at": "S3E5@40:00",
-     "text": "Operation Righteous Vengeance: Per Stensen was on the Nimitz that night.",
-     "timing": "approx",
+     "at": "S3E5@50:00",
+     "text": "Operation Righteous Vengeance: the Nimitz sent only Charlotte's four-plane sortie, all with pre-digital comms.",
+     "timing": "subs",
      "id": "f-the-cloud-crash-3"
+    },
+    {
+     "id": "f-the-cloud-crash-4",
+     "at": "S3E3@20:00",
+     "text": "A 20-second recording of the pilots' comms leaked online and was taken down within minutes. Steve kept a cassette copy.",
+     "timing": "subs"
     }
    ],
    "kind": "idea",
@@ -1733,9 +2673,9 @@
    "desc": "Before Times: the silos being built.",
    "facts": [
     {
-     "at": "S3E7@45:00",
-     "text": "Per Stensen's 42 Georgia farms, with a huge digger tearing up the land.",
-     "timing": "approx",
+     "at": "S3E7@53:00",
+     "text": "On Per Stensen's land in Georgia: a gigantic drill.",
+     "timing": "subs",
      "id": "f-silo-construction-1"
     }
    ],
@@ -1747,7 +2687,7 @@
   {
    "id": "q1",
    "question": "Who killed Orla Kent?",
-   "at": "S3E4@10:00",
+   "at": "S3E4@07:30",
    "speculation": "Some viewers connect it to the bulb thefts, since Orla was tracking missing supplies. Others eye the mine tunnel that reaches Supply.",
    "about": [
     "orla",
@@ -1757,8 +2697,8 @@
   {
    "id": "q2",
    "question": "What happened to Lukas?",
-   "at": "S3E7@42:00",
-   "speculation": "Kennedy has his helmet but the episode doesn't say. Fans are split on whether he's alive.",
+   "at": "S3E7@49:00",
+   "speculation": "Kennedy made it to Silo 17, but Lukas went quiet after the gunfire. Fans are split on whether he survived.",
    "about": [
     "lukas"
    ]
@@ -1766,7 +2706,7 @@
   {
    "id": "q3",
    "question": "Can Per Stensen be trusted?",
-   "at": "S3E7@40:00",
+   "at": "S3E7@19:00",
    "speculation": "His talk of protecting humanity sounds noble, but many viewers are suspicious of how much he knows.",
    "about": [
     "per"
@@ -1775,8 +2715,8 @@
   {
    "id": "q4",
    "question": "What does Knox's father have to do with it?",
-   "at": "S3E7@30:00",
-   "speculation": "Some fans wonder if he's linked to the Harwoods or the bulb thefts.",
+   "at": "S3E7@28:00",
+   "speculation": "He's alive under someone else's identity after designing something for Ed Harwood. Some fans wonder if that ties into the bulb thefts or Orla's death.",
    "about": [
     "knox"
    ]
@@ -1784,10 +2724,30 @@
   {
    "id": "q5",
    "question": "Who is Anna, really?",
-   "at": "S3E7@38:00",
+   "at": "S3E7@17:30",
    "speculation": "Charlotte trusts her, and viewers are watching for what she wants from Daniel.",
    "about": [
     "anna"
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "How did Glenda get from the mines to Supply in ten minutes?",
+   "at": "S3E6@42:30",
+   "speculation": "Fans suspect a hidden passage through the mines, which could also explain how Orla's body was moved unseen.",
+   "about": [
+    "glenda",
+    "billings"
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "What is the giant drill on Per Stensen's land for?",
+   "at": "S3E7@53:00",
+   "speculation": "Viewers have noticed it looks like the digging machine in Silo 18's Digger Void.",
+   "about": [
+    "per",
+    "daniel"
    ]
   }
  ],
@@ -1811,56 +2771,49 @@
    "person": "bernard",
    "concept": "the-safeguard",
    "label": "Knows how it works",
-   "at": "S3E5@10:00"
+   "at": "S3E5@13:00"
   },
   {
    "id": "cl-4",
    "person": "algorithm",
    "concept": "the-safeguard",
    "label": "Controls it",
-   "at": "S3E5@10:00"
+   "at": "S3E5@13:00"
   },
   {
    "id": "cl-5",
    "person": "camille",
    "concept": "vitamin-d",
    "label": "Puts it in the water",
-   "at": "S3E3@25:00"
+   "at": "S3E3@28:30"
   },
   {
    "id": "cl-6",
    "person": "algorithm",
    "concept": "vitamin-d",
    "label": "Ordered it",
-   "at": "S3E3@25:00"
-  },
-  {
-   "id": "cl-7",
-   "person": "juliette",
-   "concept": "vitamin-d",
-   "label": "Was dosed with it",
-   "at": "S3E1@05:00"
+   "at": "S3E1@44:30"
   },
   {
    "id": "cl-8",
    "person": "gloria",
    "concept": "vitamin-d",
    "label": "Coming off the drugs",
-   "at": "S3E7@30:00"
+   "at": "S3E7@32:00"
   },
   {
    "id": "cl-9",
    "person": "algorithm",
    "concept": "memory-resets",
    "label": "Pushes for a reset",
-   "at": "S3E2@05:00"
+   "at": "S3E2@01:30"
   },
   {
    "id": "cl-10",
    "person": "camille",
    "concept": "memory-resets",
    "label": "Weighing a reset",
-   "at": "S3E2@05:00"
+   "at": "S3E2@01:00"
   },
   {
    "id": "cl-11",
@@ -1874,70 +2827,70 @@
    "person": "juliette",
    "concept": "relics",
    "label": "Memories restored by relics",
-   "at": "S3E5@45:00"
+   "at": "S3E5@48:30"
   },
   {
    "id": "cl-13",
    "person": "bernard",
    "concept": "relics",
    "label": "Knows their power",
-   "at": "S3E5@30:00"
+   "at": "S3E5@20:30"
   },
   {
    "id": "cl-14",
    "person": "george",
    "concept": "relics",
    "label": "His watch",
-   "at": "S3E5@40:00"
+   "at": "S3E5@38:30"
   },
   {
    "id": "cl-15",
    "person": "martha",
    "concept": "relics",
    "label": "Keeps relics",
-   "at": "S3E5@45:00"
+   "at": "S3E5@32:30"
   },
   {
    "id": "cl-16",
    "person": "amy",
    "concept": "flamekeepers",
    "label": "Member",
-   "at": "S3E4@15:00"
+   "at": "S3E4@20:30"
   },
   {
    "id": "cl-17",
    "person": "bernard",
    "concept": "flamekeepers",
    "label": "Hunted their relics",
-   "at": "S3E7@35:00"
+   "at": "S3E7@32:30"
   },
   {
    "id": "cl-18",
    "person": "sims",
    "concept": "flamekeepers",
    "label": "Hunted their relics",
-   "at": "S3E7@35:00"
+   "at": "S3E7@32:30"
   },
   {
    "id": "cl-19",
    "person": "kennedy",
    "concept": "outsiders",
    "label": "Rebel",
-   "at": "S3E2@35:00"
+   "at": "S3E1@30:00"
   },
   {
    "id": "cl-20",
    "person": "lukas",
    "concept": "outsiders",
    "label": "Found by them",
-   "at": "S3E4@20:00"
+   "at": "S3E4@14:30"
   },
   {
    "id": "cl-21",
    "person": "juliette",
    "concept": "outsiders",
    "label": "Hid with them",
-   "at": "S3E2@35:00"
+   "at": "S3E2@30:00"
   },
   {
    "id": "cl-22",
@@ -1951,49 +2904,49 @@
    "person": "bernard",
    "concept": "digger-void",
    "label": "Hidden there",
-   "at": "S3E4@50:00"
+   "at": "S3E4@46:30"
   },
   {
    "id": "cl-24",
    "person": "juliette",
    "concept": "digger-void",
    "label": "Old shelter with George",
-   "at": "S3E4@50:00"
+   "at": "S3E4@46:30"
   },
   {
    "id": "cl-25",
    "person": "shirley",
    "concept": "digger-void",
    "label": "Led Juliette there",
-   "at": "S3E4@50:00"
+   "at": "S3E4@36:30"
   },
   {
    "id": "cl-26",
    "person": "billings",
    "concept": "critical-supply-and-the-bulbs",
    "label": "Investigating thefts",
-   "at": "S3E5@35:00"
+   "at": "S3E5@40:00"
   },
   {
    "id": "cl-27",
    "person": "carla",
    "concept": "critical-supply-and-the-bulbs",
    "label": "Tracking thefts",
-   "at": "S3E5@35:00"
+   "at": "S3E5@44:30"
   },
   {
    "id": "cl-28",
    "person": "orla",
    "concept": "critical-supply-and-the-bulbs",
    "label": "Reported missing supplies",
-   "at": "S3E1@15:00"
+   "at": "S3E1@38:30"
   },
   {
    "id": "cl-29",
    "person": "hank",
    "concept": "critical-supply-and-the-bulbs",
    "label": "Bulb-theft case",
-   "at": "S3E6@15:00"
+   "at": "S3E6@05:30"
   },
   {
    "id": "cl-30",
@@ -2007,21 +2960,21 @@
    "person": "sims",
    "concept": "the-50-other-silos",
    "label": "Told Martha",
-   "at": "S3E5@25:00"
+   "at": "S3E5@24:00"
   },
   {
    "id": "cl-32",
    "person": "martha",
    "concept": "the-50-other-silos",
    "label": "Knows the secret",
-   "at": "S3E5@25:00"
+   "at": "S3E5@24:00"
   },
   {
    "id": "cl-33",
    "person": "bernard",
    "concept": "the-50-other-silos",
    "label": "Silo 1 power",
-   "at": "S3E6@15:00"
+   "at": "S3E6@03:30"
   },
   {
    "id": "cl-34",
@@ -2035,91 +2988,137 @@
    "person": "juliette",
    "concept": "silo-17-and-the-kids",
    "label": "Wants its blueprints",
-   "at": "S3E6@25:00"
+   "at": "S3E6@05:00"
   },
   {
    "id": "cl-36",
    "person": "lukas",
    "concept": "silo-17-and-the-kids",
    "label": "Sent there",
-   "at": "S3E7@05:00"
+   "at": "S3E7@00:30"
   },
   {
    "id": "cl-37",
    "person": "kennedy",
    "concept": "silo-17-and-the-kids",
    "label": "Sent there",
-   "at": "S3E7@05:00"
+   "at": "S3E7@00:30"
   },
   {
    "id": "cl-38",
    "person": "charlotte",
    "concept": "the-cloud-crash",
    "label": "Survived it",
-   "at": "S3E1@15:00"
+   "at": "S3E1@24:00"
   },
   {
    "id": "cl-39",
    "person": "daniel",
    "concept": "the-cloud-crash",
    "label": "Heard the recording",
-   "at": "S3E3@30:00"
+   "at": "S3E3@20:00"
   },
   {
    "id": "cl-40",
    "person": "helen",
    "concept": "the-cloud-crash",
    "label": "Investigating",
-   "at": "S3E3@30:00"
+   "at": "S3E2@33:30"
   },
   {
    "id": "cl-41",
    "person": "per",
    "concept": "the-cloud-crash",
    "label": "On the Nimitz that night",
-   "at": "S3E5@40:00"
+   "at": "S3E5@50:00"
   },
   {
    "id": "cl-42",
    "person": "steve",
    "concept": "the-cloud-crash",
    "label": "Found the recording",
-   "at": "S3E3@30:00"
+   "at": "S3E3@17:30"
   },
   {
    "id": "cl-43",
    "person": "per",
    "concept": "silo-construction",
    "label": "Bought the farms",
-   "at": "S3E7@45:00"
+   "at": "S3E7@43:00"
   },
   {
    "id": "cl-44",
    "person": "daniel",
    "concept": "silo-construction",
    "label": "Shown the digger",
-   "at": "S3E7@45:00"
+   "at": "S3E7@53:00"
   },
   {
    "id": "cl-45",
    "person": "helen",
    "concept": "silo-construction",
    "label": "Shown the digger",
-   "at": "S3E7@45:00"
+   "at": "S3E7@53:00"
   },
   {
    "id": "cl-46",
    "person": "thurman",
    "concept": "silo-construction",
    "label": "Brought them in",
-   "at": "S3E6@50:00"
+   "at": "S3E6@52:30"
+  },
+  {
+   "id": "cl-47",
+   "person": "juliette",
+   "concept": "vitamin-d",
+   "label": "Dosed nightly",
+   "at": "S3E1@00:30"
+  },
+  {
+   "id": "cl-48",
+   "person": "kat",
+   "concept": "outsiders",
+   "label": "Masked member",
+   "at": "S3E2@44:00"
+  },
+  {
+   "id": "cl-49",
+   "person": "sandy",
+   "concept": "outsiders",
+   "label": "Member",
+   "at": "S3E2@31:00"
+  },
+  {
+   "id": "cl-50",
+   "person": "camille",
+   "concept": "raiders",
+   "label": "Trained as a raider",
+   "at": "S3E3@45:30"
+  },
+  {
+   "id": "cl-51",
+   "person": "regina",
+   "concept": "relics",
+   "label": "Trades them",
+   "at": "S3E5@22:00"
+  },
+  {
+   "id": "cl-52",
+   "person": "lukas",
+   "concept": "the-safeguard",
+   "label": "Learned of it",
+   "at": "S3E5@13:00"
   }
  ],
- "version": 2,
+ "version": 3,
  "changes": [
   {
    "date": "2026-12-04",
    "text": "Fixed: Raiders are Judicial's armed enforcement squad, not black-market traders. Knox's father is the alleged smuggler. Added connections between people and places or ideas, and cast names."
+  },
+  {
+   "date": "2026-12-04",
+   "text": "Season 3 episodes 1-7 checked against the official captions: every fact now has its real time. Fixed mix-ups (Sims is the Judge; Glenda is Ed Harwood's daughter; Anna is Senator Thurman's daughter; Teddy, not Knox, told Juliette about Lukas; Mark Chambers runs Tool Fabrication; Knox and Shirley are expecting a baby). Added Kat Billings, Teddy, Sandy, Mike Davidson, Mark Chambers, Regina, Tony, Pete Nichols and Doris."
   }
  ],
  "conceptKinds": {
