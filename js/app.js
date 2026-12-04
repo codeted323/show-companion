@@ -11,6 +11,14 @@ import { toKey, posKey, parts, tagLabel, fmt, parseTime } from "./time.js";
 import { esc, initials, store } from "./util.js";
 import { loadShow, loadShowList, loadSite } from "./data.js";
 import { createMap } from "./map.js";
+import * as caseboard from "./views/caseboard.js";
+import * as columns from "./views/columns.js";
+import * as flow from "./views/flow.js";
+import * as arcs from "./views/arcs.js";
+import * as matrix from "./views/matrix.js";
+import * as storyline from "./views/storyline.js";
+// Map views. "ring" and "lateral" use the original focus web in map.js.
+const VIEWS = { board: caseboard, columns, flow, arcs, matrix, story: storyline };
 import * as hooks from "./hooks.js";
 
 const $ = sel => document.querySelector(sel);
@@ -32,7 +40,7 @@ const state = {
   sel: null,         // focused node on the map (person id or concept id)
   trail: [],         // focus history on the map
   pop: null,         // id whose details popup is open on the map (or null)
-  mshape: "circle",  // map layout: "circle" or "lateral"
+  mview: "board",    // map view: board, columns, flow, arcs, matrix, story, ring, lateral
   mtypes: ["person", "place", "group", "idea"], // map type filter
   q: "",             // People tab search
 };
@@ -101,7 +109,7 @@ async function openShow(entry) {
   $("#tl").innerHTML = `<button data-t="all">All</button>` + show.timelines.map(t => `<button data-t="${esc(t.id)}">${esc(t.label)}</button>`).join("");
   $("#mtl").innerHTML = `<button data-t="all">All</button>` + show.timelines.map(t => `<button data-t="${esc(t.id)}">${esc(t.label)}</button>`).join("");
   const mp = store.get("mapPrefs", {});
-  if (mp.shape) state.mshape = mp.shape;
+  if (mp.view) state.mview = mp.view;
   if (Array.isArray(mp.types)) state.mtypes = mp.types;
   $("#ddTypes").innerHTML = [["person", "People"], ...Object.entries(kinds()).map(([k, v]) => [k, v.label])]
     .map(([k, l]) => `<label><input type="checkbox" value="${esc(k)}"> ${esc(l)}</label>`).join("");
@@ -129,7 +137,7 @@ function bindControls() {
   $("#tl").onclick = e => { const b = e.target.closest("button"); if (b) { state.tl = b.dataset.t; render(); } };
   $("#mtl").onclick = e => { const b = e.target.closest("button"); if (b) { state.mtl = b.dataset.t; state.sel = null; state.trail = []; render(); } };
   $("#mapReset").onclick = () => { state.sel = null; state.trail = []; state.pop = null; renderMap(); };
-  $("#mshape").onclick = e => { const b = e.target.closest("button"); if (b) { state.mshape = b.dataset.s; saveMapPrefs(); renderMap(); } };
+  $("#mview").onchange = e => { state.mview = e.target.value; state.pop = null; saveMapPrefs(); renderMap(); };
   $("#ddTypes").onchange = () => {
     state.mtypes = [...document.querySelectorAll("#ddTypes input:checked")].map(i => i.value);
     saveMapPrefs(); renderMap();
@@ -148,7 +156,7 @@ function bindControls() {
   $("#code").onkeydown = e => { if (e.key === "Enter") $("#mOk").click(); };
   $("#hookBtn").onclick = () => hooks.onToolbarButton({ show, people: show.people, rerender: render });
   document.addEventListener("click", e => {
-    if (e.target.closest("[data-popclose]")) { state.pop = null; renderPopup(); return; }
+    if (e.target.closest("[data-popclose]")) { state.pop = null; renderMap(); return; }
     const o = e.target.closest("[data-open]"); if (o) { openPerson(o.dataset.open); return; }
     const c = e.target.closest("[data-concept]"); if (c) { openConcept(c.dataset.concept); return; }
     const f = e.target.closest("[data-focus]"); if (f) { e.preventDefault(); focusOn(f.dataset.focus); return; }
@@ -157,10 +165,18 @@ function bindControls() {
   });
   map = createMap($("#map"), { onSelect: mapTap, onBackground: mapBack });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && state.view === "map") mapBack(); });
-  new ResizeObserver(() => { if (state.view === "map" && show) map.redraw(); }).observe($("#map"));
+  new ResizeObserver(() => { if (state.view === "map" && show) { if (state.mview === "ring" || state.mview === "lateral") map.redraw(); else renderMap(); } }).observe($("#fig"));
 }
 
-function saveMapPrefs() { store.set("mapPrefs", { shape: state.mshape, types: state.mtypes }); }
+function saveMapPrefs() { store.set("mapPrefs", { view: state.mview, types: state.mtypes }); }
+
+// ---------- View API: what every map view can ask the app to do ----------
+const viewApi = {
+  select: id => { state.sel = id; state.pop = id; state.trail = [...state.trail.filter(x => x !== id), id].slice(-6); renderMap(); },
+  back: () => mapBack(),
+  avatar: p => hooks.avatarContent(p, esc(initials(p.name))),
+};
+let viewInst = null, viewKey = null;
 
 // Map taps: first tap focuses, a tap on the focused node opens its details.
 function mapTap(id) {
@@ -169,7 +185,7 @@ function mapTap(id) {
 }
 // Empty-space tap (or Esc): close the details popup, or else go back one level.
 function mapBack() {
-  if (state.pop) { state.pop = null; renderPopup(); return; }
+  if (state.pop) { state.pop = null; renderMap(); return; }
   if (!state.sel) return;
   state.trail.pop();
   state.sel = state.trail.at(-1) || null;
@@ -177,7 +193,8 @@ function mapBack() {
 }
 
 function focusOn(id) {
-  state.pop = null;
+  const web = state.mview === "ring" || state.mview === "lateral";
+  state.pop = web ? null : id;
   if (state.sel === id) { renderMap(); return; }
   state.sel = id;
   state.trail = [...state.trail.filter(x => x !== id), id].slice(-6);
@@ -292,6 +309,38 @@ function renderPeople() {
   }).join("") || `<p class="empty">No one matches yet.</p>`;
 }
 
+const firstSeen = x => Math.min(...x.facts.filter(f => shown(f.at)).map(f => toKey(f.at)), Infinity);
+
+// Storyline data: one column per season summary / episode reached, who appears in it,
+// and which pairs are linked in that column (a fact naming the other, or a connection made then).
+function storyData(nodes) {
+  const ids = new Set(nodes.map(n => n.id));
+  const stop = new Set(["the", "and", "dr", "dr.", "senator", "deputy", "silo", "kids", "other", "of"]);
+  const lastCount = {};
+  for (const p of show.people) { const w = p.name.replace(/\(.*?\)|'.*?'/g, "").trim().split(/\s+/); if (w.length > 1) lastCount[w.at(-1)] = (lastCount[w.at(-1)] || 0) + 1; }
+  const tokens = new Map();
+  for (const n of nodes) {
+    const src = n.kind === "person" ? n.name : (conceptById[n.id].short || n.name);
+    let w = src.replace(/[()'"]/g, " ").split(/\s+/).filter(t => t.length >= 3 && !stop.has(t.toLowerCase()));
+    if (n.kind === "person") w = w.filter((t, i, a) => i === 0 || !(i === a.length - 1 && lastCount[t] > 1));
+    tokens.set(n.id, w.length ? new RegExp("\\b(" + w.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\b") : null);
+  }
+  const owners = [...show.people, ...show.concepts].filter(o => ids.has(o.id));
+  const labels = [...new Set(owners.flatMap(o => o.facts.filter(f => shown(f.at)).map(f => parts(f.at).label)))].sort((a, b) => toKey(a) - toKey(b));
+  return labels.map(label => {
+    const present = new Set(), pairs = new Map(), why = (a, b, t) => { const k = [a, b].sort().join("|"); if (a !== b && !pairs.has(k)) pairs.set(k, t); };
+    for (const o of owners) for (const f of o.facts) {
+      if (parts(f.at).label !== label || !shown(f.at)) continue;
+      present.add(o.id);
+      for (const [id, re] of tokens) if (re && id !== o.id && re.test(f.text)) { present.add(id); why(o.id, id, f.text); }
+    }
+    for (const r of show.relationships) if (parts(r.at).label === label && shown(r.at) && ids.has(r.a) && ids.has(r.b)) { present.add(r.a); present.add(r.b); why(r.a, r.b, r.label); }
+    for (const l of show.conceptLinks) if (parts(l.at).label === label && shown(l.at) && ids.has(l.person) && ids.has(l.concept)) { present.add(l.person); present.add(l.concept); why(l.person, l.concept, l.label); }
+    const pp = parts(label), seasonOnly = owners.every(o => o.facts.every(f => parts(f.at).label !== label || f.timing === "season"));
+    return { label, short: seasonOnly ? `S${pp.s}` : `S${pp.s} E${pp.e}`, title: seasonOnly ? `Season ${pp.s}` : (show.episodeTitles?.[label] || ""), present: [...present], pairs: [...pairs].map(([k, t]) => [...k.split("|"), t]) };
+  });
+}
+
 function mapData() {
   const want = new Set(state.mtypes);
   const inTl = show.people.filter(p => known(p) && (state.mtl === "all" || p.timeline === state.mtl));
@@ -302,8 +351,8 @@ function mapData() {
   const people = want.has("person") ? inTl : [];
   const pSet = new Set(people.map(p => p.id));
   const nodes = [
-    ...people.map(p => ({ id: p.id, kind: "person", name: p.name, short: p.name.replace(/^(The|Deputy|Senator|Dr\.?)\s+/, "").split(/[\s(]/)[0], initials: initials(p.name), group: p.tlIndex === 1 ? 2 : 0 })),
-    ...concepts.map(c => ({ id: c.id, kind: kindOf(c), name: c.name, short: c.short || c.name.replace(/^The\s+/, "").split(/\s+/).slice(0, 2).join(" ").slice(0, 14), initials: "", group: 1, color: kindColor(c) })),
+    ...people.map(p => ({ id: p.id, kind: "person", name: p.name, short: p.name.replace(/^(The|Deputy|Senator|Dr\.?)\s+/, "").split(/[\s(]/)[0], initials: initials(p.name), group: p.tlIndex === 1 ? 2 : 0, tl: p.tlIndex, role: p.role, first: firstSeen(p), person: p })),
+    ...concepts.map(c => ({ id: c.id, kind: kindOf(c), name: c.name, short: c.short || c.name.replace(/^The\s+/, "").split(/\s+/).slice(0, 2).join(" ").slice(0, 14), initials: "", group: 1, color: kindColor(c), role: kinds()[kindOf(c)]?.label || "", first: firstSeen(c) })),
   ];
   const edges = [
     ...visibleRels().filter(r => pSet.has(r.a) && pSet.has(r.b)).map(r => ({ id: r.id || `${r.a}|${r.b}`, a: r.a, b: r.b, color: types()[r.type]?.color || "#888", label: r.label })),
@@ -321,11 +370,33 @@ function mapData() {
   return { nodes, edges };
 }
 
+const HINTS = {
+  board: "Tap a card to zoom in and open its case file. Tap empty space to close the file, then zoom back out. Drag to move, pinch or scroll to zoom.",
+  columns: "Tap any entry to light up its connections and open its file. Tap empty space to go back.",
+  flow: "Bar height = number of connections. Tap a bar to trace every path through it. Tap empty space to go back.",
+  arcs: "Arcs show connections; thicker = stronger. Change the order with the Sort menu. Tap a name for its file.",
+  matrix: "A filled square means the row and column are connected. Tap a square for details, or a name for its file.",
+  story: "Time runs left to right. Lines run together when characters share a moment. Tap a line to trace it, or a cluster for that moment.",
+  ring: "Tap to focus, tap again for details, tap empty space to go back. Drag to move, pinch or scroll to zoom.",
+  lateral: "Tap to focus, tap again for details, tap empty space to go back. Drag to move, pinch or scroll to zoom.",
+};
+
 function renderMap() {
   const { nodes, edges } = mapData();
-  if (state.sel && !nodes.some(n => n.id === state.sel)) state.sel = null;
-  map.update({ nodes, edges, selected: state.sel, shape: state.mshape });
-  document.querySelectorAll("#mshape button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === state.mshape));
+  if (state.sel && !nodes.some(n => n.id === state.sel)) { state.sel = null; state.pop = null; }
+  const web = state.mview === "ring" || state.mview === "lateral";
+  $("#mview").value = state.mview;
+  $("#map").style.display = web ? "" : "none";
+  $("#viewHost").style.display = web ? "none" : "";
+  $("#fig").dataset.view = state.mview;
+  $("#maphint").textContent = HINTS[state.mview] || "";
+  if (web) {
+    if (viewInst) { viewInst.destroy?.(); viewInst = null; viewKey = null; $("#viewHost").innerHTML = ""; }
+    map.update({ nodes, edges, selected: state.sel, shape: state.mview === "lateral" ? "lateral" : "circle" });
+  } else {
+    if (viewKey !== state.mview) { viewInst?.destroy?.(); $("#viewHost").innerHTML = ""; viewInst = VIEWS[state.mview].create($("#viewHost"), viewApi); viewKey = state.mview; }
+    viewInst.update({ nodes, edges, selected: state.sel, panelOpen: !!state.pop, kinds: kinds(), types: types(), story: state.mview === "story" ? storyData(nodes) : null });
+  }
   document.querySelectorAll("#ddTypes input").forEach(i => i.checked = state.mtypes.includes(i.value));
   const all = $("#ddTypes").querySelectorAll("input").length;
   $("#ddLabel").textContent = state.mtypes.length === all ? "Show: everything" : state.mtypes.length ? "Show: " + [...document.querySelectorAll("#ddTypes input:checked")].map(i => i.parentElement.textContent.trim()).join(", ") : "Show: nothing";
@@ -337,27 +408,32 @@ function renderMap() {
   const nameOf = id => byId[id]?.name || conceptById[id]?.name || id;
   $("#trail").innerHTML = state.trail.length ? `<span>Trail:</span>` + state.trail.map((id, i) => (i ? `<span>›</span>` : "") + `<button type="button" data-focus="${esc(id)}">${esc(nameOf(id))}</button>`).join("") : "";
   $("#mapSel").innerHTML = !nodes.length ? `<p class="empty">Nothing to show. Turn on at least one type in the "Show" menu.</p>`
-    : state.sel ? `<p class="note">Tap <b>${esc(nameOf(state.sel))}</b> again for details. Tap empty space to go back.</p>`
+    : state.sel ? ((state.mview === "ring" || state.mview === "lateral") && !state.pop ? `<p class="note">Tap <b>${esc(nameOf(state.sel))}</b> again for details. Tap empty space to go back.</p>` : `<p class="note">Showing <b>${esc(nameOf(state.sel))}</b>. Tap empty space to go back.</p>`)
     : `<p class="note">Tap a person, place, group or idea to focus on it.</p>`;
   renderPopup();
 }
 
+// The Case file: slides in from the right (bottom sheet on phones). Shared by every map view.
 function renderPopup() {
   const box = $("#mapPop"), id = state.pop, p = byId[id], c = conceptById[id];
-  if (!id || (!p && !c)) { box.hidden = true; box.innerHTML = ""; return; }
-  const close = `<button class="popx" type="button" aria-label="Close details" data-popclose>×</button>`;
+  $("#fig").classList.toggle("panel-open", !!(id && (p || c)));
+  if (!id || (!p && !c)) { box.classList.remove("open"); return; }
+  const close = `<button class="popx" type="button" aria-label="Close case file" data-popclose>×</button>`;
+  const log = fs => fs.length ? `<h4 class="conn-h">Timeline</h4><ul class="facts">${fs.map(factLi).join("")}</ul>` : "";
   if (p) {
-    box.innerHTML = `${close}<div class="pophead">${av(p, true)}<div><h3>${esc(p.name)}</h3><div class="note">${esc(p.role)}${p.cast ? ` · Played by ${esc(p.cast)}` : ""}</div></div></div>
-      ${bioHtml(p)}${linkList(p.id)}<button class="btn" type="button" data-open="${esc(p.id)}">Open full file</button>`;
+    const fs = p.facts.filter(f => shown(f.at)).sort((a, b) => toKey(a.at) - toKey(b.at));
+    box.innerHTML = `${close}<div class="cf-tag">Case file · Subject</div><div class="pophead">${av(p, true)}<div><h3>${esc(p.name)}</h3><div class="note">${esc(p.role)}${p.cast ? ` · Played by ${esc(p.cast)}` : ""}</div></div></div>
+      ${bioHtml(p)}${linkList(p.id).replace('<div class="conn">', '<div class="conn"><h4 class="conn-h cf-sec">Known associates</h4>')}${log(fs)}
+      <button class="btn" type="button" data-open="${esc(p.id)}">Open full file</button>`;
   } else {
-    const fs = c.facts.filter(f => shown(f.at)).sort((a, b) => toKey(a.at) - toKey(b.at)).slice(-2);
+    const fs = c.facts.filter(f => shown(f.at)).sort((a, b) => toKey(a.at) - toKey(b.at));
     const who = visibleCL().filter(l => l.concept === c.id);
-    box.innerHTML = `${close}<div class="note">${esc(kinds()[kindOf(c)]?.label || "")}</div><h3>${esc(c.name)}</h3><p class="bio">${esc(c.desc)}</p>
-      <ul class="facts">${fs.map(factLi).join("")}</ul>
+    box.innerHTML = `${close}<div class="cf-tag">Case file · ${esc(kinds()[kindOf(c)]?.label || "")}</div><h3>${esc(c.name)}</h3><p class="bio">${esc(c.desc)}</p>
       ${who.length ? `<h4 class="conn-h">People</h4><ul class="links">${who.map(l => chip(l.label, byId[l.person].name, kindColor(c), `data-focus="${esc(l.person)}"`, "concept")).join("")}</ul>` : ""}
-      <button class="btn" type="button" data-concept="${esc(c.id)}">Open in Places &amp; ideas</button>`;
+      ${log(fs)}<button class="btn" type="button" data-concept="${esc(c.id)}">Open in Places &amp; ideas</button>`;
   }
-  box.hidden = false;
+  box.classList.add("open");
+  box.scrollTop = 0;
 }
 
 function renderStory() {

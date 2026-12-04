@@ -170,3 +170,124 @@ main{padding:12px 0 60px}
 .pophead{display:flex;gap:12px;align-items:center;padding-right:36px}
 .popx{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:var(--mute)}
 .mappop .btn{width:100%}
+
+/* =====================================================================
+   Map views (js/views/*). Each view draws inside #viewHost (.vhost).
+   ===================================================================== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.vpick select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--card);font-weight:600}
+.fig{height:clamp(460px,74vh,780px)}
+.vhost{position:absolute;inset:0}
+[data-scroll]{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.vbar{position:absolute;z-index:3;top:8px;right:10px;font-size:13px;color:#c9d6d1}
+.vbar select{min-height:36px;margin-left:6px;border-radius:8px;border:1px solid #3a4a45;background:#16201d;color:#fff;padding:0 8px}
+.arcs-wrap,.mx-wrap,.story-wrap{position:absolute;inset:0}
+.vtip{position:absolute;z-index:6;max-width:300px;background:#fff;color:#1b221f;border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 8px 24px rgb(0 0 0/.35)}
+.vtip[hidden]{display:none}
+.vtip .sc-h{font-weight:700;margin-bottom:6px}
+.vtip .sc-who{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.vtip .sc-who button{border:1px solid #c9c5bb;background:#f4f2ec;border-radius:999px;padding:4px 10px;min-height:32px;font-size:13px}
+.vtip ul{margin:0;padding-left:16px}
+
+/* ---------- Case file (slides in from the right; bottom sheet on phones) ---------- */
+.casefile{position:absolute;z-index:8;top:0;right:0;bottom:0;width:min(370px,100%);overflow:auto;background:#121a18;color:#e6eeea;
+  border-left:1px solid #2c3b36;padding:14px 16px 18px;transform:translateX(105%);transition:transform .28s ease;box-shadow:-12px 0 30px rgb(0 0 0/.35)}
+.casefile.open{transform:none}
+.casefile h3{font-size:26px;color:#fff}
+.casefile .note,.casefile .conn-h{color:#9fb3ac}
+.casefile .cf-tag{font-size:12px;font-weight:700;color:#ff8a70;margin:0 44px 6px 0}
+.casefile .cf-sec{color:#ff8a70}
+.casefile .facts li{border-color:#2c3b36}
+.casefile .tag{color:#9fb3ac}
+.casefile .links li{background:#1a2522}
+.casefile .btn{width:100%;margin-top:14px;background:#2f4a43}
+.casefile .popx{color:#9fb3ac}
+.casefile .spoil{background:#3a1f1a}
+@media(max-width:700px){
+  .casefile{top:auto;left:0;width:auto;height:58%;border-left:0;border-top:1px solid #2c3b36;border-radius:14px 14px 0 0;transform:translateY(105%)}
+  .casefile.open{transform:none}
+}
+
+/* ---------- Case board ---------- */
+.cb{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none;
+  background:radial-gradient(ellipse at 50% 40%,#1d2a2f 0,#0c1214 75%)}
+.cb:active{cursor:grabbing}
+.cb::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:40px 40px}
+.cb-world{position:absolute;left:0;top:0;transform-origin:0 0}
+.cb-yarn{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.cb-yarn .yarn{fill:none;stroke-width:3;opacity:.75;stroke-linecap:round;transition:opacity .25s}
+.cb-yarn .yarn.on{stroke-width:6;opacity:1;filter:drop-shadow(0 0 6px currentColor)}
+.cb-yarn .yarn.dim{opacity:.08}
+.cb-yarn .ylab{fill:#fff;font:700 15px "Public Sans",sans-serif;paint-order:stroke;stroke:#0c1214;stroke-width:5px}
+.cb-cards button{position:absolute;border:0;padding:0;font:inherit;cursor:pointer;transition:opacity .25s,transform .25s,box-shadow .25s}
+.cb-cards .pin{position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;box-shadow:0 2px 3px rgb(0 0 0/.5),inset -2px -2px 3px rgb(0 0 0/.3);z-index:2}
+.pcard{width:112px;height:142px;background:#f4f1ea;padding:8px 8px 0;box-shadow:0 6px 14px rgb(0 0 0/.55);display:flex;flex-direction:column;align-items:stretch;transform:rotate(-1.5deg)}
+.pcard:nth-child(3n){transform:rotate(1.8deg)}.pcard:nth-child(4n){transform:rotate(-.6deg)}
+.pcard .ph{height:84px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,#3e6f68,#21403b);color:#fff;font:800 34px "Big Shoulders Display",sans-serif}
+.pcard.tl1 .ph{background:linear-gradient(160deg,#9a6a3a,#5b3b1e)}
+.pcard .ph img{width:100%;height:100%;object-fit:cover}
+.pcard .cap{font:700 12px/1.2 "Public Sans",sans-serif;color:#1b1b1b;margin-top:6px;text-align:center}
+.pcard .st{font-size:10px;line-height:1.2;color:#555;text-align:center;margin-top:2px}
+.icard{width:128px;min-height:78px;background:repeating-linear-gradient(#fdfbf4 0 17px,#cfe0ea 17px 18px);padding:18px 10px 8px;box-shadow:0 5px 12px rgb(0 0 0/.5);text-align:left;transform:rotate(1deg)}
+.icard .tape{position:absolute;top:-6px;left:10px;padding:2px 8px;font:800 11px "Big Shoulders Display",sans-serif;color:#111;opacity:.92;transform:rotate(-3deg)}
+.icard .cap{font:700 14px/1.2 "Public Sans",sans-serif;color:#1b1b1b;display:block}
+.cb-cards .sel{box-shadow:0 0 0 4px #ff6a4d,0 10px 28px rgb(0 0 0/.7);z-index:3}
+.cb-cards .dim{opacity:.18}
+.cb-zoom{position:absolute;z-index:4;left:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.cb-zoom button{width:44px;height:44px;border-radius:8px;border:1px solid #3a4a45;background:#16201dcc;color:#fff;font-weight:700}
+
+/* ---------- Cross-reference columns ---------- */
+.xref{background:#111a22}
+.xref .colh,.sank .colh{fill:#9fb7c7;font:800 15px "Big Shoulders Display",sans-serif;letter-spacing:.04em}
+.xref .rib{fill:none;stroke-width:1.6;opacity:.38;transition:opacity .2s}
+.xref .rib.on{opacity:1;stroke-width:3;stroke:#fff!important}
+.xref .rib.dim{opacity:.05}
+.xref .tag rect:not(.bar){fill:#1e2b36;stroke:#2f4252}
+.xref .tag text{fill:#dbe6ee;font-family:"Public Sans",sans-serif;font-weight:600}
+.xref .tag.nb rect:not(.bar){stroke:#fff;stroke-width:1.5}
+.xref .tag.sel rect:not(.bar){fill:#fff}
+.xref .tag.sel text{fill:#111}
+.xref .tag.dim{opacity:.25}
+
+/* ---------- Flow (Sankey) ---------- */
+.sank{background:#f6f4ef}
+.sank .colh{fill:#5a6b66}
+.sank .band{opacity:.33;transition:opacity .2s;cursor:pointer}
+.sank .band.on{opacity:.85}
+.sank .band.dim{opacity:.06}
+.sank .bar text{fill:#26302c;font-family:"Public Sans",sans-serif;font-weight:600}
+.sank .bar.sel rect{stroke:#111;stroke-width:2}
+.sank .bar.dim{opacity:.25}
+
+/* ---------- Arc diagram ---------- */
+.arcs{background:#fbfaf7}
+.arcs .arc{fill:none;opacity:.55;transition:opacity .2s}
+.arcs .arc.on{opacity:1}
+.arcs .arc.dim{opacity:.06}
+.arcs .an text{fill:#26302c;font-family:"Public Sans",sans-serif;font-weight:600}
+.arcs .an circle{stroke:#fff;stroke-width:2}
+.arcs .an.sel circle{stroke:#111;stroke-width:3;r:8}
+.arcs .an.dim{opacity:.25}
+.arcs-wrap .vbar,.mx-wrap .vbar{color:#4a5752}
+.arcs-wrap .vbar select,.mx-wrap .vbar select{background:#fff;color:#1b221f;border-color:#cfcabd}
+
+/* ---------- Matrix ---------- */
+.mx{background:#fff;--mx-a:#f3f2ee;--mx-b:#faf9f6}
+.mx text{fill:#26302c;font-family:"Public Sans",sans-serif;cursor:pointer}
+.mx text.hi,.mx text.sel{fill:#c63b25;font-weight:700}
+.mx text.dim{opacity:.3}
+.mx .cell{cursor:pointer}
+
+/* ---------- Storyline ---------- */
+.story{background:#fffdf8}
+.story .sh .t1{fill:#26302c;font:800 15px "Big Shoulders Display",sans-serif}
+.story .sh .t2{fill:#7a847f;font-size:11px}
+.story .sh line{stroke:#ece7dc;stroke-width:1}
+.story .moment{fill:#e9e3d4;opacity:.7;cursor:pointer}
+.story .sl .ln{fill:none;stroke-width:3;stroke-linecap:round;transition:opacity .2s}
+.story .sl.concept .ln{stroke-dasharray:6 4;stroke-width:2.5}
+.story .sl .gap{fill:none;stroke-width:1.2;stroke-dasharray:2 5;opacity:.6}
+.story .sl .hitp{fill:none;stroke:transparent;stroke-width:12}
+.story .sl text{font:700 12px "Public Sans",sans-serif;paint-order:stroke;stroke:#fffdf8;stroke-width:4px}
+.story .sl.sel .ln{stroke-width:5}
+.story .sl.dim{opacity:.12}

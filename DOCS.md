@@ -16,7 +16,8 @@ css/app.css               All styles. Colours are variables at the top; the map 
 js/app.js                 The brain: routing, state, and every view's render function
 js/data.js                Loads show.json and applies your overrides.json on top
 js/time.js                The spoiler clock: "S3E7@42:13" -> sortable number; time parsing/formatting
-js/map.js                 The case-board map (D3): overview ring and focus view
+js/map.js                 The focus web (D3): Ring and Lateral views
+js/views/*.js             The other map views: caseboard, columns, flow, arcs, matrix, storyline (+ common.js helpers)
 js/util.js                Helpers: esc() for safe HTML, initials(), store (localStorage)
 js/hooks.js               YOUR file: toolbar button, card button, avatar content, after-redraw
 data/site.json            Site settings: your GitHub repo (for "Add a show" issues)
@@ -171,7 +172,8 @@ state = { showId, s, e, t, spoil, view, tl, mtl, sel, trail, q }
 | `mtl` | Map timeline: `all` or a timeline id |
 | `sel` | the person or idea focused on the map |
 | `trail` | recent focus history (the clickable "Trail"); empty-space taps step back through it |
-| `pop` | id whose details popup is open on the map, or `null` |
+| `pop` | id whose Case file is open on the map, or `null` |
+| `mview` | map view: `board`, `columns`, `flow`, `arcs`, `matrix`, `story`, `ring`, `lateral` |
 | `q` | People tab search text (matches name, role, actor) |
 
 Visibility helpers: `seen(at)` (you've reached it), `shown(at)` (reached, or spoilers unlocked), `known(person)` (has at least one shown fact).
@@ -183,7 +185,36 @@ Visibility helpers: `seen(at)` (you've reached it), `shown(at)` (reached, or spo
 - In the box, ↑/↓ step one minute and Shift+↑/↓ step 10 seconds.
 - The slider below moves in 10-second steps (0–70 min, set by `MAX_T` in `app.js`).
 
-## 8. The map (`js/map.js`)
+## 8. The map
+
+Pick a view with the **View** menu above the map. The Timeline buttons and the **Show** menu (People, Places,
+Groups, Ideas & events) filter every view, and everything stays spoiler-safe: views only get what you've reached.
+
+| View | File | What it is |
+|---|---|---|
+| Case board | `views/caseboard.js` | Investigation wall: photo cards for people, pinned index cards for places, groups and ideas, coloured yarn (red people, blue places, yellow groups, green ideas). Tap a card to zoom in on it and its connections. +/−/Fit buttons on the left. |
+| Cross-reference columns | `views/columns.js` | One column per type, every entry a tag, ribbons between columns; people-to-people links loop out to the left. Tap to light up connections. |
+| Flow (Sankey) | `views/flow.js` | Same columns; bar height = how connected, ribbon thickness = how strong. Places, groups and ideas link through the people they share. Tapping traces every path through the selection. |
+| Arc diagram | `views/arcs.js` | Everything on one line with arcs for connections. Sort by type, first seen, or most connected. Vertical on phones. |
+| Matrix | `views/matrix.js` | Rows and columns of everything; a filled square = connected. "Clusters" order walks outward from the most connected entry so groups form blocks. Tap a square for what links them. |
+| Storyline | `views/storyline.js` | Time left to right (season summaries, then episodes). Characters seen in 2+ columns are lines that run together when they share a moment. Tap a line to trace it, or a shaded cluster for that moment's card. |
+| Ring / Lateral | `map.js` | The original focus web: tap to focus, tap again for details. |
+
+**Shared behaviour** (all views except Ring/Lateral):
+
+- Tap anything: it's selected, its connections light up, and the **Case file** opens (`#mapPop`, `.casefile`).
+  It slides in from the right on wide screens and up from the bottom on phones. It holds the summary, the known
+  associates grouped by type, and a timeline of every fact you've seen.
+- Tap empty space or press Esc: first closes the Case file, then goes back one step along the Trail
+  (the previous selection, then nothing selected).
+- Your view, Show menu, and the Arcs/Matrix sort choices are remembered.
+
+**Adding your own view:** make `js/views/myview.js` exporting `create(host, api)` that returns `{ update(data) }`.
+`data` is `{ nodes, edges, selected, panelOpen, kinds, types, story }`. Call `api.select(id)` when something is
+tapped, and `api.back()` for empty space (or use `onEmptyTap(el, api)` from `common.js`). Mark tappable elements
+with `data-hit`. Then import it in `app.js`, add it to `VIEWS`, and add an `<option>` to `#mview` in `index.html`.
+
+**Ring / Lateral details** (`map.js`):
 
 Built with D3. Controls above the map:
 
@@ -236,7 +267,7 @@ Node classes (style them in the "Case board" section of `app.css`):
 | `#where`, `#epTitle`, `#lock` | status chips and spoiler button (`.on` when unlocked) |
 | `#v-now` … `#v-notes` | one section per tab (`.view`, plus `.on` when open) |
 | `#plist`, `#find`, `#tl` | People tab |
-| `#map`, `#mtl`, `#ddWrap`/`#ddTypes` (Show menu), `#mshape` (Circle/Lateral), `#trail`, `#mapReset`, `#mapPop` (details popup), `#legend`, `#mapSel` (hint line) | Map tab |
+| `#mview` (View menu), `#fig` (map panel; `data-view` = current view), `#viewHost`, `#map` (Ring/Lateral SVG), `#mtl`, `#ddWrap`/`#ddTypes` (Show menu), `#trail`, `#mapReset`, `#mapPop` (Case file), `#maphint`, `#legend`, `#mapSel` | Map tab |
 | `#story`, `#ideas`, `#nt` | Story, Places & ideas, notes |
 
 **IDs generated from data:** `#p-<personId>` person card, `#c-<conceptId>` concept card, `#q-<questionId>` question,
@@ -294,7 +325,8 @@ Personal data lives in your browser's `localStorage` via `store` in `util.js`:
 |---|---|
 | `pos:<showId>` | last position (`s`, `e`, `t`) and tab |
 | `note:<showId>:S3E7` | your notes for that episode |
-| `mapPrefs` | map layout shape and Show-menu choices |
+| `mapPrefs` | map view and Show-menu choices |
+| `arcSort`, `mxSort` | Arc diagram and Matrix ordering |
 
 It stays on one browser and device. Show data is read-only JSON in `data/`.
 

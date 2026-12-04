@@ -94,13 +94,23 @@
     <div class="filters mapbar">
       <div class="seg" id="mtl"></div>
       <details class="dd" id="ddWrap"><summary id="ddLabel">Show: everything</summary><div class="ddpanel" id="ddTypes"></div></details>
-      <div class="seg" id="mshape" aria-label="Layout"><button data-s="circle">Circle</button><button data-s="lateral">Lateral</button></div>
+      <label class="vpick"><span class="sr">View</span><select id="mview" aria-label="Map view">
+        <option value="board">Case board</option>
+        <option value="columns">Cross-reference columns</option>
+        <option value="flow">Flow (Sankey)</option>
+        <option value="arcs">Arc diagram</option>
+        <option value="matrix">Matrix</option>
+        <option value="story">Storyline</option>
+        <option value="ring">Ring (focus web)</option>
+        <option value="lateral">Lateral (focus web)</option>
+      </select></label>
       <button class="btn small ghost" id="mapReset" type="button">Overview</button>
     </div>
     <nav class="trail" id="trail" aria-label="Focus history"></nav>
-    <div class="fig board"><svg id="map" role="img" aria-label="Connections map"></svg>
-      <div class="mappop card" id="mapPop" hidden></div>
-      <p class="maphint">Tap to focus, tap again for details, tap empty space to go back. Drag to move, pinch or scroll to zoom.</p></div>
+    <div class="fig board" id="fig"><svg id="map" role="img" aria-label="Connections map"></svg>
+      <div class="vhost" id="viewHost"></div>
+      <aside class="casefile" id="mapPop" aria-label="Case file"></aside>
+      <p class="maphint" id="maphint"></p></div>
     <div class="legend" id="legend"></div>
     <div class="card" id="mapSel"><p class="empty">Nothing selected. Tap a person or an idea.</p></div>
   </section>
