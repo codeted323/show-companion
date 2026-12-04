@@ -46,7 +46,9 @@ export function applyOverrides(show, ov) {
 export async function loadShow(entry) {
   const base = await getJSON(entry.file);
   const ov = await getJSON(entry.file.replace(/show\.json$/, "overrides.json"), true);
-  return applyOverrides(base, ov);
+  // Optional scene list from the subtitles: { "S3E7": [[startSec, endSec, [ids named]], ...] }. No dialogue.
+  const scenes = await getJSON(entry.file.replace(/show\.json$/, "scenes.json"), true);
+  return { ...applyOverrides(base, ov), scenes: scenes || {} };
 }
 
 export const loadShowList = () => getJSON("data/shows.json");

@@ -37,12 +37,13 @@ export function create(host, api) {
       const layout = cols.map((col, ci) => {
         const present = col.present.filter(id => byId[id]);
         // Tight groups for this moment: label propagation over who is linked to whom here.
+        // Weighted: sharing scenes counts more than a passing mention.
         const nbr = Object.fromEntries(present.map(id => [id, []]));
-        for (const [a, b] of col.pairs) if (nbr[a] && nbr[b]) { nbr[a].push(b); nbr[b].push(a); }
+        for (const [a, b, , w = 1] of col.pairs) if (nbr[a] && nbr[b]) { nbr[a].push([b, w]); nbr[b].push([a, w]); }
         const lab = Object.fromEntries(present.map(id => [id, id]));
         const order = [...present].sort((a, b) => nbr[b].length - nbr[a].length || a.localeCompare(b));
         for (let it = 0; it < 8; it++) for (const id of order) {
-          const c = {}; for (const o of nbr[id]) c[lab[o]] = (c[lab[o]] || 0) + 1;
+          const c = {}; for (const [o, w] of nbr[id]) c[lab[o]] = (c[lab[o]] || 0) + w;
           const best = Object.entries(c).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0];
           if (best) lab[id] = best[0];
         }
@@ -81,11 +82,14 @@ export function create(host, api) {
         .attr("x", b => b.x - 16).attr("y", b => b.y0 - 2).attr("width", 32).attr("height", b => b.y1 - b.y0 + 4).attr("rx", 10)
         .on("click", (ev, b) => {
           ev.stopPropagation();
-          const why = b.col.pairs.filter(([a, c]) => b.ids.includes(a) && b.ids.includes(c)).slice(0, 4);
+          const inside = b.col.pairs.filter(([a, c]) => b.ids.includes(a) && b.ids.includes(c));
+          const texts = [...new Set(inside.map(p => p[2]).filter(Boolean))].slice(0, 3);
+          const times = [...new Set(inside.flatMap(p => p[4] || []))].sort((x, y) => parseInt(x.replace(/\D/g, "")) - parseInt(y.replace(/\D/g, ""))).slice(0, 8);
           const hr = wrap.getBoundingClientRect();
           tt.show(`<div class="sc-h">${esc(b.col.short)}${b.col.title ? " · " + esc(b.col.title) : ""}</div>
             <div class="sc-who">${b.ids.map(id => `<button type="button" data-pick="${esc(id)}">${esc(byId[id].name)}</button>`).join("")}</div>
-            <ul>${why.map(([, , t]) => `<li>${esc(trunc(t, 140))}</li>`).join("")}</ul>`, ev.clientX - hr.left, ev.clientY - hr.top);
+            ${times.length ? `<div class="sc-t">In scenes together at ${times.map(esc).join(", ")}</div>` : ""}
+            <ul>${texts.map(t => `<li>${esc(trunc(t, 140))}</li>`).join("")}</ul>`, ev.clientX - hr.left, ev.clientY - hr.top);
         });
 
       // One path per line: smooth through each column it appears in; dashed across gaps.

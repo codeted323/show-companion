@@ -24,6 +24,7 @@ data/site.json            Site settings: your GitHub repo (for "Add a show" issu
 data/shows.json           The list of shows on the home page
 data/<show>/show.json     Everything about one show. Written by Claude.
 data/<show>/overrides.json  YOUR corrections for that show. Wins over show.json.
+data/<show>/scenes.json   Optional. Scene times from the subtitles and who's named in each (no dialogue). Used by Storyline.
 .nojekyll                 Tells GitHub Pages to serve files as-is
 ```
 
@@ -197,7 +198,7 @@ Groups, Ideas & events) filter every view, and everything stays spoiler-safe: vi
 | Flow (Sankey) | `views/flow.js` | Same columns; bar height = how connected, ribbon thickness = how strong. Places, groups and ideas link through the people they share. Tapping traces every path through the selection. |
 | Arc diagram | `views/arcs.js` | Everything on one line with arcs for connections. Sort by type, first seen, or most connected. Vertical on phones. |
 | Matrix | `views/matrix.js` | Rows and columns of everything; a filled square = connected. "Clusters" order walks outward from the most connected entry so groups form blocks. Tap a square for what links them. |
-| Storyline | `views/storyline.js` | Time left to right (season summaries, then episodes). Characters seen in 2+ columns are lines that run together when they share a moment. Tap a line to trace it, or a shaded cluster for that moment's card. |
+| Storyline | `views/storyline.js` | Time left to right (season summaries, then episodes). Characters seen in 2+ columns are lines that run together when they share a moment. Groups come mainly from `scenes.json` (named in the same scene, counted double) plus facts that link people; a person only appears once they've been introduced. Tap a line to trace it, or a shaded cluster for that moment's card with its scene times. |
 | Ring / Lateral | `map.js` | The original focus web: tap to focus, tap again for details. |
 
 **Shared behaviour** (all views except Ring/Lateral):

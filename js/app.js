@@ -327,8 +327,14 @@ function storyData(nodes) {
   }
   const owners = [...show.people, ...show.concepts].filter(o => ids.has(o.id));
   const labels = [...new Set(owners.flatMap(o => o.facts.filter(f => shown(f.at)).map(f => parts(f.at).label)))].sort((a, b) => toKey(a) - toKey(b));
+  const fmtT = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
   return labels.map(label => {
-    const present = new Set(), pairs = new Map(), why = (a, b, t) => { const k = [a, b].sort().join("|"); if (a !== b && !pairs.has(k)) pairs.set(k, t); };
+    const present = new Set(), pairs = new Map();
+    const why = (a, b, t, w = 1, when = null) => {
+      if (a === b) return;
+      const k = [a, b].sort().join("|"), p = pairs.get(k) || { w: 0, text: null, times: [] };
+      p.w += w; if (t && !p.text) p.text = t; if (when) p.times.push(when); pairs.set(k, p);
+    };
     for (const o of owners) for (const f of o.facts) {
       if (parts(f.at).label !== label || !shown(f.at)) continue;
       present.add(o.id);
@@ -337,7 +343,25 @@ function storyData(nodes) {
     for (const r of show.relationships) if (parts(r.at).label === label && shown(r.at) && ids.has(r.a) && ids.has(r.b)) { present.add(r.a); present.add(r.b); why(r.a, r.b, r.label); }
     for (const l of show.conceptLinks) if (parts(l.at).label === label && shown(l.at) && ids.has(l.person) && ids.has(l.concept)) { present.add(l.person); present.add(l.concept); why(l.person, l.concept, l.label); }
     const pp = parts(label), seasonOnly = owners.every(o => o.facts.every(f => parts(f.at).label !== label || f.timing === "season"));
-    return { label, short: seasonOnly ? `S${pp.s}` : `S${pp.s} E${pp.e}`, title: seasonOnly ? `Season ${pp.s}` : (show.episodeTitles?.[label] || ""), present: [...present], pairs: [...pairs].map(([k, t]) => [...k.split("|"), t]) };
+    // Scenes from the subtitles: who is named in the same scene. A season-summary column
+    // uses every episode of that season; an episode column only scenes up to where you are.
+    const eps = seasonOnly ? Object.keys(show.scenes || {}).filter(k => parts(k).s === pp.s) : [label];
+    let sceneCount = 0;
+    for (const ep of eps) for (const [t0, t1, who] of (show.scenes?.[ep] || [])) {
+      if (!shown(`${ep}@${fmtT(t0)}`)) continue;
+      // Only people already introduced by then: stops a shared first name (another "Sam" in
+      // Season 1) from pulling a later character into an earlier column.
+      const limit = toKey(seasonOnly ? label + "@end" : `${ep}@end`);
+      const here = who.filter(id => ids.has(id) && byId[id] && firstSeen(byId[id]) <= limit);
+      if (!here.length) continue;
+      sceneCount++;
+      here.forEach(id => present.add(id));
+      for (let i = 0; i < here.length; i++) for (let j = i + 1; j < here.length; j++)
+        why(here[i], here[j], null, 2, seasonOnly ? `${parts(ep).label.replace(/^S\d+/, "")} ${fmtT(t0)}` : fmtT(t0));
+    }
+    return { label, short: seasonOnly ? `S${pp.s}` : `S${pp.s} E${pp.e}`, title: seasonOnly ? `Season ${pp.s}` : (show.episodeTitles?.[label] || ""),
+      present: [...present], scenes: sceneCount,
+      pairs: [...pairs].map(([k, p]) => [...k.split("|"), p.text, p.w, p.times]) };
   });
 }
 
